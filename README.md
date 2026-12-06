@@ -33,7 +33,7 @@ Vadodara ──┼─🚆─▶ Delhi (Kashmere Gate) ─🚌─▶ Manali ▶ S
 Kolkata ───┘
 ```
 
-| Day | Date | Plan |
+| Day | Date | Plan | 
 |---|---|---|
 | 1 | Mon 11 Jan | Manali: Hadimba Temple, Tibetan Monastery, Sethan, Mall Road |
 | 2 | Tue 12 Jan | Solang Valley, Atal Tunnel to Sissu, Vashisht |
