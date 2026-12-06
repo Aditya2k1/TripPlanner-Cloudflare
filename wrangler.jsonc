@@ -1,0 +1,20 @@
+// Cloudflare Workers config. No need to edit: the build command (prepare-deploy.mjs) fills in the KV ID from the build variable TRIP_KV_ID.
+{
+  // must match the Worker name shown in the Cloudflare dashboard
+  "name": "tripplanner-cloudflare",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    // filled in at build time; leave the placeholder as it is
+    { "binding": "TRIP", "id": "PASTE_YOUR_TRIP_DATA_NAMESPACE_ID_HERE" }
+  ],
+  // keep the variables you add in the dashboard (ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAILS, MASK_PNR)
+  "keep_vars": true,
+  "workers_dev": true,
+  "preview_urls": false
+}
