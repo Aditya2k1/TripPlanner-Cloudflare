@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><script>try{var k=sessionStorage.getItem("trip-sw");if(k==="map"||k==="mtn")document.documentElement.className+=" swin sw-"+k}catch(e){}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9dcf2">
 <title>Manali · Kasol · Jibhi · Shoja · January 2027</title>
@@ -199,6 +199,27 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 20px 90px}
 #gpin button:active{transform:scale(.92)}#gpin button.on{background:color-mix(in srgb,var(--c) 20%,#fff);box-shadow:inset 0 0 0 1.5px var(--c)}
 #gpin .pm{width:32px;height:35px;display:block}#gpin b{font:700 12px var(--ui,system-ui);color:var(--ink,#1f2a37)}
 @media (min-width:740px){#gpin{gap:6px;padding:6px}#gpin .pm{width:40px;height:44px}#gpin b{font-size:14px}#gpin button{padding-right:14px}}
+/* shared ticks: who ticked, untick-all, who-am-I picker */
+.stops .by{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--ui,system-ui);color:#fff;background:var(--bc,#8a8f98);box-shadow:0 2px 6px rgba(0,0,0,.18);animation:byin .35s cubic-bezier(.3,1.6,.5,1)}
+.stops .by[hidden]{display:none}@keyframes byin{from{transform:scale(.3);opacity:0}}
+.tbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px;min-height:0}
+.tbar button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:600 12px var(--ui,system-ui);color:var(--mut,#6b7785);border-radius:99px;padding:6px 10px;background:rgba(255,255,255,.7);border:1px solid var(--line,#e6dccb)}
+.tbar button[hidden]{display:none}.tbar .treset{padding:7px;line-height:0}.tbar button:active{transform:scale(.92)}
+.whov{position:fixed;inset:0;z-index:100001;display:grid;place-items:end center;background:rgba(15,20,35,.35);opacity:0;transition:opacity .25s}.whov.on{opacity:1}
+.whos{width:min(440px,100%);margin:0 0 env(safe-area-inset-bottom);padding:20px 18px 16px;border-radius:26px 26px 0 0;background:var(--paper,#fff);box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(30px);transition:transform .35s cubic-bezier(.3,1.3,.5,1);font-family:var(--ui,system-ui)}
+.whov.on .whos{transform:none}.whos b{display:block;font-size:17px;color:var(--ink,#1f2a37)}.whos small{display:block;margin:4px 0 14px;font-size:12.5px;color:var(--mut,#6b7785)}
+.whog{display:grid;grid-template-columns:1fr 1fr;gap:8px}.whog button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff);background:color-mix(in srgb,var(--c) 12%,#fff);font-weight:700;color:var(--ink,#1f2a37)}
+.whog i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800}
+.whox{all:unset;cursor:pointer;display:block;margin:12px auto 0;font-size:13px;color:var(--mut,#6b7785);padding:6px 12px}
+@media (min-width:740px){.whov{place-items:center}.whos{border-radius:26px}}
+/* page switch (bird's-eye <-> ground) */
+html.swin::after{content:"";position:fixed;inset:0;z-index:100003}html.sw-map::after{background:#f1e3c3}html.sw-mtn::after{background:linear-gradient(#c9c2f0,#f6dbe6)}
+.swo{position:fixed;inset:0;z-index:100002;pointer-events:none;overflow:hidden}
+.swo .swl{position:absolute;inset:0;will-change:transform,opacity}
+.swscn{display:block;width:100%;height:100%}.swscn g{transform-box:fill-box}
+.swo .swc{position:absolute;left:50%;top:44%;width:min(42vw,170px);transform:translate(-50%,-50%);filter:drop-shadow(0 10px 22px rgba(90,60,20,.3))}.swo .swc svg{display:block;width:100%;height:auto}
+.swo .swt{position:absolute;left:50%;top:12%;transform:translateX(-50%);font:600 13px var(--ui,system-ui);letter-spacing:.32em;text-transform:uppercase;color:#6b4f2a;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.swo .swt.lt{color:#fff;text-shadow:0 1px 8px rgba(30,20,60,.5)}
 
 .moods{margin-top:16px}.mlab{font:600 11px var(--ui);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 .mrow,.mpop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -420,6 +441,193 @@ function uxFx() {
     x.target.animate([{ opacity: 0, transform: 'translate3d(0,26px,0) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: Math.min(k++, 8) * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); }); }, { rootMargin: '0px 0px -6% 0px' });
   setTimeout(() => items.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) io.observe(el); }), 400);
 }
+
+/* ---------- itinerary ticks: shared through /api/ticks when the server has it, else kept on this phone ----------
+   The site has no sign-in, so each person picks who they are once ("Who's ticking?"); it is remembered here. */
+const Ticks = (() => {
+  const LK = 'trip-ticks-v1', WK = 'trip-who', subs = [];
+  let map = store(LK) || {}, online = false, busy = 0, pend = {};
+  const emit = () => subs.forEach(f => f());
+  const keep = () => store(LK, map);
+  const api = async (method, body) => {
+    if (location.protocol === 'file:') return null;
+    const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 5000);
+    try {
+      const r = await fetch('api/ticks', { method, cache: 'no-store', signal: c && c.signal, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+      const j = await r.json().catch(() => null);
+      return r.ok && j && j.ticks && typeof j.ticks === 'object' ? j.ticks : null;
+    } catch { return null; } finally { clearTimeout(t); }
+  };
+  /* take the server's list, but keep this phone's taps from the last few seconds until the server agrees */
+  const take = srv => {
+    const now = Date.now();
+    for (const k in pend) { const p = pend[k]; if (p.until < now || !!srv[k] === p.on) delete pend[k]; else if (p.on) srv[k] = p.v; else delete srv[k]; }
+    map = srv; keep(); emit();
+  };
+  const poll = async () => { if (document.hidden || busy) return; const s = await api('GET'); if (s) { online = true; take(s); } };
+  const who = () => { const w = store(WK); return Number.isInteger(w) && TRIP.travelers[w] ? w : null; };
+  function askWho(then) {
+    const ov = document.createElement('div'); ov.className = 'whov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', "Who's ticking?");
+    ov.innerHTML = `<div class="whos"><b>Who's ticking?</b><small>Your initial shows on the stops you tick, for everyone. Asked once on this phone.</small><div class="whog">${TRIP.travelers.map((t, i) => `<button type="button" data-w="${i}" style="--c:${(typeof TCOL !== 'undefined' && TCOL[i]) || '#888'}"><i>${esc(String(t.name || '?')[0].toUpperCase())}</i>${esc(t.name)}</button>`).join('')}</div><button type="button" class="whox">Cancel</button></div>`;
+    const close = () => { ov.classList.remove('on'); setTimeout(() => ov.remove(), 250); };
+    ov.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) { store(WK, +b.dataset.w); close(); emit(); then && then(); } else if (e.target === ov || e.target.closest('.whox')) close(); });
+    document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add('on'));
+  }
+  async function send(body) { busy++; const s = await api('POST', body); busy--; if (s) { online = true; take(s); } }
+  function toggle(k) {
+    const on = !map[k];
+    if (on && online && who() === null) return askWho(() => toggle(k));
+    const w = who(), v = { name: w === null ? '' : TRIP.travelers[w].name, i: w === null ? -1 : w, at: Date.now() };
+    if (on) map[k] = v; else delete map[k];
+    pend[k] = { on, v, until: Date.now() + 15000 }; keep(); emit();
+    if (online) send({ k, on, who: w });
+  }
+  function reset(n) {
+    const ks = Object.keys(map).filter(k => k.startsWith(n + '-'));
+    if (!ks.length || !confirm(online ? 'Untick every stop of this day, for everyone?' : 'Untick every stop of this day?')) return;
+    ks.forEach(k => { delete map[k]; pend[k] = { on: false, until: Date.now() + 15000 }; }); keep(); emit();
+    if (online) send({ reset: n });
+  }
+  function start() {
+    poll(); setInterval(poll, 12000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+    document.addEventListener('click', e => {
+      const li = e.target.closest('.stops li[data-k]'); if (li) return toggle(li.dataset.k);
+      const r = e.target.closest('.treset'); if (r) return reset(+r.dataset.n);
+      if (e.target.closest('.twho')) askWho();
+    });
+    emit();
+  }
+  return { start, on: f => subs.push(f), has: k => !!map[k], get: k => map[k], who, isShared: () => online };
+})();
+const TICK_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M4.5 4.2v4.6h4.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const tickBar = n => `<div class="tbar"><button type="button" class="twho" hidden></button><button type="button" class="treset" data-n="${n}" aria-label="Untick all stops of this day" title="Untick all" hidden>${TICK_SVG}</button></div>`;
+function paintTicks() {
+  $$('.stops li[data-k]').forEach(li => {
+    const t = Ticks.get(li.dataset.k), by = li.querySelector('.by');
+    li.classList.toggle('done', !!t);
+    if (by) { const nm = t && t.name; by.textContent = nm ? nm[0].toUpperCase() : ''; by.title = nm ? 'Ticked by ' + nm : ''; by.style.setProperty('--bc', t && t.i >= 0 && typeof TCOL !== 'undefined' ? TCOL[t.i] : '#8a8f98'); by.hidden = !nm; }
+  });
+  const w = Ticks.who();
+  $$('.tbar').forEach(b => {
+    const n = $('.treset', b).dataset.n, any = $$('.stops li[data-k^="' + n + '-"]').some(li => li.classList.contains('done'));
+    $('.treset', b).hidden = !any;
+    const ww = $('.twho', b); ww.hidden = !Ticks.isShared() || w === null; if (w !== null) ww.textContent = 'Ticking as ' + TRIP.travelers[w].name + ' · change';
+  });
+}
+
+/* which page this is (Cloudflare serves mapquest.html at /mapquest, so the address can't be trusted) */
+const PAGE = document.getElementById('board') ? 'mapquest' : 'moods';
+
+/* ---------- page switch: bird's-eye <-> ground ----------
+   To Map Quest: the Moods mountains tilt flat into the map and the compass lands.
+   To Moods: the camera dives into the Manali pin and the faceted peaks rise with the sun.
+   The cover plays here, the next page loads, then the matching reveal plays there. */
+const SWPAL = {"pastelfrost": {"sky": [[0, "#b9b4ec"], [0.45, "#e6c7e6"], [0.78, "#f8d9df"], [1, "#fde9e6"]], "sun": "#fff0f2", "c": {"far": {"sh": "#c7bde8", "lit": "#ddd5f3", "snl": "#fbf8ff", "sns": "#e6def6"}, "mid": {"sh": "#a495d6", "lit": "#bdb0e6", "snl": "#ffffff", "sns": "#ddd2f2"}, "near": {"sh": "#7d6dbd", "lit": "#988ad0", "snl": "#ffffff", "sns": "#d6caee"}, "tree": ["#4d7f86", "#62979c"], "tree2": ["#8cbcb8", "#a5cfc9"], "snow": "#fbf9ff", "road": "#9a90b8", "grass": "#b9dccb"}}, "goldenhour": {"sky": [[0, "#f08a4b"], [0.4, "#f6b26b"], [0.75, "#fbd79a"], [1, "#fde9c4"]], "sun": "#fff1c8", "c": {"far": {"sh": "#d99a7c", "lit": "#efbb95", "snl": "#fff1e2", "sns": "#f0cdb6"}, "mid": {"sh": "#b8735e", "lit": "#d69576", "snl": "#fff6ec", "sns": "#ecc2a8"}, "near": {"sh": "#874f45", "lit": "#a8675a", "snl": "#fff3e6", "sns": "#e4b49c"}, "tree": ["#3b3a2a", "#565236"], "tree2": ["#7a6a44", "#958055"], "snow": "#fdf3e6", "road": "#7d6a5e", "grass": "#c7b26a"}}, "sunrise": {"sky": [[0, "#8fb8d8"], [0.45, "#f2cdb4"], [0.75, "#f9dcc0"], [1, "#fbe8d4"]], "sun": "#ffe6a8", "c": {"far": {"sh": "#a7bdd3", "lit": "#c6d6e6", "snl": "#f6f9fc", "sns": "#dbe5ef"}, "mid": {"sh": "#7895b6", "lit": "#9bb3cf", "snl": "#ffffff", "sns": "#cfdcea"}, "near": {"sh": "#557090", "lit": "#7690ae", "snl": "#ffffff", "sns": "#c7d5e6"}, "tree": ["#24493f", "#33604f"], "tree2": ["#4f7a6e", "#62907f"], "snow": "#f7f9fc", "road": "#8a8f98", "grass": "#9cc58f"}}};
+const PageSwitch = (() => {
+  const KEY = 'trip-sw', W = 390, H = 780, EZ = 'cubic-bezier(.65,0,.35,1)', OUT = 'cubic-bezier(.2,.8,.2,1)', IN = 'cubic-bezier(.55,0,.8,.35)';
+  let arrive = null; try { arrive = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch {}
+  if (arrive !== 'map' && arrive !== 'mtn') arrive = null; else window.SW_ARRIVE = arrive;
+  const pal = () => { const k = store('jy-theme'); return (SWPAL && (SWPAL[k] || SWPAL[Object.keys(SWPAL)[0]])) || null; };
+  const A = (el, kf, o = {}) => el ? el.animate(kf, { fill: 'both', easing: EZ, ...o }).finished.catch(() => {}) : Promise.resolve();
+  let uid = 0;
+  function moodsSVG(p) {
+    const c = p.c, id = 'swg' + (++uid);
+    return `<svg class="swscn" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${p.sky.map(([o, col]) => `<stop offset="${o}" stop-color="${col}"/>`).join('')}</linearGradient></defs>
+      <rect width="${W}" height="${H}" fill="url(#${id})"/>
+      <g class="l-sun"><circle cx="268" cy="250" r="86" fill="${p.sun}" opacity=".35"/><circle cx="268" cy="250" r="44" fill="${p.sun}"/></g>
+      <g class="l-far">${range({ seed: 31, W, x0: -40, x1: W + 40, n: 6, base: 470, hMin: 150, hMax: 230, w: 70, snow: .45, c: c.far })}</g>
+      <g class="l-mid">${range({ seed: 7, W, x0: -30, x1: W + 30, n: 5, base: 560, hMin: 140, hMax: 210, w: 80, snow: .4, c: c.mid })}</g>
+      <g class="l-near">${range({ seed: 12, W, x0: -40, x1: W + 40, n: 4, base: 650, hMin: 120, hMax: 185, w: 96, snow: .35, c: c.near })}</g>
+      <g class="l-tree">${forest({ seed: 6, x0: -10, x1: W + 10, sp: 22, y: 700, jy: 10, h: 74, c1: c.tree[0], c2: c.tree[1], snow: 1 })}</g>
+      <g class="l-gnd"><path d="M-10 708 Q120 690 200 702 T400 698 V800 H-10Z" fill="${c.snow}"/></g></svg>`;
+  }
+  const MP = { sh: '#8ea3bb', lit: '#b7c8da', snl: '#ffffff', sns: '#e3ebf3' };
+  function mapSVG() {
+    const r = rng(5); let pk = '', tr = '';
+    for (let i = 0; i < 10; i++) pk += peak(30 + r() * 330, 130 + r() * 560, 36 + r() * 30, 24, 26, MP, r, .5);
+    for (let i = 0; i < 16; i++) tr += deodar(18 + r() * 354, 190 + r() * 560, 22, '#2f5a4c', '#3f7563', 0);
+    return `<svg class="swscn" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-400" y="-400" width="${W + 800}" height="${H + 800}" fill="#f1e3c3"/>
+      ${Array.from({ length: 9 }, (_, k) => `<path d="M-400 ${60 + k * 85} C 100 ${30 + k * 85}, 260 ${110 + k * 85}, 800 ${70 + k * 85}" fill="none" stroke="#d2b98a" stroke-width="1" opacity=".6"/>`).join('')}
+      <path d="M120 -400 L120 -10 C 160 160, 90 300, 170 430 S 260 640, 230 790 L230 1200" fill="none" stroke="#86b9da" stroke-width="14" stroke-linecap="round" opacity=".85"/>
+      ${pk}${tr}
+      <path d="M60 700 C 120 620, 110 520, 195 430 S 320 300, 300 160" fill="none" stroke="#c0392b" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/>
+      <g transform="translate(195 430)"><ellipse cy="2" rx="10" ry="4" fill="#000" opacity=".2"/><path d="M0 0 C -15 -18 -15 -38 0 -42 C 15 -38 15 -18 0 0Z" fill="#c0392b"/><circle cy="-28" r="6" fill="#fff"/></g>
+      <text x="212" y="436" font-size="13" font-weight="700" font-family="system-ui,sans-serif" fill="#5a4326">Manali</text></svg>`;
+  }
+  const COMPASS = `<svg viewBox="-60 -66 120 126" aria-hidden="true"><circle r="54" fill="#f7eedb" stroke="#8b6a3e" stroke-width="3"/><circle r="44" fill="none" stroke="#8b6a3e" stroke-width="1" stroke-dasharray="2 4"/><path d="M0 -48 L9 0 L0 48 L-9 0Z" fill="#5a6b85"/><path d="M0 -48 L9 0 L-9 0Z" fill="#c0392b"/><path d="M-48 0 L0 7 L48 0 L0 -7Z" fill="#8a94a6" opacity=".8"/><circle r="5" fill="#f7eedb" stroke="#8b6a3e" stroke-width="2"/><text y="-57" text-anchor="middle" font-size="12" font-weight="800" fill="#c0392b" font-family="Georgia,serif">N</text></svg>`;
+  const L = (o, k) => o.querySelector('.l-' + k);
+  function build(dir) {
+    const p = pal(); if (!p) return null;
+    const o = document.createElement('div'); o.className = 'swo'; o.setAttribute('aria-hidden', 'true');
+    const bgc = dir === 'mtn' ? `linear-gradient(${p.sky.map(([q, c]) => c + ' ' + Math.round(q * 100) + '%').join(',')})` : '#f1e3c3';
+    o.innerHTML = `<div class="swl swbg" style="background:${bgc}"></div>` + (dir === 'mtn'
+      ? `<div class="swl ms">${moodsSVG(p)}</div><div class="swl mp">${mapSVG()}</div><b class="swt lt">Moods</b>`
+      : `<div class="swl mp">${mapSVG()}</div><div class="swl ms">${moodsSVG(p)}</div><div class="swc">${COMPASS}</div><b class="swt">Map Quest</b>`);
+    document.body.appendChild(o); document.documentElement.classList.remove('swin', 'sw-map', 'sw-mtn');
+    return o;
+  }
+  function riseMoods(o, d0) {
+    return Promise.all([
+      A(L(o, 'sun'), [{ transform: 'translateY(90px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1000, delay: d0, easing: OUT }),
+      ...[['far', 120, 60], ['mid', 160, 140], ['near', 200, 220], ['tree', 220, 300], ['gnd', 120, 320]].map(([k, y, d]) => A(L(o, k), [{ transform: `translateY(${y}px)` }, { transform: 'none' }], { duration: 800, delay: d0 + d, easing: OUT }))]);
+  }
+  function cover(o, dir) {
+    const ms = o.querySelector('.ms'), mp = o.querySelector('.mp'), lab = o.querySelector('.swt');
+    A(o.querySelector('.swbg'), [{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: 240, easing: 'linear' });
+    if (dir === 'mtn') {
+      ms.style.transformOrigin = mp.style.transformOrigin = '50% 55%';
+      return Promise.all([
+        A(mp, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' }),
+        A(mp.firstElementChild, [{ transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 }, { transform: 'scale(7)', filter: 'blur(12px)', opacity: 0 }], { duration: 780, delay: 300, easing: IN }),
+        A(ms, [{ transform: 'scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 820, delay: 720, easing: OUT }),
+        riseMoods(o, 760),
+        A(lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1150 })]);
+    }
+    ms.style.transformOrigin = '50% 100%';
+    return Promise.all([
+      A(ms, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' }),
+      A(ms.firstElementChild, [{ transform: 'perspective(800px) rotateX(0deg) scale(1)', opacity: 1 }, { transform: 'perspective(800px) rotateX(72deg) scale(.5)', opacity: 0 }], { duration: 1000, delay: 280 }),
+      A(mp, [{ transform: 'scale(1.8)', filter: 'blur(8px)', opacity: 0 }, { transform: 'none', filter: 'blur(0px)', opacity: 1 }], { duration: 950, delay: 420, easing: OUT }),
+      A(o.querySelector('.swc'), [{ transform: 'translate(-50%,-50%) scale(2.4) rotate(-120deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(.85) rotate(0)', opacity: 1 }], { duration: 700, delay: 900, easing: OUT }),
+      A(lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1100 })]);
+  }
+  /* arrival: start from the cover's last frame */
+  function reveal(o, dir) {
+    A(o.querySelector('.swt'), [{ opacity: 1 }, { opacity: 0 }], { duration: 250 });
+    if (dir === 'map') return Promise.all([
+      A(o.querySelector('.swc'), [{ transform: 'translate(-50%,-50%) scale(.85) rotate(0)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(.3) rotate(220deg)', opacity: 0 }], { duration: 560 }),
+      A(o, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.04)' }], { duration: 520, delay: 260, easing: 'ease-in' })]);
+    return Promise.all([
+      ...[['gnd', 160, 0], ['tree', 240, 40], ['near', 300, 120], ['mid', 330, 200], ['far', 360, 280]].map(([k, y, d]) => A(L(o, k), [{ transform: 'none' }, { transform: `translateY(${y}px)` }], { duration: 640, delay: d })),
+      A(L(o, 'sun'), [{ transform: 'none', opacity: 1 }, { transform: 'translateY(80px)', opacity: 0 }], { duration: 700, delay: 200 }),
+      A(o, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 620, easing: 'ease-in' })]);
+  }
+  async function go(href, dir) {
+    if (RM) return void (location.href = href);
+    try { fetch(href).catch(() => {}); } catch {}
+    const o = build(dir); if (!o) return void (location.href = href);
+    await cover(o, dir);
+    if (navigator.vibrate) navigator.vibrate(12);
+    try { sessionStorage.setItem(KEY, dir); } catch {}
+    location.href = href;
+  }
+  addEventListener('pageshow', e => { if (e.persisted) { $$('.swo').forEach(x => x.remove()); document.documentElement.classList.remove('swin', 'sw-map', 'sw-mtn'); } });
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-sw]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(a.href, a.dataset.sw); });
+  /* wait until the rest of the page script (drawing helpers) has loaded */
+  if (arrive) Promise.resolve().then(() => {
+    const o = RM ? null : build(arrive);
+    if (!o) document.documentElement.classList.remove('swin', 'sw-map', 'sw-mtn');
+    else {
+      if (arrive === 'mtn') o.querySelector('.mp').style.opacity = 0;
+      else { o.querySelector('.ms').style.opacity = 0; o.querySelector('.swc').style.transform = 'translate(-50%,-50%) scale(.85)'; }
+      const run = () => setTimeout(() => reveal(o, arrive).then(() => o.remove()), 150);
+      document.readyState === 'complete' ? run() : addEventListener('load', run, { once: true });
+      setTimeout(() => o.isConnected && o.remove(), 4000);
+    }
+  });
+  return { go };
+})();
 /* ===== flat illustration kit: faceted Himalaya + Himachal landmarks (SVG strings) ===== */
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const f1 = n => n.toFixed(1), pts = a => a.map(p => f1(p[0]) + ',' + f1(p[1])).join(' '), lp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -629,7 +837,7 @@ window.HAS_INTRO = true;
   const sm = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const lines = [[.02, .16, '<small>Four friends</small>'], [.18, .32, '<small>Three trains</small>'], [.34, .47, '<small>One meeting point</small>'], [.66, 1.1, '<b>DELHI</b><small>Kashmere Gate · then one bus to the hills</small>']];
   function finish() { if (done) return; done = true; ov.classList.add('out'); document.body.classList.remove('lock'); window.heroStart && window.heroStart(); setTimeout(() => ov.remove(), 1200); }
-  ov.addEventListener('click', finish); if (RM) { finish(); return; }
+  ov.addEventListener('click', finish); if (RM || window.SW_ARRIVE) { ov.style.transition = 'none'; ov.style.opacity = 0; finish(); return; }
   (function f(now) {
     if (done) return; const t = now - t0, dt = Math.min(50, now - last); last = now; const p = Math.min(1, t / T);
     const sp = p < .55 ? 1 : Math.max(0, 1 - sm(.62, .9, p)), gy = H * Math.min(.8, .64 + 120 / H);
@@ -732,9 +940,9 @@ const rel = Math.max(...TRIP.days.map(d => d.alt));
 $('#days').innerHTML = TRIP.days.slice(1).map(d => `<section class="day" id="day${d.n}"><div class="scene scv" data-n="${d.n}">${scene(d)}</div>
   <div class="wrap"><article class="card rv"><div class="dhd"><svg class="ms" viewBox="-20 -50 40 52">${milestone(0, 0, 1, 'DAY ' + d.n, esc(d.date.toUpperCase()))}</svg><div><div class="dt">${esc(d.dow)} · ${esc(d.date)}</div><h3>${esc(d.title)}</h3><div class="rt">${esc(d.from)}${d.to !== d.from ? ' → ' + esc(d.to) : ' · round trip'}</div></div></div>
   <div class="alt"><span>⛰</span><div class="b"><i data-w="${Math.round(d.alt / rel * 100)}"></i></div><b>${fmt(d.alt)} m</b></div>
-  <ul class="stops">${d.stops.map((s, i) => `<li data-k="jy-${d.n}-${i}"><span class="e">${esc(s[0])}</span><span><b>${esc(s[1])}</b>${s[2] ? `<small>${esc(s[2])}</small>` : ''}</span><span class="ck">✓</span></li>`).join('')}</ul>
+  <ul class="stops">${d.stops.map((s, i) => `<li data-k="${d.n}-${i}"><span class="e">${esc(s[0])}</span><span><b>${esc(s[1])}</b>${s[2] ? `<small>${esc(s[2])}</small>` : ''}</span><span class="by" hidden></span><span class="ck">✓</span></li>`).join('')}</ul>${tickBar(d.n)}
   ${stayLineHTML(d.n) || '<div class="ov"><span>🚌</span> Homeward, full of mountains</div>'}</article></div></section>`).join('');
-const dn = store('jy-done') || {}; $$('.stops li').forEach(li => { if (dn[li.dataset.k]) li.classList.add('done'); li.onclick = () => { li.classList.toggle('done'); dn[li.dataset.k] = li.classList.contains('done'); store('jy-done', dn); }; });
+Ticks.on(paintTicks); Ticks.start();
 const bio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) $$('.alt i', x.target).forEach(i => i.style.width = i.dataset.w + '%'); }), { threshold: .2 }); $$('.card').forEach(c => bio.observe(c)); setTimeout(() => $$('.alt i').forEach(i => i.style.width = i.dataset.w + '%'), 6000);
 /* tap fx on illustration pieces */
 document.addEventListener('click', e => { const t = e.target.closest('.tap'); if (!t) return; const fx = 'fx-' + t.dataset.fx; t.classList.remove(fx); void t.getBBox(); t.classList.add(fx); setTimeout(() => t.classList.remove(fx), 1600); });
@@ -767,5 +975,5 @@ function setTheme(k) { if (k === TK || !THEMES[k]) return; TK = k; store('jy-the
   setTimeout(() => { TH = THEMES[k].js; C = TH.c; buildHero(); $('#gbg').innerHTML = gangBg(); $$('.scv').forEach(s => s.innerHTML = scene(TRIP.days[+s.dataset.n])); buildRoad(); measure(); requestAnimationFrame(() => document.body.classList.remove('swap')); }, 330); }
 document.addEventListener('click', e => { const b = e.target.closest('.msw'); if (b) { setTheme(b.dataset.k); $('#mpop').classList.remove('open'); } else if (e.target.closest('#mfab')) $('#mpop').classList.toggle('open'); else if (!e.target.closest('#mpop')) $('#mpop').classList.remove('open'); });
 applyVars();
-reveal('.rv'); (function(){const h=location.pathname.endsWith("mapquest.html"),a=document.createElement("a");a.href=h?"./":"mapquest.html";a.textContent=h?"Moods":"Map Quest";a.style.cssText="position:fixed;bottom:14px;right:12px;z-index:99999;font:600 12px system-ui;padding:10px 14px;border-radius:99px;background:rgba(20,26,40,.62);color:#fff;text-decoration:none";document.body.appendChild(a)})();
+reveal('.rv'); (function(){const h=PAGE==="mapquest",a=document.createElement("a");a.href=h?"./":"mapquest.html";a.dataset.sw=h?"mtn":"map";a.textContent=h?"Moods":"Map Quest";a.style.cssText="position:fixed;bottom:14px;right:12px;z-index:99999;font:600 12px system-ui;padding:10px 14px;border-radius:99px;background:rgba(20,26,40,.62);color:#fff;text-decoration:none";document.body.appendChild(a)})();
 </script><script>(function(){var run=function(){var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)};if(location.protocol==="file:")return run();var c=window.AbortController?new AbortController():null,t=setTimeout(function(){c&&c.abort()},2500);var get=function(u){return fetch(u,{cache:"no-store",signal:c&&c.signal}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};get("api/trip").then(function(d){return d||get("trip.json")}).then(function(d){if(d&&typeof d==="object")window.__TRIP=d}).then(function(){clearTimeout(t);run()})})();</script></body></html>

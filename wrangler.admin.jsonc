@@ -1,0 +1,12 @@
+// Admin Worker config (protect the whole Worker with Cloudflare Access). No need to edit.
+{
+  "name": "tripplanner-admin",
+  "main": "admin-worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./admin", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "kv_namespaces": [{ "binding": "TRIP", "id": "PASTE_YOUR_TRIP_DATA_NAMESPACE_ID_HERE" }],
+  // keep the variables added in the dashboard (ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAILS)
+  "keep_vars": true,
+  "workers_dev": true,
+  "preview_urls": false
+}
