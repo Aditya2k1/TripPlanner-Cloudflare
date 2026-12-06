@@ -455,6 +455,7 @@ const Ticks = (() => {
     try {
       const r = await fetch('api/ticks', { method, cache: 'no-store', signal: c && c.signal, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
       const j = await r.json().catch(() => null);
+      if (!r.ok && method === 'POST') console.warn('Ticks not shared:', r.status, j && j.error);
       return r.ok && j && j.ticks && typeof j.ticks === 'object' ? j.ticks : null;
     } catch { return null; } finally { clearTimeout(t); }
   };
@@ -464,7 +465,8 @@ const Ticks = (() => {
     for (const k in pend) { const p = pend[k]; if (p.until < now || !!srv[k] === p.on) delete pend[k]; else if (p.on) srv[k] = p.v; else delete srv[k]; }
     map = srv; keep(); emit();
   };
-  const poll = async () => { if (document.hidden || busy) return; const s = await api('GET'); if (s) { online = true; take(s); } };
+  let local = false;  // set when the server refused a change: this phone keeps its own ticks from then on
+  const poll = async () => { if (document.hidden || busy || local) return; const s = await api('GET'); if (s) { online = true; take(s); } };
   const who = () => { const w = store(WK); return Number.isInteger(w) && TRIP.travelers[w] ? w : null; };
   function askWho(then) {
     const ov = document.createElement('div'); ov.className = 'whov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', "Who's ticking?");
@@ -473,14 +475,14 @@ const Ticks = (() => {
     ov.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) { store(WK, +b.dataset.w); close(); emit(); then && then(); } else if (e.target === ov || e.target.closest('.whox')) close(); });
     document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add('on'));
   }
-  async function send(body) { busy++; const s = await api('POST', body); busy--; if (s) { online = true; take(s); } }
+  async function send(body) { busy++; const s = await api('POST', body); busy--; if (s) { online = true; take(s); } else { local = true; online = false; pend = {}; keep(); emit(); } }
   function toggle(k) {
     const on = !map[k];
     if (on && online && who() === null) return askWho(() => toggle(k));
     const w = who(), v = { name: w === null ? '' : TRIP.travelers[w].name, i: w === null ? -1 : w, at: Date.now() };
     if (on) map[k] = v; else delete map[k];
     pend[k] = { on, v, until: Date.now() + 15000 }; keep(); emit();
-    if (online) send({ k, on, who: w });
+    if (online) send({ k, on, who: w, name: v.name });
   }
   function reset(n) {
     const ks = Object.keys(map).filter(k => k.startsWith(n + '-'));
@@ -621,8 +623,7 @@ const PageSwitch = (() => {
     else {
       if (arrive === 'mtn') o.querySelector('.mp').style.opacity = 0;
       else { o.querySelector('.ms').style.opacity = 0; o.querySelector('.swc').style.transform = 'translate(-50%,-50%) scale(.85)'; }
-      const run = () => setTimeout(() => reveal(o, arrive).then(() => o.remove()), 150);
-      document.readyState === 'complete' ? run() : addEventListener('load', run, { once: true });
+      requestAnimationFrame(() => setTimeout(() => reveal(o, arrive).then(() => o.remove()), 60));
       setTimeout(() => o.isConnected && o.remove(), 4000);
     }
   });
@@ -976,4 +977,4 @@ function setTheme(k) { if (k === TK || !THEMES[k]) return; TK = k; store('jy-the
 document.addEventListener('click', e => { const b = e.target.closest('.msw'); if (b) { setTheme(b.dataset.k); $('#mpop').classList.remove('open'); } else if (e.target.closest('#mfab')) $('#mpop').classList.toggle('open'); else if (!e.target.closest('#mpop')) $('#mpop').classList.remove('open'); });
 applyVars();
 reveal('.rv'); (function(){const h=PAGE==="mapquest",a=document.createElement("a");a.href=h?"./":"mapquest.html";a.dataset.sw=h?"mtn":"map";a.textContent=h?"Moods":"Map Quest";a.style.cssText="position:fixed;bottom:14px;right:12px;z-index:99999;font:600 12px system-ui;padding:10px 14px;border-radius:99px;background:rgba(20,26,40,.62);color:#fff;text-decoration:none";document.body.appendChild(a)})();
-</script><script>(function(){var run=function(){var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)};if(location.protocol==="file:")return run();var c=window.AbortController?new AbortController():null,t=setTimeout(function(){c&&c.abort()},2500);var get=function(u){return fetch(u,{cache:"no-store",signal:c&&c.signal}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};get("api/trip").then(function(d){return d||get("trip.json")}).then(function(d){if(d&&typeof d==="object")window.__TRIP=d}).then(function(){clearTimeout(t);run()})})();</script></body></html>
+</script><script>(function(){var done=false,run=function(){if(done)return;done=true;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)};if(location.protocol==="file:")return run();try{var c=JSON.parse(sessionStorage.getItem("trip-cache")||"null");if(c&&Date.now()-c.t<60000&&c.d){window.__TRIP=c.d;run()}}catch(e){}var ac=window.AbortController?new AbortController():null,t=setTimeout(function(){ac&&ac.abort();run()},1500);var get=function(u){return fetch(u,{cache:"no-store",signal:ac&&ac.signal}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};get("api/trip").then(function(d){return d||get("trip.json")}).then(function(d){if(d&&typeof d==="object"){try{sessionStorage.setItem("trip-cache",JSON.stringify({t:Date.now(),d:d}))}catch(e){}if(!done)window.__TRIP=d}clearTimeout(t);run()})})();</script></body></html>
