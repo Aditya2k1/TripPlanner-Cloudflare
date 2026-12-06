@@ -72,6 +72,6 @@ Search engines are asked not to index the site. Nothing is tracked. The only thi
 
 <div align="center">
 
-*Made for four friends and a lot of snow.* ❄️
+❄️ *Made for four friends and a lot of snow.* ❄️
 
 </div>
