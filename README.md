@@ -21,6 +21,7 @@
 | 🗺️ **Map Quest** | A board-game map. Tap a day and the tempo traveller drives the route |
 | 🧍 **Our journeys** | Each friend's train, PNR, berth and status (CNF → Yet to board → Boarded → Reached, from the timetable) |
 | ✅ **Shared ticks** | Tick a stop and everyone sees it, with your initial, within seconds |
+| 🚕 **Cab shortlist** | A shared list of drivers (name, phone, source, link, status). Mark one Finalised and it appears in the itinerary |
 | 🏨 **Stays** | Hotels per night, one tap to Google Maps |
 | 🦅 **Bird's-eye switch** | Moods tilts flat into the map; Map Quest dives into the Manali pin |
 | 🔐 **Admin page** | Edit trains, bus, hotels and stops; saving updates both pages for everyone |
