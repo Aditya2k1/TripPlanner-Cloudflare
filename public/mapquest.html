@@ -261,6 +261,61 @@ html.swin::after{content:"";position:fixed;inset:0;z-index:100003}html.sw-map::a
 .cab-rejt{all:unset;cursor:pointer;justify-self:start;font:700 12.5px var(--ui,system-ui);color:var(--mut,#6b7785);padding:7px 14px;border-radius:99px;border:1px dashed var(--line,#e6dccb);background:#fff}
 .cab.rej{opacity:.72}
 @media (min-width:740px){.cab-list .cab-rejt{grid-column:1/-1}}
+/* packing list (same collapsible card style as the cab list) */
+.pack-card{margin-top:0!important}.pack-card.closed .cab-body{display:none}
+.tas,.pk-as{display:flex;align-items:center;gap:6px;margin:10px 0 8px;font-size:12.5px;color:var(--mut,#6b7785)}.pk-as b{color:var(--ink,#1f2a37)}.pk-as button{all:unset;cursor:pointer;color:var(--acc,#e8743b);font-weight:700}
+.ttabs{display:flex;gap:4px;margin:0 0 6px;background:#f1ecf6;border-radius:12px;padding:3px}.ttabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:7px 4px;border-radius:9px;font:700 12.5px var(--ui,system-ui);color:var(--mut,#6b7785)}.ttabs button.on{background:#fff;color:var(--ink,#1f2a37);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.tlist{padding:2px 0 8px}.tcat{font:700 11px var(--ui,system-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut,#6b7785);margin:12px 0 6px;display:flex;justify-content:space-between}
+.pit{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:15px;background:#fff;border:1px solid var(--line,#e6dccb);margin-bottom:7px}.pit.done{background:#f3faf5;border-color:#cfe8d8}.pit.done .pnm{text-decoration:line-through;opacity:.6}
+.pitm{flex:1;min-width:0;cursor:pointer}.pnm{font-weight:700;font-size:14px;line-height:1.25;color:var(--ink,#1f2a37)}.psm{display:block;font-size:11.8px;color:var(--mut,#6b7785);margin-top:1px}
+.pbadge{font:700 11px var(--ui,system-ui);padding:2px 8px;border-radius:99px;background:#eceef2;color:#5b6573;margin-right:6px}.pit.done .pbadge{background:#dff3e6;color:#217a47}
+.pchips{display:flex;gap:5px;flex:none}.pchip{all:unset;cursor:pointer;box-sizing:border-box;width:30px;height:30px;border-radius:50%;border:2px solid var(--c);color:var(--c);background:#fff;display:grid;place-items:center;font:800 12px var(--ui,system-ui);position:relative}
+.pchip.on{background:var(--c);color:#fff}.pchip.on:after{content:"✓";position:absolute;right:-5px;bottom:-5px;width:15px;height:15px;border-radius:50%;background:#2f9a58;color:#fff;font:800 9px/15px var(--ui,system-ui);text-align:center;box-shadow:0 0 0 2px #fff}.pchip.me{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}.pchip:active{transform:scale(.9)}
+.pbig{all:unset;cursor:pointer;box-sizing:border-box;width:34px;height:34px;border-radius:50%;border:2px solid var(--c);flex:none;display:grid;place-items:center;color:#fff;font:800 16px var(--ui,system-ui)}.pbig.on{background:var(--c)}
+.pempty{padding:18px 8px;text-align:center;color:var(--mut,#6b7785);font-size:13.5px}.thint{margin:6px 0 0;font-size:11.8px;color:var(--mut,#6b7785)}
+.pf .sug{display:flex;flex-wrap:wrap;gap:6px}.pf .sug button{all:unset;cursor:pointer;font:600 12px var(--ui,system-ui);padding:5px 10px;border-radius:99px;background:#f6efe3;border:1px solid #eadfc9;color:#6b5a3a}
+.pf-lab{font:600 11.5px var(--ui,system-ui);color:var(--mut,#6b7785);margin-bottom:5px}.pf-chips{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.pf-hint{font-size:12px;color:var(--mut,#6b7785);margin-top:5px}
+.wchip{all:unset;cursor:pointer;box-sizing:border-box;width:36px;height:36px;border-radius:50%;border:2px solid var(--c);color:var(--c);background:#fff;display:grid;place-items:center;font:800 14px var(--ui,system-ui);position:relative}.wchip.on{background:var(--c);color:#fff}
+.wq{all:unset;cursor:pointer;font:700 12px var(--ui,system-ui);padding:7px 11px;border-radius:99px;background:#f1ecf6;color:var(--ink,#1f2a37)}
+
+/* ===== Trip tools (tiles + sheets) ===== */
+.tools-card .ey{display:flex;justify-content:space-between;align-items:center}.tools-card .ey i{font-style:normal;letter-spacing:0;text-transform:none;color:var(--mut,#6b7785);font-weight:600;font-size:11px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;align-items:stretch}
+.tile{all:unset;cursor:pointer;box-sizing:border-box;display:block;background:#fff;border:1px solid var(--line,#ebe3d5);border-radius:18px;padding:10px 11px 11px;transition:transform .2s,box-shadow .2s;align-self:stretch}
+.tile:active{transform:scale(.97)}@media (hover:hover){.tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,40,60,.1)}}
+.tile .tt{display:flex;gap:8px;align-items:center;margin-bottom:6px}.tile .ic{width:28px;height:28px;border-radius:9px;background:#f6efe3;display:grid;place-items:center;flex:none}.tile .ic svg{width:17px;height:17px}
+.tile b{font-size:14px;color:var(--ink,#1f2a37)}.tile span.lv{display:block;font-size:12px;color:var(--mut,#6b7785);min-height:32px;line-height:1.35}.tile span.lv b{font-size:12px}
+.tile .mini{height:6px;border-radius:6px;background:#ebe6f1;margin-top:6px;overflow:hidden}.tile .mini i{display:block;height:100%;background:var(--acc,#c25b8a);border-radius:6px;transition:width .3s}
+#toolov,#busov{position:fixed;inset:0;z-index:100000;background:rgba(30,20,50,.45);display:none;align-items:flex-end;justify-content:center}#toolov.on,#busov.on{display:flex}
+.toolbox{width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;background:var(--paper,#fffbfe);animation:tup .3s cubic-bezier(.2,.8,.2,1);font-family:var(--ui,system-ui)}@keyframes tup{from{transform:translateY(70px);opacity:.3}}
+.tsh-h{display:flex;align-items:center;gap:10px;padding:14px 16px 8px;position:sticky;top:0;background:var(--paper,#fffbfe);z-index:2}.tsh-h h3{font:400 1.3rem var(--disp,Georgia,serif);flex:1;color:var(--ink,#1f2a37)}
+.tx{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;background:#f1ecf6;display:grid;place-items:center;font:700 18px var(--ui,system-ui)}
+.tas{display:flex;align-items:center;gap:8px;padding:0 16px 8px;font-size:12.5px;color:var(--mut,#6b7785)}.tas b{color:var(--ink,#1f2a37)}.tas button{all:unset;cursor:pointer;color:var(--acc,#c25b8a);font-weight:700}
+.ttabs{display:flex;gap:4px;margin:0 16px 6px;background:#f1ecf6;border-radius:12px;padding:3px}.ttabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:7px 4px;border-radius:9px;font:700 12.5px var(--ui,system-ui);color:var(--mut,#6b7785)}.ttabs button.on{background:#fff;color:var(--ink,#1f2a37);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.tlist{padding:2px 0 8px}.tcat{font:700 11px var(--ui,system-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut,#6b7785);margin:12px 0 6px;display:flex;justify-content:space-between}
+.pit{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:15px;background:#fff;border:1px solid var(--line,#ebe3d5);margin-bottom:7px}.pit.done{background:#f3faf5;border-color:#cfe8d8}.pit.done .pnm{text-decoration:line-through;opacity:.6}
+.pitm{flex:1;min-width:0}.pnm{font-weight:700;font-size:14px;line-height:1.25;color:var(--ink,#1f2a37)}.psm{display:block;font-size:11.8px;color:var(--mut,#6b7785);margin-top:1px}
+.pbadge{font:700 11px var(--ui,system-ui);padding:2px 8px;border-radius:99px;background:#eceef2;color:#5b6573;margin-right:6px}.pit.done .pbadge{background:#dff3e6;color:#217a47}
+.pchips{display:flex;gap:5px;flex:none}.pchip{all:unset;cursor:pointer;box-sizing:border-box;width:30px;height:30px;border-radius:50%;border:2px solid var(--c);color:var(--c);background:#fff;display:grid;place-items:center;font:800 12px var(--ui,system-ui);position:relative}
+.pchip.on{background:var(--c);color:#fff}.pchip.on:after{content:"✓";position:absolute;right:-5px;bottom:-5px;width:15px;height:15px;border-radius:50%;background:#2f9a58;color:#fff;font:800 9px/15px var(--ui,system-ui);text-align:center;box-shadow:0 0 0 2px #fff}.pchip.me{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
+.pbig{all:unset;cursor:pointer;box-sizing:border-box;width:34px;height:34px;border-radius:50%;border:2px solid var(--c);flex:none;display:grid;place-items:center;color:#fff;font:800 16px var(--ui,system-ui)}.pbig.on{background:var(--c)}
+.pempty{padding:20px 8px;text-align:center;color:var(--mut,#6b7785);font-size:13.5px}
+.tadd{display:flex;gap:8px;padding:0 16px 6px}.tadd input{flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid var(--line,#ebe3d5);border-radius:12px;padding:9px 11px;background:#fff}.tadd button{all:unset;cursor:pointer;background:var(--acc,#c25b8a);color:#fff;font:700 13.5px var(--ui,system-ui);padding:10px 16px;border-radius:12px;text-align:center}.tadd .wide{flex:1}
+.thint{padding:0 16px 16px;font-size:11.8px;color:var(--mut,#6b7785)}
+.csum{margin:0 16px 4px;padding:9px 12px;border-radius:13px;background:#fff;border:1px solid var(--line,#ebe3d5);font:600 13px var(--ui,system-ui);color:var(--ink,#1f2a37)}
+.toolbox .cab-list{display:grid;grid-template-columns:1fr!important;gap:10px;margin-top:6px}.toolbox .cab a{text-decoration:none}
+.toolbox .cst{font:700 11.5px var(--ui,system-ui);border:1px solid var(--line,#ebe3d5);border-radius:99px;padding:3px 6px;background:#fff;color:var(--ink,#1f2a37)}
+
+/* Trip tools card + sheets */
+.tools-card{margin-top:0!important}.tsh-body{padding:0 16px 22px}.tsh-body .lead{margin:2px 0 4px;font-size:13.5px}
+.csum{margin:8px 0 4px;padding:9px 12px;border-radius:13px;background:#fff;border:1px solid var(--line,#ebe3d5);font:600 13px var(--ui,system-ui);color:var(--ink,#1f2a37)}
+.toolbox .cab-list{grid-template-columns:1fr!important}.toolbox .tlist{padding:2px 0 8px}.toolbox .pf-who,.toolbox .cab-form{margin:0}
+@media (min-width:740px){#toolov,#busov{align-items:center}.toolbox{border-radius:26px;max-height:86vh}}
+
+.bus-edit{all:unset;cursor:pointer;box-sizing:border-box;flex:none;margin-left:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line,#ebe3d5);color:var(--acc,#e8743b);transition:transform .2s}
+.bus-edit:active{transform:scale(.92)}.bus-edit svg{width:19px;height:19px}
+.bus-upd{margin:7px 4px 0;font-size:11.8px;color:var(--mut,#6b7785)}.bus-upd[hidden]{display:none}
+.bus-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 2px 8px;font-size:12px;color:var(--mut,#6b7785)}.bus-meta button{all:unset;cursor:pointer;color:var(--acc,#e8743b);font-weight:700}
 
 body.lock{overflow:hidden;height:100vh}#intro{position:fixed;inset:0;z-index:9000;background:#070b22;transition:opacity 1.1s,visibility 1.1s;cursor:pointer}#intro.out{opacity:0;visibility:hidden}#ic{position:absolute;inset:0;width:100%;height:100%}#itx{position:absolute;left:0;right:0;top:16%;text-align:center;color:#fff;pointer-events:none;padding:0 20px}#itx>*{animation:ti 1s both}@keyframes ti{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}#itx small{display:block;letter-spacing:.32em;text-transform:uppercase;font:600 14px var(--ui);color:#dfe6ff}#itx b{display:block;font:400 clamp(3rem,15vw,4.6rem)/1 var(--disp);letter-spacing:.04em;text-shadow:0 0 30px #fff6;margin-bottom:6px}#skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;color:#fff9;font:600 11px var(--ui);letter-spacing:.24em;text-transform:uppercase}
 .off *{animation-play-state:paused!important}
@@ -285,8 +340,8 @@ body.lock{overflow:hidden;height:100vh}#intro{position:fixed;inset:0;z-index:900
     <div class="gang" id="gang"></div><div class="together" id="tog"></div></section>
   <section class="card" id="mount"></section>
   <section class="card rv together-card"><div class="ey">The trip · together</div><h2>From Delhi, <em>one plan for all</em></h2><p class="lead">Travel, hotels and every day on the map are the same for all four of us.</p><div class="dl"><span>🚌</span><div><b>Delhi → Manali, together</b><small id="busl"></small></div></div><div class="cabfin" data-d="all" hidden></div></section>
+  <div id="tools"></div>
   <div id="stays"></div>
-  <div id="cabs"></div>
 </div>
 <div class="sech" id="daysec"><div class="ey">Day by day</div><h2>All six days, <em>in order</em></h2><p>The same plan as the board, readable without the map. Tick off stops as you go.</p></div>
 <main class="wrap dlist" id="dlist"></main>
@@ -677,7 +732,7 @@ const PageSwitch = (() => {
 const CabBook = (() => {
   const LK = 'trip-cabs-v1', STATUS = ['To call', 'Called', 'Quote received', 'Shortlisted', 'Finalised', 'Rejected'];
   const RANK = { Finalised: 0, Shortlisted: 1, 'Quote received': 2, Called: 3, 'To call': 4, Rejected: 5 };
-  let list = store(LK) || [], online = false, editing = null, root = null, sig = '', err = '', open = false, showRej = false;
+  let list = store(LK) || [], online = false, editing = null, root = null, sig = '', err = '', open = false, showRej = false, subs = [], last = 0;
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
   const digits = p => String(p || '').replace(/\D/g, '');
@@ -728,25 +783,23 @@ const CabBook = (() => {
     const ft = el('div', 'cab-ft'); ft.append(el('span', '', (c.whoname ? 'Updated by ' + c.whoname + ' · ' : '') + ago(c.at)));
     const ed = el('button', 'cab-edit', 'Edit'); ed.type = 'button'; ed.dataset.a = 'edit'; ft.appendChild(ed); d.appendChild(ft); return d;
   }
-  /* finalised drivers appear in the main itinerary: under the Delhi bus line, Day 1 pickup, last-day drop */
+  /* the finalised driver appears in the main itinerary: under the Delhi bus line and on every day (pickup, cab today, drop) */
   function paintFin() {
     const fin = list.filter(c => c.status === 'Finalised');
     document.querySelectorAll('.cabfin').forEach(h => {
-      const k = h.dataset.d, label = k === 'pick' ? 'Pickup in Manali' : k === 'drop' ? 'Drop at Jibhi Bus Stop' : 'Our cab', sg = k + JSON.stringify(fin.map(c => [c.id, c.name, c.phone]));
+      const k = h.dataset.d, label = k === 'pick' ? 'Pickup in Manali' : k === 'drop' ? 'Drop at Jibhi Bus Stop' : k === 'day' ? 'Cab today' : 'Our cab', sg = k + JSON.stringify(fin.map(c => [c.id, c.name, c.phone, c.talker]));
       if (h.dataset.s === sg) return; h.dataset.s = sg; h.replaceChildren(); h.hidden = !fin.length;
       fin.forEach(c => { const r = el('div', 'cf-row'); r.append(el('span', 'cf-ic', '🚕'), el('span', 'cf-t', label + ': ' + c.name)); const tn = Number.isInteger(c.talker) && c.talker >= 0 && TRIP.travelers[c.talker] ? TRIP.travelers[c.talker].name : ''; if (tn) r.appendChild(el('span', 'cf-by', 'via ' + tn));
         const n = el('a', 'cf-num', c.phone); n.href = 'tel:' + c.phone.replace(/[^\d+]/g, ''); const w = el('a', 'cf-wa', 'WhatsApp'); w.href = 'https://wa.me/' + waNum(c.phone); w.target = '_blank'; w.rel = 'noopener'; r.append(n, w); h.appendChild(r); });
     });
   }
   function render(force) {
-    paintFin();
+    paintFin(); subs.forEach(f => f());
     if (!root) return;
     const fin = list.filter(c => c.status === 'Finalised'), rej = list.filter(c => c.status === 'Rejected');
-    if (editing || err) open = true;
     if (editing && rej.some(c => c.id === editing)) showRej = true;
-    const s = JSON.stringify([list, editing, err, online, open, showRej]); if (!force && s === sig) return; sig = s;
-    root.classList.toggle('closed', !open); root.querySelector('.cab-sum').setAttribute('aria-expanded', String(open));
-    root.querySelector('.cab-sumt').textContent = !list.length ? 'No drivers yet · tap to add one' : list.length + (list.length === 1 ? ' driver' : ' drivers') + (fin.length ? ' · Finalised: ' + fin.map(c => c.name).join(', ') : ' · none finalised yet');
+    const s = JSON.stringify([list, editing, err, online, showRej]); if (!force && s === sig) return; sig = s;
+    root.querySelector('.cab-sumt').textContent = !list.length ? 'No drivers yet' : list.length + (list.length === 1 ? ' driver' : ' drivers') + (fin.length ? ' · Finalised: ' + fin.map(c => c.name).join(', ') : ' · none finalised yet');
     const box = root.querySelector('.cab-list'); box.replaceChildren();
     if (!list.length && editing !== 'new') box.appendChild(el('p', 'cab-empty', 'No drivers yet. Add the first one you speak to.'));
     sorted().filter(c => c.status !== 'Rejected').forEach(c => box.appendChild(editing === c.id ? form(c) : card(c)));
@@ -792,24 +845,324 @@ const CabBook = (() => {
     else list = list.filter(c => c.id !== id);
     keep(); editing = null; err = ''; render(true);
   }
-  async function poll() { if (document.hidden || editing) return; const r = await api('GET'); if (r && r.cabs) { online = true; list = r.cabs; keep(); render(); } else if (!online) render(); }
-  function mount(host) {
-    if (!host) return; root = el('section', 'card cabs-card');
-    root.innerHTML = '<div class="ey">Getting around</div><h2>Cab drivers, <em>shortlist</em></h2><button type="button" class="cab-sum" data-a="toggle" aria-expanded="false"><span class="cab-sumt"></span><span class="cab-chev">▾</span></button><div class="cab-body"><p class="lead">Talking to several drivers? Log each one here. Anyone with the link can add or edit, and everyone sees changes within seconds. Mark one <b>Finalised</b> and they appear in the main itinerary.</p><div class="cab-list"></div><div class="cab-addwrap"></div><p class="cab-msg"></p></div>';
-    host.appendChild(root);
-    root.addEventListener('click', e => {
+  async function poll() { if (document.hidden || editing) return; last = Date.now(); const r = await api('GET'); if (r && r.cabs) { online = true; list = r.cabs; keep(); render(); } else if (!online) render(); }
+  function start() { poll(); setInterval(() => { if (document.hidden || editing) return; if (Date.now() - last >= (root ? 10000 : 30000)) poll(); }, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); }
+  /* the list lives inside the Trip tools sheet: attach() draws it into the sheet, detach() lets go when the sheet closes */
+  function attach(host) {
+    root = host; sig = '';
+    host.innerHTML = '<p class="lead">Talking to several drivers? Log each one here. Anyone with the link can add or edit, and everyone sees changes within seconds. Mark one <b>Finalised</b> and their name and number show on every day.</p><div class="cab-sumt csum"></div><div class="cab-list"></div><div class="cab-addwrap"></div><p class="cab-msg"></p>';
+    host.addEventListener('click', e => {
       const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, f = b.closest('.cab-form'), cardEl = b.closest('.cab');
-      if (a === 'toggle') { open = !open; render(true); }
-      else if (a === 'rej') { showRej = !showRej; render(true); }
+      if (a === 'rej') { showRej = !showRej; render(true); }
       else if (a === 'add') { editing = 'new'; err = ''; render(true); }
       else if (a === 'edit') { editing = cardEl.dataset.id; err = ''; render(true); }
       else if (a === 'cancel') { editing = null; err = ''; render(true); }
       else if (a === 'save') save(f, editing === 'new' ? null : editing);
       else if (a === 'del') del(editing);
     });
-    render(true); poll(); setInterval(poll, 12000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+    render(true); poll();
   }
-  return { mount, paintFin };
+  function detach() { root = null; editing = null; err = ''; sig = ''; }
+  const summary = () => ({ n: list.length, fin: list.filter(c => c.status === 'Finalised').map(c => c.name) });
+  return { start, attach, detach, on: f => subs.push(f), paintFin, summary };
+})();
+
+
+/* ---------- packing list: a shared checklist. Each item has the people who bring it and a tick for each of them ---------- */
+const Pack = (() => {
+  const LK = 'trip-pack-v1', CATS = ['Documents & money', 'Winter clothes', 'Electronics', 'Health & toiletries', 'Other'];
+  const SUG = ['Thermals', 'Gloves', 'Woollen cap', 'Torch', 'Sunscreen', 'Lip balm', 'Charger', 'Raincoat', 'Power bank', 'Snow boots', 'Umbrella', 'Moisturiser'];
+  let items = store(LK) || [], online = false, root = null, tab = 'all', editing = null, err = '', sig = '', open = false, last = 0, pend = {}, subs = [];
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  const nm = i => (TRIP.travelers[i] || {}).name || '?', col = i => (typeof TCOL !== 'undefined' && TCOL[i]) || '#8a8f98';
+  const arr = m => { const a = []; for (let i = 0; i < 10; i++) if (m & (1 << i)) a.push(i); return a; };
+  const keep = () => store(LK, items), me = () => Ticks.who();
+  const full = i => i.who.length > 0 && i.who.every(p => i.done.includes(p)), left = i => i.who.filter(p => !i.done.includes(p));
+  const doneN = i => i.who.filter(p => i.done.includes(p)).length;
+  async function api(method, body) {
+    if (location.protocol === 'file:') return null;
+    const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 6000);
+    try {
+      const r = await fetch('api/packing', { method, cache: 'no-store', signal: c && c.signal, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+      const j = await r.json().catch(() => null);
+      if (r.ok && j && Array.isArray(j.items)) return { items: j.items.map(x => ({ id: x.id, name: x.name, cat: x.cat, note: x.note, who: arr(x.who), done: arr(x.done), at: x.at })) };
+      return { error: (j && j.error) || '' };
+    } catch { return null; } finally { clearTimeout(t); }
+  }
+  /* take the server's list, but keep this phone's recent taps until the server agrees */
+  function take(srv) {
+    const now = Date.now();
+    for (const k in pend) { const p = pend[k], it = srv.find(x => x.id === p.id); if (p.until < now || !it || it.done.includes(p.p) === p.on) delete pend[k]; else it.done = p.on ? [...it.done, p.p] : it.done.filter(x => x !== p.p); }
+    items = srv; keep(); render();
+  }
+  function summary() {
+    const m = me(), mine = m === null ? [] : items.filter(i => i.who.includes(m));
+    return { hasMe: m !== null, name: m === null ? '' : nm(m), mineDone: mine.filter(i => i.done.includes(m)).length, mineTotal: mine.length, teamDone: items.reduce((a, i) => a + i.done.length, 0), teamTotal: items.reduce((a, i) => a + i.who.length, 0) };
+  }
+  function chip(it, p) {
+    const b = el('button', 'pchip' + (it.done.includes(p) ? ' on' : '') + (p === me() ? ' me' : ''), nm(p)[0].toUpperCase()); b.type = 'button';
+    b.style.setProperty('--c', col(p)); b.dataset.a = 'tick'; b.dataset.id = it.id; b.dataset.p = p; b.setAttribute('aria-label', nm(p) + (it.done.includes(p) ? ' has packed it' : ' has not packed it yet')); return b;
+  }
+  function row(it, mode) {
+    const r = el('div', 'pit' + (full(it) ? ' done' : '')), m = el('div', 'pitm'); m.dataset.a = 'edit'; m.dataset.id = it.id; m.appendChild(el('div', 'pnm', it.name));
+    const sm = el('span', 'psm');
+    if (mode === 'left') { const l = left(it); sm.textContent = l.map(nm).join(', ') + (l.length > 1 ? ' still need' : ' still needs') + ' to pack it'; }
+    else if (mode === 'mine') { const o = it.who.filter(p => p !== me()).map(nm); sm.textContent = (it.note ? it.note + ' · ' : '') + (o.length ? 'also ' + o.join(', ') : 'only you'); }
+    else { if (it.who.length > 1) sm.appendChild(el('span', 'pbadge', doneN(it) + '/' + it.who.length)); if (it.note) sm.appendChild(document.createTextNode(it.note)); }
+    m.appendChild(sm); r.appendChild(m);
+    if (mode === 'mine') { const on = it.done.includes(me()), b = el('button', 'pbig' + (on ? ' on' : ''), on ? '✓' : ''); b.type = 'button'; b.style.setProperty('--c', col(me())); b.dataset.a = 'tick'; b.dataset.id = it.id; b.dataset.p = me(); r.appendChild(b); }
+    else { const c = el('div', 'pchips'); (mode === 'left' ? left(it) : it.who).forEach(p => c.appendChild(chip(it, p))); r.appendChild(c); }
+    return r;
+  }
+  function form(it) {
+    const isNew = !it; it = it || { name: '', cat: 4, note: '', who: TRIP.travelers.map((_, i) => i) };
+    const f = el('div', 'cab-form pf');
+    const nl = el('label', '', 'What is it?'), ni = el('input'); ni.dataset.k = 'name'; ni.maxLength = 60; ni.value = it.name; ni.placeholder = 'e.g. Torch'; nl.appendChild(ni); f.appendChild(nl);
+    if (isNew) { const s = el('div', 'sug'); SUG.forEach(x => { const b = el('button', '', x); b.type = 'button'; b.dataset.a = 'sug'; s.appendChild(b); }); f.appendChild(s); }
+    const gl = el('label', '', 'Group'), gs = el('select'); gs.dataset.k = 'cat'; CATS.forEach((c, k) => { const o = el('option', '', c); o.value = k; if (k === it.cat) o.selected = true; gs.appendChild(o); }); gl.appendChild(gs); f.appendChild(gl);
+    const tl = el('label', '', 'Note (optional)'), ti = el('input'); ti.dataset.k = 'note'; ti.maxLength = 80; ti.value = it.note; ti.placeholder = 'e.g. one each, or 3 pairs'; tl.appendChild(ti); f.appendChild(tl);
+    const wl = el('div', 'pf-who'); wl.appendChild(el('div', 'pf-lab', 'Who brings it?'));
+    const wc = el('div', 'pf-chips'); TRIP.travelers.forEach((t, p) => { const b = el('button', 'wchip' + (it.who.includes(p) ? ' on' : ''), nm(p)[0].toUpperCase()); b.type = 'button'; b.style.setProperty('--c', col(p)); b.dataset.a = 'who'; b.dataset.p = p; b.setAttribute('aria-label', nm(p)); wc.appendChild(b); });
+    const all = el('button', 'wq', 'All ' + TRIP.travelers.length); all.type = 'button'; all.dataset.a = 'all'; const jm = el('button', 'wq', 'Just me'); jm.type = 'button'; jm.dataset.a = 'me'; wc.append(all, jm); wl.appendChild(wc);
+    wl.appendChild(el('div', 'pf-hint', 'Pick one person or several. Each person ticks their own circle.')); f.appendChild(wl);
+    const bar = el('div', 'cab-bar'), sv = el('button', 'cab-pri', isNew ? 'Add to the list' : 'Save'), cn = el('button', '', 'Cancel'); sv.type = cn.type = 'button'; sv.dataset.a = 'save'; cn.dataset.a = 'cancel'; bar.append(sv, cn);
+    if (!isNew) { const d = el('button', 'cab-del', 'Delete'); d.type = 'button'; d.dataset.a = 'del'; bar.appendChild(d); }
+    f.appendChild(bar); return f;
+  }
+  function render(force) {
+    subs.forEach(f => f());
+    if (!root) return;
+    const s = JSON.stringify([items, tab, editing, err, online, me()]); if (!force && s === sig) return; sig = s;
+    const as = root.querySelector('.pk-as'); as.replaceChildren();
+    if (me() === null) { as.append('Not sure who you are yet. '); const b = el('button', '', 'Pick your name'); b.type = 'button'; b.dataset.a = 'who-am-i'; as.appendChild(b); }
+    else { as.append('Packing as '); as.appendChild(el('b', '', nm(me()))); as.append(' '); const b = el('button', '', 'change'); b.type = 'button'; b.dataset.a = 'who-am-i'; as.appendChild(b); }
+    const tabs = root.querySelector('.pk-tabs'); tabs.replaceChildren();
+    [['all', 'Everyone'], ['mine', 'Mine'], ['left', 'Still to pack']].forEach(([k, t]) => { const b = el('button', tab === k ? 'on' : '', t); b.type = 'button'; b.dataset.a = 'tab'; b.dataset.t = k; tabs.appendChild(b); });
+    let a = items.slice(); if (tab === 'mine') a = me() === null ? [] : a.filter(i => i.who.includes(me())); if (tab === 'left') a = a.filter(i => !full(i));
+    const box = root.querySelector('.pk-list'); box.replaceChildren();
+    if (!a.length) box.appendChild(el('div', 'pempty', tab === 'left' ? (items.length ? 'Everything is packed. Nothing missing.' : 'No items yet.') : tab === 'mine' ? (me() === null ? 'Pick your name to see your items.' : 'Nothing is assigned to you yet.') : 'No items yet. Add the first one below.'));
+    CATS.forEach((c, k) => { const g = a.filter(i => i.cat === k); if (!g.length) return; const h = el('div', 'tcat'); h.append(el('span', '', c), el('span', '', tab === 'left' ? g.length + ' left' : g.filter(full).length + '/' + g.length)); box.appendChild(h); g.forEach(i => box.appendChild(editing === i.id ? form(i) : row(i, tab))); });
+    const add = root.querySelector('.pk-addwrap'); add.replaceChildren();
+    if (editing === 'new') add.appendChild(form(null)); else { const b = el('button', 'cab-add', '+ Add an item'); b.type = 'button'; b.dataset.a = 'add'; add.appendChild(b); }
+    const msg = root.querySelector('.pk-msg'); msg.textContent = err || (online ? '' : 'Saved on this phone only. The shared list isn\'t available right now.'); msg.classList.toggle('bad', !!err);
+  }
+  async function toggle(id, p) {
+    const it = items.find(x => x.id === id); if (!it || !it.who.includes(p)) return;
+    const on = !it.done.includes(p); it.done = on ? [...it.done, p] : it.done.filter(x => x !== p); keep(); render(true);
+    if (!online) return;
+    pend[id + ':' + p] = { id, p, on, until: Date.now() + 15000 };
+    const r = await api('POST', { op: 'toggle', id, p, on });
+    if (r && r.items) take(r.items); else if (r && r.error) { err = r.error; render(true); }
+  }
+  function readForm(f) { return { name: f.querySelector('[data-k=name]').value.trim(), cat: +f.querySelector('[data-k=cat]').value, note: f.querySelector('[data-k=note]').value.trim(), who: [...f.querySelectorAll('.wchip.on')].map(b => +b.dataset.p) }; }
+  async function save(f) {
+    const id = editing === 'new' ? null : editing, v = readForm(f); err = '';
+    if (!v.name) { err = 'Type what it is first'; return render(true); }
+    if (!v.who.length) { err = 'Pick at least one person'; return render(true); }
+    const wn = me() === null ? '' : nm(me());
+    if (online) {
+      const r = await api('POST', { op: id ? 'update' : 'add', id, ...v, whoname: wn });
+      if (r && r.items) { items = r.items; keep(); editing = null; return render(true); }
+      if (r && r.error) { err = r.error; return render(true); }
+      online = false;
+    }
+    const rec = id ? { ...items.find(x => x.id === id), ...v, at: Date.now() } : { id: 'l' + Date.now(), ...v, done: [], at: Date.now() };
+    rec.done = rec.done.filter(p => rec.who.includes(p));
+    items = id ? items.map(x => x.id === id ? rec : x) : [...items, rec]; keep(); editing = null; render(true);
+  }
+  async function del(id) {
+    const it = items.find(x => x.id === id); if (!it || !confirm('Delete "' + it.name + '" from the list for everyone?')) return;
+    if (online) { const r = await api('POST', { op: 'delete', id }); if (r && r.items) items = r.items; else { err = (r && r.error) || 'Could not delete'; return render(true); } }
+    else items = items.filter(x => x.id !== id);
+    keep(); editing = null; err = ''; render(true);
+  }
+  async function poll() { if (document.hidden || editing) return; last = Date.now(); const r = await api('GET'); if (r && r.items) { online = true; take(r.items); } else if (!online) render(); }
+  function start() { Ticks.on(() => render()); poll(); setInterval(() => { if (document.hidden || editing) return; if (Date.now() - last >= (root ? 10000 : 30000)) poll(); }, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); }
+  function attach(host) {
+    root = host; sig = '';
+    host.innerHTML = '<p class="lead">Add what we need to take. Each item can be for one person or for all four, and everyone ticks their own circle. Anyone can tick anyone\'s circle.</p><div class="pk-as"></div><div class="pk-tabs ttabs"></div><div class="pk-list tlist"></div><div class="pk-addwrap"></div><p class="cab-msg pk-msg"></p><p class="thint">Tap an item\'s name to edit it.</p>';
+    host.addEventListener('click', e => {
+      const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, f = b.closest('.pf');
+      if (a === 'tab') { tab = b.dataset.t; if (tab === 'mine' && me() === null) Ticks.askWho(() => render(true)); render(true); }
+      else if (a === 'who-am-i') Ticks.askWho(() => render(true));
+      else if (a === 'tick') toggle(b.dataset.id, +b.dataset.p);
+      else if (a === 'edit') { editing = b.dataset.id; err = ''; render(true); }
+      else if (a === 'add') { editing = 'new'; err = ''; render(true); }
+      else if (a === 'cancel') { editing = null; err = ''; render(true); }
+      else if (a === 'save') save(f);
+      else if (a === 'del') del(editing);
+      else if (a === 'who') b.classList.toggle('on');
+      else if (a === 'all') f.querySelectorAll('.wchip').forEach(x => x.classList.add('on'));
+      else if (a === 'me') { const go = () => { f.querySelectorAll('.wchip').forEach(x => x.classList.toggle('on', +x.dataset.p === me())); }; if (me() === null) Ticks.askWho(go); else go(); }
+      else if (a === 'sug') { const i = f.querySelector('[data-k=name]'); i.value = b.textContent; i.focus(); }
+    });
+    render(true); poll();
+  }
+  function detach() { root = null; editing = null; err = ''; sig = ''; }
+  return { start, attach, detach, on: f => subs.push(f), summary };
+})();
+
+
+/* ---------- Bus details: the pencil on the "Delhi → Manali, together" card edits them in a sheet.
+   Shared through /api/bus when the server has it (anyone with the link, one step of Undo); otherwise kept on this phone only.
+   Until someone saves here, the admin page's bus fields are used. ---------- */
+const Bus = (() => {
+  const LK = 'trip-bus-v1', KEYS = ['operator', 'date', 'dep', 'bay', 'arr', 'note', 'dname', 'dphone'];
+  const base = Object.assign({}, TRIP.bus);                       // what the admin page has: shown until a saved version exists
+  let st = store(LK) || { bus: null, canUndo: false, prev: null }, online = false, open = false, err = '', ov = null, pen, cap, fin;
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  const waNum = p => { let d = String(p || '').replace(/\D/g, ''); if (d.length === 11 && d[0] === '0') d = d.slice(1); return d.length === 10 ? '91' + d : d; };
+  const fields = b => { const o = {}; KEYS.forEach(k => o[k] = (b && b[k]) || ''); return o; };
+  async function api(method, body) {
+    if (location.protocol === 'file:') return null;
+    const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 6000);
+    try {
+      const r = await fetch('api/bus', { method, cache: 'no-store', signal: c && c.signal, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+      const j = await r.json().catch(() => null);
+      if (r.ok && j && 'bus' in j) return { bus: j.bus, canUndo: !!j.canUndo };
+      return { error: (j && j.error) || '', status: r.status };
+    } catch { return null; } finally { clearTimeout(t); }
+  }
+  function take(s, flash) {
+    st = { bus: s.bus, canUndo: !!s.canUndo, prev: s.prev || null }; store(LK, st);
+    Object.assign(TRIP.bus, s.bus ? fields(s.bus) : base); paint(flash);
+  }
+  function paint(flash) {
+    const l = document.getElementById('busl'); if (!l) return; l.textContent = busLine();
+    const b = st.bus;
+    if (cap) { cap.hidden = !b; if (b) cap.textContent = 'Bus details updated by ' + (b.by || 'someone') + ' · ' + ago(b.at); }
+    if (fin) {
+      fin.replaceChildren(); fin.hidden = !(b && b.dphone);
+      if (b && b.dphone) {
+        const r = el('div', 'cf-row'); r.append(el('span', 'cf-ic', '🚌'), el('span', 'cf-t', 'Bus: ' + (b.dname || 'driver')));
+        const n = el('a', 'cf-num', b.dphone); n.href = 'tel:' + b.dphone.replace(/[^\d+]/g, ''); const w = el('a', 'cf-wa', 'WhatsApp'); w.href = 'https://wa.me/' + waNum(b.dphone); w.target = '_blank'; w.rel = 'noopener'; r.append(n, w); fin.appendChild(r);
+      }
+    }
+    if (flash && pen && pen.parentNode.animate) pen.parentNode.animate([{ boxShadow: '0 0 0 0 rgba(232,116,59,.5)' }, { boxShadow: '0 0 0 14px rgba(232,116,59,0)' }], { duration: 900 });
+  }
+  const field = (label, key, v, o = {}) => { const l = el('label', '', label), i = el('input'); i.value = v || ''; i.maxLength = o.max || 60; i.dataset.k = key; i.type = o.type || 'text'; if (o.mode) i.inputMode = o.mode; if (o.ph) i.placeholder = o.ph; l.appendChild(i); return l; };
+  function sheet() {
+    const box = ov.firstChild, b = fields(Object.assign({}, TRIP.bus, st.bus)); box.replaceChildren();
+    const h = el('div', 'tsh-h'); h.appendChild(el('h3', '', 'Edit bus details')); const x = el('button', 'tx', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); h.appendChild(x); box.appendChild(h);
+    const body = el('div', 'tsh-body'); box.appendChild(body);
+    body.appendChild(el('p', 'lead', 'Change anything that has changed, like a new bay or a delay. Everyone sees it within seconds.'));
+    const meta = el('div', 'bus-meta'); meta.appendChild(el('span', '', st.bus ? 'Last update: ' + (st.bus.by || 'someone') + ' · ' + ago(st.bus.at) : 'Nothing saved here yet'));
+    if (st.canUndo) { const u = el('button', '', 'Undo last change'); u.type = 'button'; u.dataset.a = 'undo'; meta.appendChild(u); } body.appendChild(meta);
+    const f = el('div', 'cab-form pf');
+    f.append(field('Operator', 'operator', b.operator, { ph: 'e.g. HRTC Volvo' }), field('Date', 'date', b.date, { type: 'date', max: 10 }), field('Departs', 'dep', b.dep, { ph: 'e.g. 19:30', max: 12 }),
+      field('Boarding bay / point', 'bay', b.bay, { ph: 'e.g. 12, or "near the Metro gate"' }), field('Arrives', 'arr', b.arr, { ph: 'e.g. 08:00', max: 30 }), field('Note (optional)', 'note', b.note, { max: 120, ph: 'e.g. seats 14 to 17' }),
+      field('Driver or conductor name', 'dname', b.dname, { max: 40 }), field('Their phone (optional)', 'dphone', b.dphone, { max: 20, type: 'tel', mode: 'tel', ph: '98xxxxxxxx' }));
+    const m = el('p', 'cab-msg' + (err ? ' bad' : ''), err || (online ? '' : "Saved on this phone only. The shared copy isn't available right now.")); f.appendChild(m);
+    const bar = el('div', 'cab-bar'), save = el('button', 'cab-pri', 'Save'), cancel = el('button', '', 'Cancel'); save.type = cancel.type = 'button'; save.dataset.a = 'save'; cancel.dataset.a = 'cancel'; bar.append(save, cancel); f.appendChild(bar); body.appendChild(f);
+  }
+  function openS() {
+    if (!ov) {
+      ov = el('div'); ov.id = 'busov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.appendChild(el('div', 'toolbox')); document.body.appendChild(ov);
+      ov.addEventListener('click', e => {
+        if (e.target === ov || e.target.closest('.tx')) return closeS();
+        const a = e.target.closest('[data-a]'); if (!a) return;
+        if (a.dataset.a === 'cancel') closeS(); else if (a.dataset.a === 'save') save(); else if (a.dataset.a === 'undo') undo();
+      });
+    }
+    open = true; err = ''; sheet(); ov.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+    try { history.pushState({ bus: 1 }, ''); } catch {}
+    poll();
+  }
+  function closeS(fromPop) {
+    if (!open) return; open = false; ov.classList.remove('on'); document.documentElement.style.overflow = '';
+    if (!fromPop) { try { if (history.state && history.state.bus) history.back(); } catch {} }
+  }
+  const who = () => { const w = Ticks.who(); return { who: w, whoname: w === null ? '' : TRIP.travelers[w].name }; };
+  async function save() {
+    const v = {}; ov.querySelectorAll('.pf [data-k]').forEach(i => v[i.dataset.k] = i.value.trim()); err = '';
+    if (v.dphone && v.dphone.replace(/\D/g, '').length < 7) { err = 'That phone number looks too short'; return sheet(); }
+    if (online && Ticks.who() === null) return Ticks.askWho(() => save());
+    const w = who();
+    if (online) {
+      const r = await api('POST', { op: 'save', f: v, base: fields(base), ...w });
+      if (r && 'bus' in r) { take(r, true); return closeS(); }
+      if (r && r.error) { err = r.error; return sheet(); }
+      online = false;                                   // server went away: carry on locally
+    }
+    const prev = st.bus || Object.assign({}, fields(base));
+    st = { bus: { ...v, by: w.whoname || 'this phone', at: Date.now() }, canUndo: true, prev }; store(LK, st); Object.assign(TRIP.bus, v); closeS(); paint(true);
+  }
+  async function undo() {
+    err = '';
+    if (online) {
+      if (Ticks.who() === null) return Ticks.askWho(() => undo());
+      const r = await api('POST', { op: 'undo', ...who() });
+      if (r && 'bus' in r) { take(r, true); return closeS(); }
+      err = (r && r.error) || 'Could not undo'; return sheet();
+    }
+    if (!st.prev) return;
+    st = { bus: { ...st.prev, by: 'this phone', at: Date.now() }, canUndo: false, prev: null }; store(LK, st); Object.assign(TRIP.bus, st.bus); closeS(); paint(true);
+  }
+  async function poll() { if (document.hidden) return; const r = await api('GET'); if (r && 'bus' in r) { online = true; if (!open) take(r); else if (JSON.stringify(r.bus) !== JSON.stringify(st.bus)) { take(r); sheet(); } } }
+  function mount() {
+    const dl = document.querySelector('.together-card .dl'); if (!dl) return;
+    pen = el('button', 'bus-edit'); pen.type = 'button'; pen.setAttribute('aria-label', 'Edit bus details');
+    pen.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+    dl.appendChild(pen); pen.addEventListener('click', openS);
+    cap = el('div', 'bus-upd'); cap.hidden = true; fin = el('div', 'cabfin busfin'); fin.hidden = true;
+    dl.after(cap); cap.after(fin);
+    addEventListener('popstate', () => closeS(true)); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeS(); });
+    if (st.bus) Object.assign(TRIP.bus, fields(st.bus));
+    paint(); poll();
+    setInterval(() => { if (!open) { paint(); if (!document.hidden) poll(); } }, 30000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+  }
+  return { mount };
+})();
+
+/* ---------- Trip tools: one compact card with two tiles; each opens its list as a sheet over the page ---------- */
+const Tools = (() => {
+  let ov = null, box = null, openK = null;
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  const ICON = {
+    pack: '<svg viewBox="0 0 24 24" fill="none" stroke="#6b5a3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V5a4 4 0 0 1 8 0v2"/><rect x="4" y="7" width="16" height="14" rx="3"/><path d="M4 13h16M10 13v2h4v-2"/></svg>',
+    cab: '<svg viewBox="0 0 24 24" fill="none" stroke="#6b5a3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.6-5.2A2 2 0 0 1 8.5 9.4h7a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg>' };
+  function mount(host) {
+    if (!host) return;
+    const card = el('section', 'card tools-card');
+    card.innerHTML = '<div class="ey">Trip tools <i>shared with all four</i></div><div class="tiles">'
+      + '<button type="button" class="tile" data-tool="pack"><div class="tt"><div class="ic">' + ICON.pack + '</div><b>Packing list</b></div><span class="lv" id="tPack"></span><div class="mini"><i id="tBar"></i></div></button>'
+      + '<button type="button" class="tile" data-tool="cab"><div class="tt"><div class="ic">' + ICON.cab + '</div><b>Cab drivers</b></div><span class="lv" id="tCab"></span></button></div>';
+    host.appendChild(card);
+    card.addEventListener('click', e => { const t = e.target.closest('[data-tool]'); if (t) open(t.dataset.tool); });
+    const paint = () => {
+      const p = Pack.summary(), tp = card.querySelector('#tPack'); tp.replaceChildren();
+      if (!p.teamTotal) { tp.append('No items yet', document.createElement('br'), 'tap to add'); }
+      else { if (p.hasMe) { tp.appendChild(el('b', '', p.mineDone + '/' + p.mineTotal)); tp.append(' yours (' + p.name + ')'); } else tp.append('Pick who you are inside'); tp.append(document.createElement('br'), 'team ' + p.teamDone + '/' + p.teamTotal); }
+      card.querySelector('#tBar').style.width = p.teamTotal ? Math.round(p.teamDone / p.teamTotal * 100) + '%' : '0%';
+      const c = CabBook.summary(), tc = card.querySelector('#tCab'); tc.replaceChildren();
+      if (c.fin.length) { tc.appendChild(el('b', '', c.fin.join(', '))); tc.append(document.createElement('br'), 'finalised'); }
+      else tc.append(c.n ? c.n + (c.n === 1 ? ' driver' : ' drivers') : 'No drivers yet', document.createElement('br'), c.n ? 'none finalised yet' : 'tap to add');
+    };
+    CabBook.on(paint); Pack.on(paint); Ticks.on(paint);
+    CabBook.start(); Pack.start(); paint(); CabBook.paintFin();
+    addEventListener('popstate', () => close(true));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  }
+  function open(k) {
+    if (!ov) {
+      ov = el('div'); ov.id = 'toolov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); box = el('div', 'toolbox'); ov.appendChild(box); document.body.appendChild(ov);
+      ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.tx')) close(); });
+    }
+    openK = k; box.replaceChildren();
+    const h = el('div', 'tsh-h'); h.appendChild(el('h3', '', k === 'pack' ? 'Packing list' : 'Cab drivers')); const x = el('button', 'tx', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); h.appendChild(x); box.appendChild(h);
+    const body = el('div', 'tsh-body'); box.appendChild(body);
+    (k === 'pack' ? Pack : CabBook).attach(body);
+    ov.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+    try { history.pushState({ tool: 1 }, ''); } catch {}
+    x.focus();
+  }
+  function close(fromPop) {
+    if (!openK) return;
+    (openK === 'pack' ? Pack : CabBook).detach(); openK = null; ov.classList.remove('on'); document.documentElement.style.overflow = '';
+    if (!fromPop) { try { if (history.state && history.state.tool) history.back(); } catch {} }
+  }
+  return { mount };
 })();
 /* ===== flat illustration kit: faceted Himalaya + Himachal landmarks (SVG strings) ===== */
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -1191,11 +1544,11 @@ function tokStep(dt, t) { TK.forEach((k, i) => { const tg = ease(clamp(tProg(TS[
 /* ---------- day content ---------- */
 const ICO = { mt: '<svg width="18" height="14" viewBox="0 0 18 14"><path d="M0 14 L6 3 L9 8 L12 1 L18 14Z" fill="#7c97af"/><path d="M12 1 L14 5 L12 4 L10.4 5Z M6 3 L7.4 5.4 L6 4.8 L4.6 5.4Z" fill="#fff"/></svg>', moon: '<svg width="16" height="16" viewBox="0 0 16 16"><path d="M11.5 2.2A6.4 6.4 0 1 0 14 11.3 5.2 5.2 0 0 1 11.5 2.2Z" fill="#e6b43a"/></svg>', bus: '<svg width="18" height="16" viewBox="0 0 18 16"><rect x="1" y="2" width="16" height="9" rx="2" fill="#f4efe6" stroke="#b9b0a0"/><rect x="1" y="7" width="16" height="2" fill="#c0392b"/><circle cx="5" cy="12" r="2" fill="#2b2b2b"/><circle cx="13" cy="12" r="2" fill="#2b2b2b"/></svg>' };
 const rel = Math.max(...TRIP.days.map(d => d.alt));
-const stopsHTML = d => `${d.n === 1 ? '<div class="cabfin" data-d="pick" hidden></div>' : d.n === TRIP.days[TRIP.days.length - 1].n ? '<div class="cabfin" data-d="drop" hidden></div>' : ''}<ul class="stops">${d.stops.map((s, i) => `<li data-k="${d.n}-${i}"><span class="e">${esc(s[0])}</span><span><b>${esc(s[1])}</b>${s[2] ? `<small>${esc(s[2])}</small>` : ''}</span><span class="by" hidden></span><span class="ck">✓</span></li>`).join('')}</ul>${tickBar(d.n)}`;
+const stopsHTML = d => `<div class="cabfin" data-d="${d.n === 1 ? 'pick' : d.n === TRIP.days[TRIP.days.length - 1].n ? 'drop' : 'day'}" hidden></div><ul class="stops">${d.stops.map((s, i) => `<li data-k="${d.n}-${i}"><span class="e">${esc(s[0])}</span><span><b>${esc(s[1])}</b>${s[2] ? `<small>${esc(s[2])}</small>` : ''}</span><span class="by" hidden></span><span class="ck">✓</span></li>`).join('')}</ul>${tickBar(d.n)}`;
 const altHTML = d => `<div class="alt">${ICO.mt}<div class="b"><i style="width:${Math.round(d.alt / rel * 100)}%"></i></div><b>${fmt(d.alt)} m</b></div>`;
 const ovHTML = d => stayLineHTML(d.n) || `<div class="ov">${ICO.bus} Homeward, full of mountains</div>`;
 const headHTML = (d, i) => `<div class="dhd" style="--tc:${DC[i]}"><div class="tl-sq"><div><b>${d.n}</b><small>${esc(d.date.toUpperCase())}</small></div></div><div><div class="dt">${esc(d.dow)} · ${esc(d.date)}</div><h3>${esc(d.title)}</h3><div class="rt">${esc(d.from)}${d.to !== d.from ? ' → ' + esc(d.to) : ' · round trip'}</div></div></div>`;
-$('#stays').innerHTML = staysCardHTML(); CabBook.mount($('#cabs'));
+$('#stays').innerHTML = staysCardHTML(); Tools.mount($('#tools'));
 $('#dlist').innerHTML = DAYS.map((d, i) => `<article class="card rv" id="day${d.n}" style="--tc:${DC[i]}">${headHTML(d, i)}${altHTML(d)}${stopsHTML(d)}${ovHTML(d)}</article>`).join('');
 function paint() { paintTicks(); DAYS.forEach((d, i) => $('#tile' + i).classList.toggle('full', d.stops.length > 0 && d.stops.every((s, k) => Ticks.has(d.n + '-' + k)))); }
 Ticks.on(paint);
@@ -1240,7 +1593,7 @@ function toJourney() { setTimeout(() => { const m = $('#mount'); scrollTo({ top:
 function goTraveler(i) { select(i); const b = $$('#gang button')[i]; if (b) { b.classList.remove('wave'); void b.offsetWidth; b.classList.add('wave'); setTimeout(() => b.classList.remove('wave'), 2000); } toJourney(); }
 function trowUI() { $('#trow').innerHTML = '<span class="tl">Getting to Delhi</span>' + TS.map((t, i) => { const k = curLeg(t); return `<button data-i="${i}" style="--c:${TCOL[i]}" class="${i === SEL ? 'on' : ''}${tDone(t) ? ' dn' : ''}"><i>${initials(t)}</i>${esc(short(t))}<small>${esc(tLabel(t))}</small></button>`; }).join(''); }
 $('#trow').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goTraveler(+b.dataset.i); });
-onChange(() => { viz(); trowUI(); }); mount($('#mount')); select(0); trowUI(); Ticks.start(); pinGang(SKIN); $('#busl').textContent = busLine();
+onChange(() => { viz(); trowUI(); }); mount($('#mount')); select(0); trowUI(); Ticks.start(); pinGang(SKIN); $('#busl').textContent = busLine(); Bus.mount();
 /* ---------- ambient loop ---------- */
 const needle = $('#needle'), clouds = $$('#clouds > g').map((g, i) => ({ g, x: [60, 260, 180][i], y: [118, 168, 330][i], s: [1, .8, .7][i], v: [.004, .0028, .0034][i] }));
 let SCW = bsvg.clientWidth / 400; addEventListener("resize", () => SCW = bsvg.clientWidth / 400); const sc = () => SCW;

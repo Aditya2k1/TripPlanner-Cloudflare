@@ -21,7 +21,10 @@
 | 🗺️ **Map Quest** | A board-game map. Tap a day and the tempo traveller drives the route |
 | 🧍 **Our journeys** | Each friend's train, PNR, berth and status (CNF → Yet to board → Boarded → Reached, from the timetable) |
 | ✅ **Shared ticks** | Tick a stop and everyone sees it, with your initial, within seconds |
-| 🚕 **Cab shortlist** | A shared list of drivers (name, phone, source, link, status). Mark one Finalised and it appears in the itinerary |
+| 🚕 **Cab shortlist** | A shared list of drivers (name, phone, source, link, status). Mark one Finalised and their name and number show on every day |
+| 🚌 **Bus details** | Pencil on the "Delhi → Manali, together" card edits operator, bay, times and the driver's number; shared through `/api/bus`, one step of Undo |
+| 🎒 **Trip tools** | One compact card with a packing list and a cab-driver list, each opening as a sheet over the page |
+| 🎒 **Packing list** | A shared checklist: choose who brings each item (one person, several or all four) and everyone ticks their own circle |
 | 🏨 **Stays** | Hotels per night, one tap to Google Maps |
 | 🦅 **Bird's-eye switch** | Moods tilts flat into the map; Map Quest dives into the Manali pin |
 | 🔐 **Admin page** | Edit trains, bus, hotels and stops; saving updates both pages for everyone |

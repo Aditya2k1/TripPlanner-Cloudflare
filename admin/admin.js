@@ -50,15 +50,12 @@
   }
   function meetBus() {
     D.meet = D.meet || {}; D.bus = D.bus || {};
-    return section('Meeting point and bus', 'Everyone travels on their own until the meeting point; from there the bus is shared. Empty bus fields show as "to be added".',
+    return section('Meeting point and bus', 'Everyone travels on their own until the meeting point; from there the bus is shared.',
       el('div', { class: 'grid' },
         field('Meeting point', D.meet, 'name'), field('City', D.meet, 'city'),
         field('Maps search text', D.meet, 'q'), field('Note under the meeting point', D.meet, 'note')),
       el('div', { class: 'box' }, el('h3', { text: 'Delhi → hills bus' }),
-        el('div', { class: 'grid' },
-          field('Operator', D.bus, 'operator', { ph: 'e.g. HRTC Volvo' }), field('Bus date', D.bus, 'date', { type: 'date' }),
-          field('Departs', D.bus, 'dep', { ph: 'e.g. 19:30' }), field('Boarding bay', D.bus, 'bay', { ph: 'e.g. 12' }),
-          field('Arrives', D.bus, 'arr', { ph: 'e.g. 08:00' }), field('Extra note', D.bus, 'note'))));
+        el('p', { text: 'Bus details are now edited on the site itself: tap the pencil on the "Delhi → Manali, together" card. Whatever is saved there is what everyone sees. The older values saved here are only used until the first edit on the site.' })));
   }
   const TRAIN_F = [['Train no.', 'no'], ['Train name', 'tn'], ['From station', 'from'], ['To station', 'to'], ['Departure date', 'date', 'date'], ['Departs (HH:MM)', 'dep', 'time'], ['Arrival date', 'adate', 'date'], ['Arrives (HH:MM)', 'arr', 'time'], ['PNR', 'pnr'], ['Coach · berth', 'seat'], ['Class', 'cls'], ['Platform', 'plat'], ['Rail km', 'km', 'number']];
   function legBox(t, j, redraw) {
