@@ -60,9 +60,9 @@
   const TRAIN_F = [['Train no.', 'no'], ['Train name', 'tn'], ['From station', 'from'], ['To station', 'to'], ['Departure date', 'date', 'date'], ['Departs (HH:MM)', 'dep', 'time'], ['Arrival date', 'adate', 'date'], ['Arrives (HH:MM)', 'arr', 'time'], ['PNR', 'pnr'], ['Coach · berth', 'seat'], ['Class', 'cls'], ['Platform', 'plat'], ['Rail km', 'km', 'number']];
   function legBox(t, j, redraw) {
     const l = t.legs[j], box = el('div', { class: 'box' });
-    const head = el('h3', {}, `Leg ${j + 1}: ${l.t === 'road' ? 'road' : 'train'}`,
+    const head = el('h3', {}, `${t.isRet ? 'Return train' : 'Leg'} ${j + 1}${t.isRet ? '' : ': ' + (l.t === 'road' ? 'road' : 'train')}`,
       j > 0 ? btn('↑', () => { [t.legs[j - 1], t.legs[j]] = [t.legs[j], t.legs[j - 1]]; mark(); redraw(); }) : null,
-      t.legs.length > 1 ? el('button', { class: 'x', type: 'button', text: 'Remove', on: { click: () => { if (confirm('Remove this leg?')) { t.legs.splice(j, 1); mark(); redraw(); } } } }) : null);
+      t.legs.length > 1 || t.isRet ? el('button', { class: 'x', type: 'button', text: 'Remove', on: { click: () => { if (confirm('Remove this leg?')) { t.legs.splice(j, 1); mark(); redraw(); } } } }) : null);
     const g = el('div', { class: 'grid' });
     if (l.t === 'road') g.append(field('Mode', l, 'mode', { type: 'select', options: ['Metro', 'Cab', 'Bus'] }), field('From', l, 'from'), field('To', l, 'to'));
     else for (const [lab, k, ty] of TRAIN_F) g.append(field(lab, l, k, { type: ty, num: ty === 'number', mode: k === 'pnr' ? 'numeric' : undefined }));
@@ -79,21 +79,22 @@
           t.legs.length < 4 ? btn('+ Train leg', () => { t.legs.push({ t: 'train', from: '', to: '', no: '', tn: '', date: '', dep: '', adate: '', arr: '', pnr: '', seat: '', cls: '', plat: '', km: '', bk: 'CNF' }); mark(); redraw(); }) : null,
           t.legs.length < 4 ? btn('+ Metro / cab leg', () => { t.legs.push({ t: 'road', mode: 'Metro', from: '', to: D.meet.name }); mark(); redraw(); }) : null));
         redraw();
+        /* the way home: optional list of trains. Empty = the site uses the return tickets built into it. */
+        const rt = { legs: Array.isArray(t.ret) ? t.ret : (t.ret = []), isRet: true }, rlegs = el('div');
+        const redrawR = () => rlegs.replaceChildren(el('h4', { text: 'Way home (Delhi to home city)' }), el('p', { class: 'hint', text: 'Leave this empty to show the return tickets built into the site. Add a train here to replace them.' }),
+          ...rt.legs.map((_, j) => legBox(rt, j, redrawR)),
+          rt.legs.length < 2 ? btn('+ Return train', () => { rt.legs.push({ t: 'train', from: '', to: '', no: '', tn: '', date: '', dep: '', adate: '', arr: '', pnr: '', seat: '', cls: '', plat: '', bk: 'CNF' }); mark(); redrawR(); }) : null);
+        redrawR();
         return el('div', { class: 'box' }, el('h3', { text: `${i + 1}. ${t.name || 'Traveler'}` }),
-          el('div', { class: 'grid' }, field('Name', t, 'name'), field('Home city', t, 'home'), field('Shares a train with', t, 'with', { ph: 'name, optional' })), legs);
+          el('div', { class: 'grid' }, field('Name', t, 'name'), field('Home city', t, 'home'), field('Shares a train with', t, 'with', { ph: 'name, optional' })), legs, rlegs);
       }));
     };
     draw();
     return wrap;
   }
   function stays() {
-    const wrap = section('Where we stay', 'Check-in/out dates decide which night shows under each day. One hotel per line.');
-    const body = el('div'); wrap.append(body);
-    const draw = () => body.replaceChildren(...D.stays.map((s, i) => el('div', { class: 'box' },
-      el('h3', {}, s.town || 'Stay', el('button', { class: 'x', type: 'button', text: 'Remove', on: { click: () => { if (confirm('Remove this stay?')) { D.stays.splice(i, 1); mark(); draw(); } } } })),
-      el('div', { class: 'grid' }, field('Town', s, 'town'), field('Check-in', s, 'in', { type: 'date' }), field('Check-out', s, 'out', { type: 'date' })),
-      lines('Hotels', s, 'hotels', 'Hotel name'))), btn('+ Add stay', () => { D.stays.push({ town: '', in: '', out: '', hotels: [] }); mark(); draw(); }));
-    draw();
+    const wrap = section('Where we stay', 'Hotels are now edited on the site itself: tap the pencil on the "Where we stay" card. Whatever is saved there is what everyone sees. The list below is the version saved here; it shows only until the first edit on the site, and is kept as the Undo fallback.');
+    wrap.append(el('div', { class: 'box' }, ...D.stays.map(s => el('p', { text: `${s.town || 'Stay'} · ${s.in || '?'} to ${s.out || '?'} · ${(s.hotels || []).map(h => (typeof h === 'string' ? h : h.n)).join(', ') || 'no hotels'}` }))));
     return wrap;
   }
   function stopRows(d) {

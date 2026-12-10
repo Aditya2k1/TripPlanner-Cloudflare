@@ -23,6 +23,8 @@
 | ✅ **Shared ticks** | Tick a stop and everyone sees it, with your initial, within seconds |
 | 🚕 **Cab shortlist** | A shared list of drivers (name, phone, source, link, status). Mark one Finalised and their name and number show on every day |
 | 🚌 **Bus details** | Pencil on the "Delhi → Manali, together" card edits operator, bay, times and the driver's number; shared through `/api/bus`, one step of Undo |
+| 🏠 **Way home** | "Getting home" block on the last day (shared bus pencil + a ticket per person) and a Going / Coming back switch in each traveler's panel |
+| 🏨 **Hotels** | Pencil on "Where we stay": edit places, dates, hotels, optional Google Maps link; every day updates |
 | 🎒 **Trip tools** | One compact card with a packing list and a cab-driver list, each opening as a sheet over the page |
 | 🎒 **Packing list** | A shared checklist: choose who brings each item (one person, several or all four) and everyone ticks their own circle |
 | 🏨 **Stays** | Hotels per night, one tap to Google Maps |

@@ -88,7 +88,7 @@ h2{font:400 2.05rem/1.06 var(--disp);margin:8px 0 6px}h2 em{color:var(--acc)}
 .stops li:active{transform:scale(.98)}.stops .e{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:#f6efe3}
 .stops b{font-weight:600}.stops small{display:block;color:var(--acc);font-size:12.5px}
 .stops .ck{margin-left:auto;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #e1d8c8;display:grid;place-items:center;color:transparent;font-size:13px;transition:.35s cubic-bezier(.3,1.6,.5,1)}
-.stops li.done{background:#f3faf5}.stops li.done .ck{background:#2f9a58;border-color:#2f9a58;color:#fff;transform:scale(1.12)}.stops li.done b{opacity:.55}
+.stops li.done{background:#f3faf5}.stops li.done .ck{background:#2f9a58;border-color:#2f9a58;color:#fff;transform:scale(1.06)}.stops li.done b{opacity:.55}
 .ov{margin-top:12px;display:flex;align-items:center;gap:8px;font:italic 1.02rem var(--disp);color:var(--ink)}.ov span{font-style:normal}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 20px 90px}
 /* road bar */
@@ -150,7 +150,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 20px 90px}
 .step span{font-size:9.5px;line-height:1.15;text-align:center;color:var(--mut);max-width:58px}.step button.on span{color:var(--ink);font-weight:700}
 .lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;margin-top:14px}
 .lk a{display:flex;flex-direction:column;gap:1px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);color:var(--ink);text-decoration:none;transition:transform .2s}
-.lk a:active{transform:scale(.95)}.lk a span{font-size:17px}.lk a b{font-size:13px;font-weight:650}.lk a small{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lk a.dis{opacity:.35;pointer-events:none}
+.lk a:active{transform:scale(.975)}.lk a span{font-size:17px}.lk a b{font-size:13px;font-weight:650}.lk a small{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lk a.dis{opacity:.35;pointer-events:none}
 .tv-meet{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 9%,transparent)}.tv-meet>div{flex:1}.tv-meet small{display:block;color:var(--mut);font-size:12px}.tv-meet span{font-size:22px}
 .tv-meet a{padding:8px 14px;border-radius:99px;background:var(--acc);color:#1b1a22;font-weight:700;font-size:13px;text-decoration:none}
 .tv-act{display:flex;gap:8px;margin-top:12px}.tv-act button,.add button,.tv-sb{all:unset;cursor:pointer;flex:1;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink)}.tv-act button:active{transform:scale(.97)}
@@ -179,7 +179,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 20px 90px}
 .stay-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stay-h span{font-size:17px}.stay-h b{font-weight:700}.stay-h small{margin-left:auto;font-size:11.5px;color:var(--mut,#6b7785)}
 .stay-c{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .hchip{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;background:#fff;border:1px solid var(--line,#e6dccb);color:var(--ink,#1f2a37);text-decoration:none;font-weight:600;font-size:13.5px;line-height:1.25;transition:transform .2s}
-.hchip:active{transform:scale(.97)}.hchip span{font-size:16px}.hchip em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--acc,#e8743b);padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--acc,#e8743b) 12%,transparent)}
+.hchip:active{transform:scale(.985)}.hchip span{font-size:16px}.hchip em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--acc,#e8743b);padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--acc,#e8743b) 12%,transparent)}
 .stl{list-style:none;padding:0;margin:16px 0 0;position:relative}
 .stl::before{content:"";position:absolute;left:31px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--acc,#e8743b) 0 6px,transparent 6px 12px);opacity:.5}
 .stl li{display:grid;grid-template-columns:64px 1fr;gap:12px;margin-bottom:16px;position:relative}
@@ -187,16 +187,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 20px 90px}
 .stl-n small{display:block;margin-top:5px;font-size:11px;font-weight:700;color:var(--mut,#6b7785)}
 .stl-d{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut,#6b7785)}.stl-d b{color:var(--ink,#1f2a37)}
 /* touch + scroll effects */
-.tglow{position:fixed;z-index:99998;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--g,#e8743b) 40%,transparent) 0,color-mix(in srgb,var(--g,#e8743b) 12%,transparent) 55%,transparent 72%);border:2px solid color-mix(in srgb,var(--g,#e8743b) 60%,transparent);animation:tglow .75s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes tglow{from{transform:scale(.25);opacity:1}to{transform:scale(1.5);opacity:0}}
-.tspark{position:fixed;z-index:99998;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;pointer-events:none;animation:tspark .65s cubic-bezier(.2,.8,.2,1) forwards}
+.tglow{position:fixed;z-index:99998;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--g,#e8743b) 22%,transparent) 0,transparent 70%);border:1px solid color-mix(in srgb,var(--g,#e8743b) 35%,transparent);animation:tglow .45s ease-out forwards}
+@keyframes tglow{from{transform:scale(.4);opacity:.9}to{transform:scale(1.15);opacity:0}}
+.tspark{position:fixed;z-index:99998;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;pointer-events:none;animation:tspark .4s ease-out forwards}
 @keyframes tspark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
-@media (hover:hover){.hchip:hover,.lk a:hover,.stops li:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,40,60,.1)}}
+@media (hover:hover){.hchip:hover,.lk a:hover,.stops li:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(30,40,60,.08)}}
 
 #gpin{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;z-index:58;display:flex;gap:2px;padding:4px;border-radius:24px;background:color-mix(in srgb,var(--paper,#fff) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(20,30,50,.2);transform:translate(-50%,-150%);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .3s}
 #gpin.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 #gpin button{all:unset;cursor:pointer;display:flex;align-items:center;gap:3px;padding:2px 10px 2px 2px;border-radius:20px;transition:background .25s,box-shadow .25s,transform .25s cubic-bezier(.3,1.6,.5,1)}
-#gpin button:active{transform:scale(.92)}#gpin button.on{background:color-mix(in srgb,var(--c) 20%,#fff);box-shadow:inset 0 0 0 1.5px var(--c)}
+#gpin button:active{transform:scale(.96)}#gpin button.on{background:color-mix(in srgb,var(--c) 20%,#fff);box-shadow:inset 0 0 0 1.5px var(--c)}
 #gpin .pm{width:32px;height:35px;display:block}#gpin b{font:700 12px var(--ui,system-ui);color:var(--ink,#1f2a37)}
 @media (min-width:740px){#gpin{gap:6px;padding:6px}#gpin .pm{width:40px;height:44px}#gpin b{font-size:14px}#gpin button{padding-right:14px}}
 /* shared ticks: who ticked, untick-all, who-am-I picker */
@@ -204,7 +204,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 20px 90px}
 .stops .by[hidden]{display:none}@keyframes byin{from{transform:scale(.3);opacity:0}}
 .tbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px;min-height:0}
 .tbar button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:600 12px var(--ui,system-ui);color:var(--mut,#6b7785);border-radius:99px;padding:6px 10px;background:rgba(255,255,255,.7);border:1px solid var(--line,#e6dccb)}
-.tbar button[hidden]{display:none}.tbar .treset{padding:7px;line-height:0}.tbar button:active{transform:scale(.92)}
+.tbar button[hidden]{display:none}.tbar .treset{padding:7px;line-height:0}.tbar button:active{transform:scale(.96)}
 .whov{position:fixed;inset:0;z-index:100001;display:grid;place-items:end center;background:rgba(15,20,35,.35);opacity:0;transition:opacity .25s}.whov.on{opacity:1}
 .whos{width:min(440px,100%);margin:0 0 env(safe-area-inset-bottom);padding:20px 18px 16px;border-radius:26px 26px 0 0;background:var(--paper,#fff);box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(30px);transition:transform .35s cubic-bezier(.3,1.3,.5,1);font-family:var(--ui,system-ui)}
 .whov.on .whos{transform:none}.whos b{display:block;font-size:17px;color:var(--ink,#1f2a37)}.whos small{display:block;margin:4px 0 14px;font-size:12.5px;color:var(--mut,#6b7785)}
@@ -234,7 +234,7 @@ html.swin::after{content:"";position:fixed;inset:0;z-index:100003}html.sw-map::a
 .cab-ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;color:var(--mut,#6b7785)}
 .cab button,.cab-form button,.cab-add{all:unset;cursor:pointer;font:700 12.5px var(--ui,system-ui);padding:7px 14px;border-radius:99px;border:1px solid var(--line,#e6dccb);background:#fff;color:var(--ink,#1f2a37)}
 .cab-add{display:block;margin-top:12px;text-align:center;padding:11px;border-radius:14px;border-style:dashed;color:var(--acc,#e8743b)}
-.cab button:active,.cab-form button:active,.cab-add:active{transform:scale(.95)}
+.cab button:active,.cab-form button:active,.cab-add:active{transform:scale(.975)}
 .cab-form{display:grid;gap:8px;margin-top:10px}.cab-list .cab-form{margin-top:0}
 .cab-form label{display:flex;flex-direction:column;gap:3px;font:600 11.5px var(--ui,system-ui);color:var(--mut,#6b7785)}
 .cab-form input,.cab-form select,.cab-form textarea{font:inherit;font-size:15px;color:var(--ink,#1f2a37);background:#fff;border:1px solid var(--line,#e6dccb);border-radius:10px;padding:8px 10px;width:100%}
@@ -279,7 +279,7 @@ html.swin::after{content:"";position:fixed;inset:0;z-index:100003}html.sw-map::a
 .tools-card .ey{display:flex;justify-content:space-between;align-items:center}.tools-card .ey i{font-style:normal;letter-spacing:0;text-transform:none;color:var(--mut,#6b7785);font-weight:600;font-size:11px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;align-items:stretch}
 .tile{all:unset;cursor:pointer;box-sizing:border-box;display:block;background:#fff;border:1px solid var(--line,#ebe3d5);border-radius:18px;padding:10px 11px 11px;transition:transform .2s,box-shadow .2s;align-self:stretch}
-.tile:active{transform:scale(.97)}@media (hover:hover){.tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,40,60,.1)}}
+.tile:active{transform:scale(.985)}@media (hover:hover){.tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(30,40,60,.08)}}
 .tile .tt{display:flex;gap:8px;align-items:center;margin-bottom:6px}.tile .ic{width:28px;height:28px;border-radius:9px;background:#f6efe3;display:grid;place-items:center;flex:none}.tile .ic svg{width:17px;height:17px}
 .tile b{font-size:14px;color:var(--ink,#1f2a37)}.tile span.lv{display:block;font-size:12px;color:var(--mut,#6b7785);min-height:32px;line-height:1.35}.tile span.lv b{font-size:12px}
 .tile .mini{height:6px;border-radius:6px;background:#ebe6f1;margin-top:6px;overflow:hidden}.tile .mini i{display:block;height:100%;background:var(--acc,#c25b8a);border-radius:6px;transition:width .3s}
@@ -310,9 +310,76 @@ html.swin::after{content:"";position:fixed;inset:0;z-index:100003}html.sw-map::a
 @media (min-width:740px){#toolov,#busov{align-items:center}.toolbox{border-radius:26px;max-height:86vh}}
 
 .bus-edit{all:unset;cursor:pointer;box-sizing:border-box;flex:none;margin-left:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line,#ebe3d5);color:var(--acc,#e8743b);transition:transform .2s}
-.bus-edit:active{transform:scale(.92)}.bus-edit svg{width:19px;height:19px}
+.bus-edit:active{transform:scale(.96)}.bus-edit svg{width:19px;height:19px}
 .bus-upd{margin:7px 4px 0;font-size:11.8px;color:var(--mut,#6b7785)}.bus-upd[hidden]{display:none}
 .bus-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 2px 8px;font-size:12px;color:var(--mut,#6b7785)}.bus-meta button{all:unset;cursor:pointer;color:var(--acc,#e8743b);font-weight:700}
+/* ---- Going | Coming back switch in the traveler panel ---- */
+.rtg{display:flex;gap:4px;padding:4px;margin:0 0 12px;border-radius:99px;background:color-mix(in srgb,var(--acc,#c25b8a) 10%,#fff);border:1px solid var(--line,#ebe3d5)}
+.rtg button{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px 6px;border-radius:99px;font:700 13px var(--ui,system-ui);color:var(--mut,#6b7785);transition:background .25s,color .25s}.rtg button.on{background:var(--acc,#c25b8a);color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+/* ---- Getting home: the bus + one ticket per person ---- */
+.hm{display:grid;gap:10px;margin-top:14px}.hm h4{margin:2px 0 0;font:700 11px var(--ui,system-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--acc,#c25b8a)}
+.homeblk .dl{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:#fff;border:1px solid var(--line,#ebe3d5)}.homeblk .dl span{font-size:22px}.homeblk .dl small{display:block;color:var(--mut,#6b7785);font-size:12.5px}.homeblk .dl>div{min-width:0}
+.homeblk .tip{font-size:11.5px;color:var(--mut,#6b7785);margin:0}.homeblk .cabfin{margin-top:0}.homeblk .bus-upd{margin:-4px 4px 0}
+.tks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tk{all:unset;cursor:pointer;box-sizing:border-box;position:relative;display:flex;min-width:0;border-radius:16px;background:#fff;border:1px solid var(--line,#ebe3d5);overflow:hidden;box-shadow:0 5px 14px rgba(40,30,60,.07);transition:transform .2s}
+@media (hover:hover){.tk:hover{transform:translateY(-1px)}}
+.tk .stub{flex:none;width:46px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 0;position:relative}
+.tk .stub .a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center;font:800 13px system-ui}.tk .stub b{font:800 10.5px system-ui;letter-spacing:.02em;color:#fff}
+.tk .stub::after{content:"";position:absolute;right:-1px;top:6px;bottom:6px;border-right:2px dashed rgba(255,255,255,.65)}
+.tk::before,.tk::after{content:"";position:absolute;left:40px;width:12px;height:12px;border-radius:50%;background:var(--paper,#fff);border:1px solid var(--line,#ebe3d5);z-index:2}.tk::before{top:-7px}.tk::after{bottom:-7px}
+.tk .bd{flex:1;min-width:0;overflow:hidden;padding:9px 9px 9px 12px;display:grid;gap:3px}
+.tk .rt{display:flex;align-items:center;gap:5px;font:800 13px var(--ui,system-ui);letter-spacing:0;color:var(--ink,#1f2a37)}
+.tk .rt i{flex:1;position:relative;height:14px;min-width:8px}.tk .rt i::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dotted var(--c)}.tk .rt i::after{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;border-top:2px solid var(--c);border-right:2px solid var(--c);transform:translateY(-50%) rotate(45deg)}
+.tk .tm{font:700 12.5px var(--ui,system-ui);color:var(--ink,#1f2a37)}.tk .tm span{color:var(--mut,#6b7785);font-weight:600}
+.tk .mt{font-size:11px;color:var(--mut,#6b7785);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tk .mt em{font-style:normal;font-weight:800;color:var(--c)}
+/* ---- hotels editor ---- */
+.upd2{margin:8px 2px 0;font-size:11.8px;color:var(--mut,#6b7785)}.upd2[hidden]{display:none}
+.stays-card{position:relative}.stays-card>.st-edit{position:absolute;right:16px;top:16px;z-index:3}
+#stsh{position:fixed;inset:0;z-index:100000;background:rgba(30,20,50,.45);display:none;align-items:flex-end;justify-content:center}#stsh.on{display:flex}@media (min-width:740px){#stsh{align-items:center}#stsh .toolbox{border-radius:26px;max-height:86vh}}
+.sbox{background:#fff;border:1px solid var(--line,#ebe3d5);border-radius:18px;padding:12px;display:grid;gap:8px;margin-bottom:10px}.sbox h5{margin:0;font:700 13px var(--ui,system-ui);display:flex;align-items:center;gap:8px;color:var(--ink,#1f2a37)}.sbox h5 button{margin-left:auto}
+.sbox .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sbox label{display:flex;flex-direction:column;gap:3px;font:600 11.5px var(--ui,system-ui);color:var(--mut,#6b7785)}
+.sbox input{font:inherit;font-size:15px;color:var(--ink,#1f2a37);background:#fff;border:1px solid var(--line,#ebe3d5);border-radius:10px;padding:8px 10px;width:100%;box-sizing:border-box}
+.hb{display:grid;gap:6px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--acc,#c25b8a) 6%,#fff);border:1px solid var(--line,#ebe3d5)}.hrow{display:flex;gap:6px;align-items:center}.hrow input{flex:1}
+.hb .lk2 input{font-size:13.5px;margin-top:3px}.hb .hint{font-size:11px;color:var(--mut,#6b7785);margin:0}.hb .hint.ok{color:#2a8f5b}
+.sbox button.sm{all:unset;cursor:pointer;font:700 12px var(--ui,system-ui);padding:6px 12px;border-radius:99px;border:1px solid var(--line,#ebe3d5);background:#fff;color:var(--ink,#1f2a37)}.sbox button.dl2{color:#b3402e}
+.sbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.sbar .pri{all:unset;cursor:pointer;font:700 13px var(--ui,system-ui);padding:9px 18px;border-radius:99px;background:var(--acc,#c25b8a);color:#fff}.sbar .pri[disabled]{opacity:.4;cursor:default}.sbar .sec{all:unset;cursor:pointer;font:700 13px var(--ui,system-ui);padding:9px 16px;border-radius:99px;border:1px solid var(--line,#ebe3d5);background:#fff;color:var(--ink,#1f2a37)}
+.st-msgs .cab-msg{margin:4px 2px}.cab-msg.warn{color:#9a6a00}
+/* ---- days that fold once they are over ---- */
+article.dfx .dhd{cursor:pointer;display:flex;align-items:center;gap:12px}article.dfx .dhd>div:not(.dtagw){flex:1;min-width:0}article.dfx .dhd svg.ms{flex:none;transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
+.dtagw{display:flex;align-items:center;gap:6px;flex:none}.dtag{font:800 10.5px var(--ui,system-ui);letter-spacing:.04em;padding:4px 9px;border-radius:99px;background:#fff;border:1px solid var(--line,#ebe3d5);color:var(--mut,#6b7785);white-space:nowrap}.dtag[hidden]{display:none}
+.dtag.now{background:var(--acc,#c25b8a);border-color:var(--acc,#c25b8a);color:#fff;animation:nowp 2.2s ease-in-out infinite}.dtag.nxt{border-color:color-mix(in srgb,var(--acc,#c25b8a) 45%,#fff);color:var(--acc,#c25b8a)}
+@keyframes nowp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc,#c25b8a) 45%,transparent)}60%{box-shadow:0 0 0 7px transparent}}
+.dfx .chev{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line,#ebe3d5);color:var(--mut,#6b7785);font-size:12px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}article.dfx:not(.fd) .chev{transform:rotate(180deg)}
+.dfx .sum{display:none;font-size:12px;color:var(--mut,#6b7785);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+article.dfx{transition:box-shadow .5s,background .5s,margin .45s cubic-bezier(.2,.8,.2,1)}article.dfx.now{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc,#c25b8a) 55%,transparent),0 14px 34px rgba(60,40,90,.12)}
+.day .scv{transition:max-height .6s cubic-bezier(.2,.8,.2,1),opacity .45s;max-height:900px}.day.scn .scv{max-height:0;opacity:0;overflow:hidden}.day.scn article.dfx{margin-top:0!important}
+article.dfx.fd:not(.keep)>:not(.dhd):not(.peek){display:none!important}
+article.dfx.fd{padding-top:10px;padding-bottom:10px;margin-bottom:10px;border-radius:22px;position:relative;overflow:hidden;min-height:68px;display:flex;align-items:center}article.dfx.fd>.dhd{position:relative;z-index:2;width:100%}
+article.dfx.fd .dhd svg.ms{width:34px;height:42px}article.dfx.fd .dhd .rt,article.dfx.fd .dhd .dt{display:none}article.dfx.fd .dhd h3{font-size:1.02rem;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}article.dfx.fd .sum{display:block}
+.peek{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;transition:opacity .7s;display:none;overflow:hidden;border-radius:inherit;--fb:#fff}article.fd .peek{display:block}article.fd:not(.keep) .peek{opacity:1}
+.peek .pk{position:absolute;right:0;top:50%;width:100%;aspect-ratio:400/330;transform:translateY(-58%) scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}article.fd:not(.keep) .peek .pk{transform:translateY(-58%) scale(1)}.peek .pk>*{position:absolute;inset:0;width:100%;height:100%}
+.peek::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--fb) 36%,color-mix(in srgb,var(--fb) 55%,transparent) 62%,transparent 100%)}
+article.dfx.fd.done .peek .pk{filter:grayscale(.85) brightness(1.05);opacity:.7}article.dfx.fd.done{background:color-mix(in srgb,#3aa676 6%,var(--paper,#fff))}article.dfx.fd.done .peek{--fb:color-mix(in srgb,#3aa676 6%,var(--paper,#fff))}article.dfx.fd.done .dhd h3{color:var(--mut,#6b7785)}article.dfx.fd.done .dhd svg.ms,article.dfx.fd.done .dhd .tl-sq{opacity:.55;filter:saturate(.4)}
+article.dfx.fd .chev{background:rgba(255,255,255,.9)}
+/* passport stamp for finished days */
+article.dfx.fd .dtag.done{width:48px;height:48px;border-radius:50%;border:2px double #2a8f5b;background:rgba(255,255,255,.55);color:#2a8f5b;display:grid;place-items:center;align-content:center;padding:0;font-size:8.5px;letter-spacing:.1em;line-height:1.1;transform:rotate(-12deg);box-shadow:0 0 0 1.5px rgba(42,143,91,.18) inset}
+article.dfx.fd .dtag.done::before{content:"✓";display:block;font-size:15px;line-height:1;margin-bottom:1px}
+article.dfx .dtag.done:not(.stampin){}article.dfx.fd .dtag.done.stampin{animation:stamp .6s .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stamp{0%{transform:rotate(-30deg) scale(2.6);opacity:0}55%{transform:rotate(-12deg) scale(.9);opacity:1}100%{transform:rotate(-12deg) scale(1);opacity:1}}
+article.dfx:not(.fd) .dtag.done{border-color:#bfe3cf;background:#f0faf4;color:#2a8f5b}
+@media (prefers-reduced-motion:reduce){article.dfx,.day .scv,.peek,.peek .pk,.dfx .chev{transition:none!important}.dtag.now,article.dfx.fd .dtag.done.stampin{animation:none!important}}
+/* ---- day heading: the label rides on the date line and the arrow sits in the corner, so the title keeps its full width ---- */
+.dt .dtn{display:inline-block;margin-left:8px;vertical-align:1px;font:800 9.5px var(--ui,system-ui);letter-spacing:.08em;padding:2px 8px;border-radius:99px;border:1px solid var(--line,#ebe3d5);background:#fff;color:var(--mut,#6b7785);white-space:nowrap}
+.dt .dtn.now{background:var(--acc,#c25b8a);border-color:var(--acc,#c25b8a);color:#fff;animation:nowp 2.2s ease-in-out infinite}.dt .dtn.nxt{border-color:color-mix(in srgb,var(--acc,#c25b8a) 45%,#fff);color:var(--acc,#c25b8a)}.dt .dtn.done{background:#f0faf4;border-color:#bfe3cf;color:#2a8f5b}
+article.dfx:not(.fd){position:relative}article.dfx:not(.fd) .dtagw{position:absolute;top:12px;right:14px;z-index:3}article.dfx:not(.fd) .dtag{display:none}article.dfx:not(.fd) .chev{width:24px;height:24px;font-size:11px;background:rgba(255,255,255,.85)}
+article.dfx.fd .dtn{display:none}
+article.dfx.fd .dtag.now,article.dfx.fd .dtag.nxt,article.dfx.fd .dtag.later{display:inline-block}
+@media (prefers-reduced-motion:reduce){.dt .dtn.now{animation:none!important}}
+/* ---- skip intro tick ---- */
+.skr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#fff;border:1px solid var(--line,#ebe3d5);font:600 13px var(--ui,system-ui);color:var(--ink,#1f2a37);cursor:pointer;user-select:none}
+.skr input{width:20px;height:20px;accent-color:var(--acc,#c25b8a);flex:none;margin:0}.skr span{min-width:0}.skr small{display:block;font:500 11.5px var(--ui,system-ui);color:var(--mut,#6b7785)}
+.skr .skr-re{margin-left:auto;font:700 12px var(--ui,system-ui);color:var(--acc,#c25b8a);white-space:nowrap;cursor:pointer}
+.mpop .skr{grid-column:1/-1}.skf{max-width:620px;margin:18px auto 0;padding:0 14px}
 
 .moods{margin-top:16px}.mlab{font:600 11px var(--ui);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 .mrow,.mpop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -355,6 +422,8 @@ const TRIP_DEFAULT = {
   meet: { name: 'Kashmere Gate ISBT', city: 'Delhi', note: 'then the bus to Manali, together', q: 'Kashmere Gate ISBT, Delhi' },
   // shared Delhi -> Manali bus; empty fields show as 'to be added'
   bus: { operator: '', date: '2027-01-10', dep: '', bay: '', arr: '', note: '' },
+  // shared bus home (Jibhi -> Kashmere Gate); edited with the pencil on the last day, so empty here
+  back: { operator: '', date: '2027-01-16', dep: '', bay: '', arr: '', note: '' },
   // shared stays (same for everyone)
   stays: [
     { town: 'Manali', in: '2027-01-11', out: '2027-01-13', hotels: ['Hotel Vijayant - By The Mount Heaven', 'Holiday Home International'] },
@@ -363,10 +432,10 @@ const TRIP_DEFAULT = {
   ],
   // tickets as shared by the group (arrival dates from the published train timetables)
   travelers: [
-    { name: 'Adi', home: 'Bengaluru', legs: [{ t: 'train', km: 2371, no: '22691', tn: 'Rajdhani Express', from: 'KSR Bengaluru City Jn (SBC)', to: 'Delhi Hazrat Nizamuddin (NZM)', date: '2027-01-08', dep: '20:00', adate: '2027-01-10', arr: '05:30', pnr: '4701520567', seat: 'B4 · 7', cls: '3A · GN', plat: '8', bk: 'CNF' }] },
-    { name: 'Isha', home: 'Vadodara', legs: [{ t: 'train', km: 993, no: '12951', tn: 'NDLS Tejas Rajdhani', from: 'Vadodara Jn (BRC)', to: 'New Delhi (NDLS)', date: '2027-01-09', dep: '21:16', adate: '2027-01-10', arr: '08:32', pnr: '8836744408', seat: 'B5 · 32', cls: '3A · GN', plat: '2', bk: 'CNF' }] },
-    { name: 'Diya', home: 'Kolkata', with: 'Sandy', legs: [{ t: 'train', km: 1455, no: '12313', tn: 'Rajdhani Express', from: 'Kolkata Sealdah (SDAH)', to: 'New Delhi (NDLS)', date: '2027-01-09', dep: '16:50', adate: '2027-01-10', arr: '10:50', pnr: '6840693202', seat: 'B8 · 29 & 32', cls: '3A · GN', plat: '12', bk: 'CNF' }] },
-    { name: 'Sandy', home: 'Kolkata', with: 'Diya', legs: [{ t: 'train', km: 1455, no: '12313', tn: 'Rajdhani Express', from: 'Kolkata Sealdah (SDAH)', to: 'New Delhi (NDLS)', date: '2027-01-09', dep: '16:50', adate: '2027-01-10', arr: '10:50', pnr: '6840693202', seat: 'B8 · 29 & 32', cls: '3A · GN', plat: '12', bk: 'CNF' }] }
+    { name: 'Adi', home: 'Bengaluru', legs: [{ t: 'train', km: 2371, no: '22691', tn: 'Rajdhani Express', from: 'KSR Bengaluru City Jn (SBC)', to: 'Delhi Hazrat Nizamuddin (NZM)', date: '2027-01-08', dep: '20:00', adate: '2027-01-10', arr: '05:30', pnr: '4701520567', seat: 'B4 · 7', cls: '3A · GN', plat: '8', bk: 'CNF' }], ret: [{ t: 'train', no: '22692', tn: 'SBC Rajdhani', from: 'Delhi Hazrat Nizamuddin (NZM)', to: 'KSR Bengaluru City Jn (SBC)', date: '2027-01-17', dep: '19:50', adate: '2027-01-19', arr: '05:20', pnr: '2747381704', seat: 'B1 · 15', cls: '3A · GN', plat: '5', bk: 'CNF' }] },
+    { name: 'Isha', home: 'Vadodara', legs: [{ t: 'train', km: 993, no: '12951', tn: 'NDLS Tejas Rajdhani', from: 'Vadodara Jn (BRC)', to: 'New Delhi (NDLS)', date: '2027-01-09', dep: '21:16', adate: '2027-01-10', arr: '08:32', pnr: '8836744408', seat: 'B5 · 32', cls: '3A · GN', plat: '2', bk: 'CNF' }], ret: [{ t: 'train', no: '20946', tn: 'NZM EKNR SF Express', from: 'Delhi Hazrat Nizamuddin (NZM)', to: 'Vadodara Jn (BRC)', date: '2027-01-17', dep: '15:45', adate: '2027-01-18', arr: '05:20', pnr: '1003486621', seat: 'B3 · 31', cls: '3A · GN', plat: '7', bk: 'CNF' }] },
+    { name: 'Diya', home: 'Kolkata', with: 'Sandy', legs: [{ t: 'train', km: 1455, no: '12313', tn: 'Rajdhani Express', from: 'Kolkata Sealdah (SDAH)', to: 'New Delhi (NDLS)', date: '2027-01-09', dep: '16:50', adate: '2027-01-10', arr: '10:50', pnr: '6840693202', seat: 'B8 · 29 & 32', cls: '3A · GN', plat: '12', bk: 'CNF' }], ret: [{ t: 'train', no: '12314', tn: 'Sealdah Rajdhani', from: 'New Delhi (NDLS)', to: 'Kolkata Sealdah (SDAH)', date: '2027-01-17', dep: '16:30', adate: '2027-01-18', arr: '10:10', pnr: '2847365370', seat: 'B2 · 72 & 71', cls: '3A · GN', plat: '13', bk: 'CNF' }] },
+    { name: 'Sandy', home: 'Kolkata', with: 'Diya', legs: [{ t: 'train', km: 1455, no: '12313', tn: 'Rajdhani Express', from: 'Kolkata Sealdah (SDAH)', to: 'New Delhi (NDLS)', date: '2027-01-09', dep: '16:50', adate: '2027-01-10', arr: '10:50', pnr: '6840693202', seat: 'B8 · 29 & 32', cls: '3A · GN', plat: '12', bk: 'CNF' }], ret: [{ t: 'train', no: '12314', tn: 'Sealdah Rajdhani', from: 'New Delhi (NDLS)', to: 'Kolkata Sealdah (SDAH)', date: '2027-01-17', dep: '16:30', adate: '2027-01-18', arr: '10:10', pnr: '2847365370', seat: 'B2 · 72 & 71', cls: '3A · GN', plat: '13', bk: 'CNF' }] }
   ],
   // [label, lon, lat] — schematic positions, approximate
   map: {
@@ -408,8 +477,12 @@ const TRIP_DEFAULT = {
 /* live data from the admin page (set by the deploy loader), else the built-in copy */
 const TRIP = (d => d && typeof d === 'object' && Array.isArray(d.days) && Array.isArray(d.travelers) && d.travelers.length === TRIP_DEFAULT.travelers.length ? d : TRIP_DEFAULT)(window.__TRIP);
 if (!TRIP.bus) TRIP.bus = TRIP_DEFAULT.bus;
+if (!TRIP.back) TRIP.back = Object.assign({}, TRIP_DEFAULT.back);
+/* the way home: saved trip data may not have it (older saves); use the built-in tickets until the admin page has its own */
+TRIP.travelers.forEach(t => { if (!(Array.isArray(t.ret) && t.ret.length)) { const d = TRIP_DEFAULT.travelers.find(x => x.name === t.name); t.ret = d && d.ret ? JSON.parse(JSON.stringify(d.ret)) : []; } });
 const busLine = () => { const b = TRIP.bus || {}, x = [b.operator, b.dep && 'departs ' + b.dep, b.bay && 'bay ' + b.bay, b.arr && 'arrives ' + b.arr].filter(Boolean); return `from ${TRIP.meet.name} · ${x.length ? x.join(' · ') : 'bus details to be added'} · pickup at ${TRIP.pickup} on ${dfmtS(TRIP.start)}${b.note ? ' · ' + b.note : ''}`; };
 const dfmtS = d => { const t = new Date(d + 'T00:00:00'); return isNaN(t) ? d : t.getDate() + ' ' + t.toLocaleString('en-US', { month: 'short' }); };
+const backLine = () => { const b = TRIP.back || {}, x = [b.operator, b.dep && 'departs ' + b.dep, b.bay && 'from ' + b.bay, b.arr && 'arrives ' + b.arr].filter(Boolean); return `Jibhi → ${TRIP.meet.name} · ${dfmtS(b.date || TRIP.days[TRIP.days.length - 1].date)} overnight · ${x.length ? x.join(' · ') : 'bus details to be added'}${b.note ? ' · ' + b.note : ''}`; };
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -490,21 +563,30 @@ const sDate = d => new Date(d + 'T00:00:00+05:30');
 const sFmt = d => sDate(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
 const nightsOf = st => Math.round((sDate(st.out) - sDate(st.in)) / 864e5);
 const hotelMap = (h, town) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h.replace(/\s+-\s+/g, ' ') + ', ' + town + ', Himachal Pradesh');
+/* a hotel is a plain name, or { n, l } with an optional Google Maps link; no link = search Google Maps by name */
+const hn = h => typeof h === 'string' ? h : (h && h.n) || '';
+const hl = h => h && typeof h === 'object' && /^https:\/\//.test(h.l || '') ? h.l : '';
+const hotelHref = (h, town) => hl(h) || hotelMap(hn(h), town);
+const hchip = (h, town) => `<a class="hchip" href="${esc(hotelHref(h, town))}" target="_blank" rel="noopener"><span>🏨</span>${esc(hn(h))}<em>Map</em></a>`;
+const lastN = () => TRIP.days[TRIP.days.length - 1].n;
+/* the line under a day: the night's stay, the check-out, or (last day only) the way back */
+const homewardOv = ico => `<div class="ov">${ico || '<span>🚌</span>'} Homeward, full of mountains</div>`;
 const dayISO = n => { const x = sDate(TRIP.start); x.setDate(x.getDate() + n - 1); return x.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); };
 /* the stay for the night after day n, or the one being checked out of on day n */
 function stayForDay(n) { const d = dayISO(n); const night = TRIP.stays.find(st => d >= st.in && d < st.out), out = TRIP.stays.find(st => st.out === d); return { night, out, i: night ? Math.round((sDate(d) - sDate(night.in)) / 864e5) + 1 : 0 }; }
 function stayLineHTML(n) {
-  const { night, out, i } = stayForDay(n), chip = (h, town) => `<a class="hchip" href="${hotelMap(h, town)}" target="_blank" rel="noopener"><span>🏨</span>${esc(h)}<em>Map</em></a>`;
+  const { night, out, i } = stayForDay(n), chip = hchip;
   if (night) return `<div class="stay"><div class="stay-h"><span>🌙</span><b>Night ${i} of ${nightsOf(night)} in ${esc(night.town)}</b><small>${night.hotels.length > 1 ? night.hotels.length + ' hotels booked' : 'booked'}</small></div><div class="stay-c">${night.hotels.map(h => chip(h, night.town)).join('')}</div></div>`;
   if (out) return `<div class="stay"><div class="stay-h"><span>🧳</span><b>Check-out in ${esc(out.town)}</b><small>then homeward</small></div><div class="stay-c">${out.hotels.map(h => chip(h, out.town)).join('')}</div></div>`;
   return '';
 }
+const PEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
 function staysCardHTML(cls = '') {
-  const total = TRIP.stays.reduce((a, st) => a + nightsOf(st), 0);
-  return `<section class="card rv stays-card ${cls}"><div class="ey">Where we stay</div><h2>${total} nights, <em>3 valleys</em></h2><p class="lead">The same rooms for all four of us. Tap a hotel to open it on the map.</p>
+  const total = TRIP.stays.reduce((a, st) => a + nightsOf(st), 0), places = new Set(TRIP.stays.map(st => st.town.trim().toLowerCase())).size;
+  return `<section class="card rv stays-card ${cls}"><button type="button" class="bus-edit st-edit" aria-label="Edit hotels">${PEN_SVG}</button><div class="ey">Where we stay</div><h2>${total} night${total === 1 ? '' : 's'}, <em>${places} ${places === 1 ? 'valley' : 'valleys'}</em></h2><p class="lead">The same rooms for all four of us. Tap a hotel to open it on the map.</p>
   <ol class="stl">${TRIP.stays.map((st, k) => `<li style="--k:${k}"><div class="stl-n"><b>${esc(st.town)}</b><small>${nightsOf(st)} night${nightsOf(st) > 1 ? 's' : ''}</small></div>
     <div class="stl-b"><div class="stl-d"><span>Check-in <b>${sFmt(st.in)}</b></span><span>Check-out <b>${sFmt(st.out)}</b></span></div>
-    <div class="stay-c">${st.hotels.map(h => `<a class="hchip" href="${hotelMap(h, st.town)}" target="_blank" rel="noopener"><span>🏨</span>${esc(h)}<em>Map</em></a>`).join('')}</div></div></li>`).join('')}</ol></section>`;
+    <div class="stay-c">${st.hotels.map(h => hchip(h, st.town)).join('')}</div></div></li>`).join('')}</ol><p class="upd2 st-upd" hidden></p></section>`;
 }
 
 /* ---------- touch + scroll effects (shared; content is never left hidden) ---------- */
@@ -518,15 +600,24 @@ function uxFx() {
     const r = document.createElement('i'); r.className = 'tglow'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; r.style.setProperty('--g', col); document.body.appendChild(r); setTimeout(() => r.remove(), 800);
     /* springy press for controls (not whole cards) */
     if (t.matches('.card') || t instanceof SVGElement) return;
-    t.animate([{ transform: 'scale(1)' }, { transform: 'scale(.93)' }], { duration: 110, easing: 'ease-out', fill: 'forwards' });
-    const up = () => { t.animate([{ transform: 'scale(.93)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.5,.5,1)' }); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
+    /* press in, then always spring back on release. No fill:forwards — that left controls stuck at scale(.93)
+       when pointerup landed off the element or was missed. A safety timer releases it even if no event fires. */
+    let done = false, timer = 0;
+    const press = t.animate([{ transform: 'scale(1)' }, { transform: 'scale(.97)' }], { duration: 90, easing: 'ease-out', fill: 'forwards' });
+    const up = () => {
+      if (done) return; done = true; clearTimeout(timer);
+      removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      press.cancel();
+      t.animate([{ transform: 'scale(.97)' }, { transform: 'scale(1)' }], { duration: 160, easing: 'ease-out' });
+    };
     addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    timer = setTimeout(up, 600);
   }, { passive: true, capture: true });
   /* ticking a stop: sparks from the check mark + a tiny buzz */
   document.addEventListener('click', e => { const li = e.target.closest('.stops li'); if (!li) return; requestAnimationFrame(() => { if (!li.classList.contains('done') && !li.classList.contains('on')) return; const ck = li.querySelector('.ck') || li, b = ck.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
-    for (let k = 0; k < 10; k++) { const p = document.createElement('i'), a = k / 10 * 6.283 + Math.random() * .4, d = 20 + Math.random() * 18; p.className = 'tspark'; p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px'); p.style.background = acc(li); document.body.appendChild(p); setTimeout(() => p.remove(), 700); }
-    ck.animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(.3,1.6,.5,1)' });
-    if (navigator.vibrate) navigator.vibrate(8); }); });
+    for (let k = 0; k < 5; k++) { const p = document.createElement('i'), a = k / 5 * 6.283 + Math.random() * .4, d = 12 + Math.random() * 10; p.className = 'tspark'; p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px'); p.style.background = acc(li); document.body.appendChild(p); setTimeout(() => p.remove(), 700); }
+    ck.animate([{ transform: 'scale(.85)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' });
+    if (navigator.vibrate) navigator.vibrate(4); }); });
   /* scroll: each item glides up as it first enters from below, staggered with its siblings.
      Animations only run once and never leave anything hidden. */
   const SEL = '.card > .ey, .card h2, .card .lead, .stops li, .stl li, .facts > div, .lk a, .hchip, .gang button, .tv-meet, .stay, .lg, .dhd, .alt, .ov, .sech > *, .msw';
@@ -1002,12 +1093,12 @@ const Pack = (() => {
 })();
 
 
-/* ---------- Bus details: the pencil on the "Delhi → Manali, together" card edits them in a sheet.
-   Shared through /api/bus when the server has it (anyone with the link, one step of Undo); otherwise kept on this phone only.
-   Until someone saves here, the admin page's bus fields are used. ---------- */
-const Bus = (() => {
-  const LK = 'trip-bus-v1', KEYS = ['operator', 'date', 'dep', 'bay', 'arr', 'note', 'dname', 'dphone'];
-  const base = Object.assign({}, TRIP.bus);                       // what the admin page has: shown until a saved version exists
+/* ---------- Bus details: a pencil next to the bus line edits it in a sheet. Two buses use this: Delhi → Manali (Bus) and
+   Jibhi → Delhi (BusBack). Shared through /api/bus when the server has it (anyone with the link, one step of Undo);
+   otherwise kept on this phone only. Until someone saves here, the admin page's bus fields are used. ---------- */
+const mkBus = cfg => {
+  const LK = cfg.lk, KEYS = ['operator', 'date', 'dep', 'bay', 'arr', 'note', 'dname', 'dphone'];
+  const base = Object.assign({}, cfg.obj());                       // what the admin page has: shown until a saved version exists
   let st = store(LK) || { bus: null, canUndo: false, prev: null }, online = false, open = false, err = '', ov = null, pen, cap, fin;
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
@@ -1017,7 +1108,7 @@ const Bus = (() => {
     if (location.protocol === 'file:') return null;
     const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 6000);
     try {
-      const r = await fetch('api/bus', { method, cache: 'no-store', signal: c && c.signal, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+      const r = await fetch('api/bus' + (cfg.k ? '?k=' + cfg.k : ''), { method, cache: 'no-store', signal: c && c.signal, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
       const j = await r.json().catch(() => null);
       if (r.ok && j && 'bus' in j) return { bus: j.bus, canUndo: !!j.canUndo };
       return { error: (j && j.error) || '', status: r.status };
@@ -1025,10 +1116,10 @@ const Bus = (() => {
   }
   function take(s, flash) {
     st = { bus: s.bus, canUndo: !!s.canUndo, prev: s.prev || null }; store(LK, st);
-    Object.assign(TRIP.bus, s.bus ? fields(s.bus) : base); paint(flash);
+    Object.assign(cfg.obj(), s.bus ? fields(s.bus) : base); paint(flash);
   }
   function paint(flash) {
-    const l = document.getElementById('busl'); if (!l) return; l.textContent = busLine();
+    const l = document.getElementById(cfg.lineId); if (!l) return; l.textContent = cfg.line();
     const b = st.bus;
     if (cap) { cap.hidden = !b; if (b) cap.textContent = 'Bus details updated by ' + (b.by || 'someone') + ' · ' + ago(b.at); }
     if (fin) {
@@ -1042,8 +1133,8 @@ const Bus = (() => {
   }
   const field = (label, key, v, o = {}) => { const l = el('label', '', label), i = el('input'); i.value = v || ''; i.maxLength = o.max || 60; i.dataset.k = key; i.type = o.type || 'text'; if (o.mode) i.inputMode = o.mode; if (o.ph) i.placeholder = o.ph; l.appendChild(i); return l; };
   function sheet() {
-    const box = ov.firstChild, b = fields(Object.assign({}, TRIP.bus, st.bus)); box.replaceChildren();
-    const h = el('div', 'tsh-h'); h.appendChild(el('h3', '', 'Edit bus details')); const x = el('button', 'tx', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); h.appendChild(x); box.appendChild(h);
+    const box = ov.firstChild, b = fields(Object.assign({}, cfg.obj(), st.bus)); box.replaceChildren();
+    const h = el('div', 'tsh-h'); h.appendChild(el('h3', '', cfg.title)); const x = el('button', 'tx', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); h.appendChild(x); box.appendChild(h);
     const body = el('div', 'tsh-body'); box.appendChild(body);
     body.appendChild(el('p', 'lead', 'Change anything that has changed, like a new bay or a delay. Everyone sees it within seconds.'));
     const meta = el('div', 'bus-meta'); meta.appendChild(el('span', '', st.bus ? 'Last update: ' + (st.bus.by || 'someone') + ' · ' + ago(st.bus.at) : 'Nothing saved here yet'));
@@ -1057,7 +1148,7 @@ const Bus = (() => {
   }
   function openS() {
     if (!ov) {
-      ov = el('div'); ov.id = 'busov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.appendChild(el('div', 'toolbox')); document.body.appendChild(ov);
+      ov = el('div'); ov.id = cfg.ovId; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.appendChild(el('div', 'toolbox')); document.body.appendChild(ov);
       ov.addEventListener('click', e => {
         if (e.target === ov || e.target.closest('.tx')) return closeS();
         const a = e.target.closest('[data-a]'); if (!a) return;
@@ -1079,40 +1170,291 @@ const Bus = (() => {
     if (online && Ticks.who() === null) return Ticks.askWho(() => save());
     const w = who();
     if (online) {
-      const r = await api('POST', { op: 'save', f: v, base: fields(base), ...w });
+      const r = await api('POST', { op: 'save', f: v, base: fields(base), k: cfg.k, ...w });
       if (r && 'bus' in r) { take(r, true); return closeS(); }
       if (r && r.error) { err = r.error; return sheet(); }
       online = false;                                   // server went away: carry on locally
     }
     const prev = st.bus || Object.assign({}, fields(base));
-    st = { bus: { ...v, by: w.whoname || 'this phone', at: Date.now() }, canUndo: true, prev }; store(LK, st); Object.assign(TRIP.bus, v); closeS(); paint(true);
+    st = { bus: { ...v, by: w.whoname || 'this phone', at: Date.now() }, canUndo: true, prev }; store(LK, st); Object.assign(cfg.obj(), v); closeS(); paint(true);
   }
   async function undo() {
     err = '';
     if (online) {
       if (Ticks.who() === null) return Ticks.askWho(() => undo());
-      const r = await api('POST', { op: 'undo', ...who() });
+      const r = await api('POST', { op: 'undo', k: cfg.k, ...who() });
       if (r && 'bus' in r) { take(r, true); return closeS(); }
       err = (r && r.error) || 'Could not undo'; return sheet();
     }
     if (!st.prev) return;
-    st = { bus: { ...st.prev, by: 'this phone', at: Date.now() }, canUndo: false, prev: null }; store(LK, st); Object.assign(TRIP.bus, st.bus); closeS(); paint(true);
+    st = { bus: { ...st.prev, by: 'this phone', at: Date.now() }, canUndo: false, prev: null }; store(LK, st); Object.assign(cfg.obj(), st.bus); closeS(); paint(true);
   }
   async function poll() { if (document.hidden) return; const r = await api('GET'); if (r && 'bus' in r) { online = true; if (!open) take(r); else if (JSON.stringify(r.bus) !== JSON.stringify(st.bus)) { take(r); sheet(); } } }
   function mount() {
-    const dl = document.querySelector('.together-card .dl'); if (!dl) return;
+    const dl = document.querySelector(cfg.dl); if (!dl) return;
     pen = el('button', 'bus-edit'); pen.type = 'button'; pen.setAttribute('aria-label', 'Edit bus details');
     pen.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
     dl.appendChild(pen); pen.addEventListener('click', openS);
     cap = el('div', 'bus-upd'); cap.hidden = true; fin = el('div', 'cabfin busfin'); fin.hidden = true;
     dl.after(cap); cap.after(fin);
     addEventListener('popstate', () => closeS(true)); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeS(); });
-    if (st.bus) Object.assign(TRIP.bus, fields(st.bus));
+    if (st.bus) Object.assign(cfg.obj(), fields(st.bus));
     paint(); poll();
     setInterval(() => { if (!open) { paint(); if (!document.hidden) poll(); } }, 30000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
   }
   return { mount };
+};
+const Bus = mkBus({ lk: 'trip-bus-v1', k: '', obj: () => TRIP.bus, line: () => busLine(), lineId: 'busl', dl: '.together-card .dl', title: 'Edit bus details', ovId: 'busov' });
+const BusBack = mkBus({ lk: 'trip-bus-back-v1', k: 'back', obj: () => TRIP.back, line: () => backLine(), lineId: 'bkl', dl: '.homeblk .dl', title: 'Edit the bus home', ovId: 'busbackov' });
+
+/* ---------- Stays: the pencil on "Where we stay" edits places, dates, hotels and optional Google Maps links.
+   Shared through /api/stays (anyone with the link, one step of Undo); otherwise kept on this phone only. Until someone saves,
+   the stays from the trip data (admin page) are shown and never touched. Saving redraws the card and the night line under every day. ---------- */
+const Stays = (() => {
+  const LK = 'trip-stays-v1', norm = list => list.map(s => ({ town: s.town, in: s.in, out: s.out, hotels: (s.hotels || []).map(h => ({ n: hn(h), l: hl(h) })).filter(h => h.n) }));
+  const base = norm(TRIP.stays);                                  // what the trip data has: shown (and kept) until a saved version exists
+  let st = store(LK) || { stays: null, canUndo: false, prev: null, by: '', at: 0 }, online = false, open = false, err = '', ov = null, draft = null;
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  const googleOk = u => { try { const x = new URL(u); return x.protocol === 'https:' && /(^|\.)google\.[a-z.]+$|(^|\.)goo\.gl$/.test(x.hostname); } catch { return false; } };
+  async function api(method, body) {
+    if (location.protocol === 'file:') return null;
+    const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 6000);
+    try {
+      const r = await fetch('api/stays', { method, cache: 'no-store', signal: c && c.signal, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+      const j = await r.json().catch(() => null);
+      if (r.ok && j && 'stays' in j) return { stays: j.stays, by: j.by, at: j.at, canUndo: !!j.canUndo };
+      return { error: (j && j.error) || '', status: r.status };
+    } catch { return null; } finally { clearTimeout(t); }
+  }
+  /* put the stays on the page: the card, and the night line under every day */
+  function redraw(flash) {
+    const host = document.getElementById('stays'); if (!host) return;
+    if (!open || flash) { host.innerHTML = staysCardHTML(); const c = host.querySelector('.stays-card'); if (c) c.classList.remove('rv'); }
+    TRIP.days.forEach(d => {
+      if (d.n < 1) return; const h = document.getElementById('day' + d.n); if (!h) return;
+      const art = h.tagName === 'ARTICLE' ? h : h.querySelector('article'); if (!art) return;
+      const old = art.querySelector('.stay,.ov'), tmp = document.createElement('div'); tmp.innerHTML = typeof ovHTML === 'function' ? ovHTML(d) : (stayLineHTML(d.n) || (d.n === lastN() ? homewardOv() : ''));
+      const nu = tmp.firstElementChild;
+      if (old && nu) { if (old.outerHTML !== nu.outerHTML) { old.replaceWith(nu); if (flash && nu.animate) nu.animate([{ boxShadow: '0 0 0 0 rgba(232,116,59,.5)' }, { boxShadow: '0 0 0 14px rgba(232,116,59,0)' }], { duration: 1100 }); } } else if (old && !nu) old.remove(); else if (!old && nu) art.appendChild(nu);
+    });
+    caption(); if (window.__staysChanged) window.__staysChanged();
+  }
+  function caption() { const p = document.querySelector('.st-upd'); if (!p) return; p.hidden = !(st.stays && st.at); if (st.stays && st.at) p.textContent = 'Hotels updated by ' + (st.by || 'someone') + ' · ' + ago(st.at); }
+  function take(s, flash) {
+    st = { stays: s.stays, canUndo: !!s.canUndo, prev: s.prev || null, by: s.by || '', at: s.at || 0 }; store(LK, st);
+    TRIP.stays.splice(0, TRIP.stays.length, ...(s.stays ? s.stays : base).map(x => JSON.parse(JSON.stringify(x)))); redraw(flash);
+  }
+  /* ---- checks: errors stop the save, warnings are only shown ---- */
+  const dayDate = n => dayISO(n), tripFrom = () => dayISO(TRIP.days[0].n === 0 ? 1 : TRIP.days[0].n), tripTo = () => dayISO(lastN());
+  const dd = (a, b) => Math.round((sDate(b) - sDate(a)) / 864e5);
+  function check(list) {
+    const errors = [], warns = [], ok = list.filter(s => s.town && s.in && s.out && dd(s.in, s.out) >= 1);
+    list.forEach(s => {
+      const nm = s.town || 'A stay';
+      if (!s.town) errors.push('Every stay needs a place'); else if (!s.in || !s.out) errors.push(nm + ': add check-in and check-out');
+      else if (dd(s.in, s.out) < 1) errors.push(nm + ': check-out must be after check-in');
+      else if (s.in < tripFrom() || s.out > tripTo()) errors.push(nm + ': dates must stay inside the trip (' + sFmt(tripFrom()) + ' to ' + sFmt(tripTo()) + ')');
+    });
+    const sorted = ok.slice().sort((a, b) => a.in.localeCompare(b.in));
+    for (let i = 1; i < sorted.length; i++) if (sorted[i].in < sorted[i - 1].out) errors.push(sorted[i - 1].town + ' and ' + sorted[i].town + ' overlap');
+    if (!errors.length) {
+      for (let n = 1; n < lastN(); n++) { const d = dayISO(n); if (!ok.some(s => d >= s.in && d < s.out)) warns.push('No hotel for the night of ' + sFmt(d)); }
+      const txt = TRIP.days.map(d => [d.title, d.from, d.to, d.night, ...d.stops.map(x => x[1] + ' ' + x[2])].join(' ')).join(' ').toLowerCase();
+      ok.forEach(s => { if (!txt.includes(s.town.trim().toLowerCase())) warns.push('No day in the plan mentions ' + s.town + '. Day plans change on the admin page.'); });
+    }
+    return { errors, warns };
+  }
+  const draftFromTrip = () => (st.stays || norm(TRIP.stays)).map(s => ({ town: s.town, in: s.in, out: s.out, hotels: s.hotels.map(h => ({ n: hn(h), l: hl(h) })) }));
+  function readDraft() {
+    if (!ov || !draft) return;
+    ov.querySelectorAll('.sbox').forEach((bx, i) => { const s = draft[i]; if (!s) return;
+      s.town = bx.querySelector('[data-k=town]').value.trim(); s.in = bx.querySelector('[data-k=in]').value; s.out = bx.querySelector('[data-k=out]').value;
+      s.hotels = [...bx.querySelectorAll('.hb')].map(h => ({ n: h.querySelector('[data-k=hotel]').value.trim(), l: h.querySelector('[data-k=link]').value.trim() })); });
+  }
+  const hint = l => !l ? 'Empty: the Map button searches Google Maps by name.' : googleOk(l) ? 'The Map button opens this link.' : 'That does not look like a Google Maps link. It will be ignored.';
+  function msgs() {
+    const m = ov && ov.querySelector('.st-msgs'); if (!m) return; const c = check(draft.map(s => s)); m.replaceChildren();
+    c.errors.forEach(t => m.appendChild(el('p', 'cab-msg bad', t))); c.warns.forEach(t => m.appendChild(el('p', 'cab-msg warn', 'Note: ' + t)));
+    if (err) m.appendChild(el('p', 'cab-msg bad', err));
+    const sv = ov.querySelector('[data-a=save]'); if (sv) sv.disabled = c.errors.length > 0;
+  }
+  function sheet() {
+    const box = ov.firstChild; box.replaceChildren();
+    const h = el('div', 'tsh-h'); h.appendChild(el('h3', '', 'Edit hotels')); const x = el('button', 'tx', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); h.appendChild(x); box.appendChild(h);
+    const body = el('div', 'tsh-body'); box.appendChild(body);
+    body.appendChild(el('p', 'lead', 'Add, change or remove a stay or a hotel. Paste a Google Maps link for a hotel if you have one; without it the Map button searches by the hotel name. The card and the night line under every day update when you save.'));
+    const meta = el('div', 'bus-meta'); meta.appendChild(el('span', '', st.stays && st.at ? 'Last update: ' + (st.by || 'someone') + ' · ' + ago(st.at) : 'Nothing saved here yet'));
+    if (st.canUndo) { const u = el('button', '', 'Undo last change'); u.type = 'button'; u.dataset.a = 'undo'; meta.appendChild(u); } body.appendChild(meta);
+    const wrap = el('div', 'st-list');
+    draft.forEach((s, i) => {
+      const bx = el('div', 'sbox'); bx.innerHTML = `<h5>${esc(s.town || 'New stay')}<button class="sm dl2" type="button" data-a="dels" data-i="${i}">Remove stay</button></h5>
+        <label>Place<input data-k="town" value="${esc(s.town)}" maxlength="40" placeholder="e.g. Manali"></label>
+        <div class="r2"><label>Check-in<input data-k="in" type="date" value="${esc(s.in)}"></label><label>Check-out<input data-k="out" type="date" value="${esc(s.out)}"></label></div><label>Hotels</label>
+        ${s.hotels.map((hh, j) => `<div class="hb"><div class="hrow"><input data-k="hotel" value="${esc(hh.n)}" maxlength="80" placeholder="Hotel name"><button class="sm dl2" type="button" data-a="delh" data-i="${i}" data-j="${j}" aria-label="Remove hotel">×</button></div>
+          <label class="lk2">Google Maps link (optional)<input data-k="link" type="url" value="${esc(hh.l)}" maxlength="400" placeholder="Paste a Google Maps link"></label><p class="hint${hh.l && googleOk(hh.l) ? ' ok' : ''}">${hint(hh.l)}</p></div>`).join('')}
+        <div><button class="sm" type="button" data-a="addh" data-i="${i}">+ Add a hotel</button></div>`; wrap.appendChild(bx);
+    });
+    body.appendChild(wrap);
+    const add = el('div', 'sbar'); add.innerHTML = '<button class="sec" type="button" data-a="adds">+ Add a stay</button>'; body.appendChild(add);
+    body.appendChild(el('div', 'st-msgs'));
+    const bar = el('div', 'sbar'); bar.innerHTML = '<button class="pri" type="button" data-a="save">Save</button><button class="sec" type="button" data-a="cancel">Cancel</button>'; body.appendChild(bar);
+    msgs();
+  }
+  function openS() {
+    if (!ov) {
+      ov = el('div'); ov.id = 'stsh'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.appendChild(el('div', 'toolbox')); document.body.appendChild(ov);
+      ov.addEventListener('click', e => {
+        if (e.target === ov || e.target.closest('.tx')) return closeS();
+        const a = e.target.closest('[data-a]'); if (!a) return; const k = a.dataset.a, i = +a.dataset.i, j = +a.dataset.j; readDraft(); err = '';
+        if (k === 'cancel') closeS();
+        else if (k === 'addh') { draft[i].hotels.push({ n: '', l: '' }); sheet(); }
+        else if (k === 'delh') { draft[i].hotels.splice(j, 1); sheet(); }
+        else if (k === 'adds') { draft.push({ town: '', in: '', out: '', hotels: [{ n: '', l: '' }] }); sheet(); }
+        else if (k === 'dels') { if (confirm('Remove this stay?')) { draft.splice(i, 1); sheet(); } }
+        else if (k === 'save') save(); else if (k === 'undo') undo();
+      });
+      ov.addEventListener('input', e => { if (e.target.dataset.k === 'link') { const h = e.target.closest('.hb').querySelector('.hint'), v = e.target.value.trim(); h.className = 'hint' + (v && googleOk(v) ? ' ok' : ''); h.textContent = hint(v); } readDraft(); msgs(); });
+    }
+    open = true; err = ''; draft = draftFromTrip(); sheet(); ov.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+    try { history.pushState({ stays: 1 }, ''); } catch {}
+    poll();
+  }
+  function closeS(fromPop) {
+    if (!open) return; open = false; ov.classList.remove('on'); document.documentElement.style.overflow = '';
+    if (!fromPop) { try { if (history.state && history.state.stays) history.back(); } catch {} }
+  }
+  const who = () => { const w = Ticks.who(); return { who: w, whoname: w === null ? '' : TRIP.travelers[w].name }; };
+  async function save() {
+    readDraft(); const c = check(draft); if (c.errors.length) return msgs();
+    const list = draft.map(s => ({ town: s.town, in: s.in, out: s.out, hotels: s.hotels.filter(h => h.n).map(h => ({ n: h.n, l: googleOk(h.l) ? h.l : '' })) }));
+    if (online && Ticks.who() === null) return Ticks.askWho(() => save());
+    const w = who();
+    if (online) {
+      const r = await api('POST', { op: 'save', stays: list, base, ...w });
+      if (r && 'stays' in r) { take(r, true); return closeS(); }
+      if (r && r.error) { err = r.error; return msgs(); }
+      online = false;                                   // server went away: carry on locally
+    }
+    const prev = st.stays || base;
+    st = { stays: list, canUndo: true, prev, by: w.whoname || 'this phone', at: Date.now() }; store(LK, st); take({ stays: list, canUndo: true, prev, by: st.by, at: st.at }, true); closeS();
+  }
+  async function undo() {
+    if (online) {
+      if (Ticks.who() === null) return Ticks.askWho(() => undo());
+      const r = await api('POST', { op: 'undo', ...who() });
+      if (r && 'stays' in r) { take(r, true); return closeS(); }
+      err = (r && r.error) || 'Could not undo'; return msgs();
+    }
+    if (!st.prev) return;
+    take({ stays: st.prev, canUndo: false, prev: null, by: 'this phone', at: Date.now() }, true); closeS();
+  }
+  async function poll() { if (document.hidden) return; const r = await api('GET'); if (r && 'stays' in r) { online = true; if (JSON.stringify(r.stays) !== JSON.stringify(st.stays) || (r.at || 0) !== (st.at || 0)) { const was = open; take(r); if (was && ov) { draft = draftFromTrip(); sheet(); } } } }
+  function mount() {
+    const host = document.getElementById('stays'); if (!host) return;
+    host.addEventListener('click', e => { if (e.target.closest('.st-edit')) openS(); });
+    addEventListener('popstate', () => closeS(true)); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeS(); });
+    if (st.stays) take({ ...st, stays: st.stays }); else redraw(); poll();
+    setInterval(() => { if (!open) { caption(); if (!document.hidden) poll(); } }, 30000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+  }
+  return { mount };
 })();
+
+/* ---------- Way home on the last day: the bus (pencil, shared) + one ticket per person ---------- */
+function ticketHTML(i) {
+  const t = TRIP.travelers[i], l = (t.ret || [])[0]; if (!l) return '';
+  const w = t.with && TRIP.travelers.some(x => x.name === t.with) ? 'with ' + esc(t.with) + ' → ' : '→ ';
+  return `<button type="button" class="tk" data-back="${i}" style="--c:${TCOL[i]}" aria-label="${esc(t.name)}'s way home"><span class="stub"><span class="a">${esc(t.name.trim().slice(0, 1).toUpperCase())}</span><b>${esc(t.name)}</b></span>
+    <span class="bd"><span class="rt">${esc(code(l.from))}<i></i>${esc(code(l.to))}</span><span class="tm">${esc(l.dep || '–')} <span>· ${esc(dfmt(l.date).replace(/^\w+,? /, ''))}</span></span>
+    <span class="mt"><em>${esc(l.no)}</em> · ${esc(String(l.seat || '').split(' & ')[0])}</span><span class="mt">${w}${esc(t.home || '')}</span></span></button>`;
+}
+function homeBlockHTML() {
+  if (!TRIP.travelers.some(t => t.ret && t.ret.length)) return '';
+  return `<div class="hm homeblk"><h4>Getting home</h4><div class="dl bk"><span>🚌</span><div><b>Bus home</b><small id="bkl"></small></div></div>
+    <div class="tks">${TRIP.travelers.map((t, i) => ticketHTML(i)).join('')}</div><p class="tip">Tap a name for their full way home.</p></div>`;
+}
+/* a tap on a ticket opens that person's panel on "Coming back" */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.tk[data-back]'); if (!b || typeof showBack !== 'function') return;
+  showBack(+b.dataset.back); const m = document.getElementById('mount'); if (m) scrollTo({ top: m.getBoundingClientRect().top + scrollY - (typeof pinH === 'function' ? pinH() : 60), behavior: RM ? 'auto' : 'smooth' });
+});
+
+/* ---------- Days fold when they are over (by date, India time); today and later days stay open. Tap a folded day to open it. ---------- */
+const DayFold = (() => {
+  const EASE = 'cubic-bezier(.2,.8,.2,1)', manual = {};
+  const todayISO = () => { const q = new URLSearchParams(location.search).get('today'); return /^\d{4}-\d{2}-\d{2}$/.test(q || '') ? q : new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); };
+  const days = () => TRIP.days.filter(d => d.n >= 1);
+  const hostOf = n => document.getElementById('day' + n), artOf = h => h && (h.tagName === 'ARTICLE' ? h : h.querySelector('article'));
+  const sumOf = d => (d.stops.length + ' stop' + (d.stops.length === 1 ? '' : 's')) + (d.night ? ' · night in ' + d.night : '');
+  let lastToday = '', ready = false;
+  function prep(d) {
+    const h = hostOf(d.n), art = artOf(h), hd = art && art.querySelector('.dhd'); if (!hd || hd.querySelector('.dtagw')) return !!(hd);
+    art.classList.add('dfx');
+    const w = document.createElement('div'); w.className = 'dtagw'; w.innerHTML = '<span class="dtag" hidden></span><span class="chev" aria-hidden="true">▾</span>'; hd.appendChild(w);
+    const dtl = hd.querySelector('.dt'); if (dtl) { const n = document.createElement('span'); n.className = 'dtn'; dtl.appendChild(n); }   /* the label rides on the date line, so the title keeps its full width */
+    const s = document.createElement('div'); s.className = 'sum'; s.textContent = sumOf(d); (hd.children[1] || hd).appendChild(s);
+    hd.setAttribute('role', 'button'); hd.tabIndex = 0;
+    const tog = () => { manual[d.n] = art.classList.contains('fd') ? 'op' : 'cl'; apply(false); };
+    hd.addEventListener('click', e => { if (!e.target.closest('a,button')) tog(); });
+    hd.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === hd) { e.preventDefault(); tog(); } });
+    return true;
+  }
+  /* a slice of the day's own picture sits behind the folded card; built the first time a day folds */
+  function peek(h, art) {
+    const sc = h.querySelector('.scv'); if (!sc || art.querySelector('.peek')) return;
+    const pk = document.createElement('div'); pk.className = 'peek'; const c = sc.cloneNode(true); c.className = 'pk'; c.removeAttribute('data-n'); c.setAttribute('aria-hidden', 'true'); pk.appendChild(c); art.insertBefore(pk, art.firstChild);
+  }
+  function setFold(h, art, fold, animate) {
+    if (art.classList.contains('fd') === fold) return;
+    if (fold) peek(h, art);
+    const flip = () => { art.classList.toggle('fd', fold); h.classList.toggle('scn', fold && !!h.querySelector('.scv')); };
+    if (!animate || RM || !art.animate) { flip(); return; }
+    const h0 = art.getBoundingClientRect().height; art.classList.toggle('fd', fold); const h1 = art.getBoundingClientRect().height;    /* measure the end state */
+    art.classList.add('keep'); h.classList.toggle('scn', fold && !!h.querySelector('.scv')); art.style.overflow = 'hidden';
+    const a = art.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 560, easing: EASE });
+    const fin = () => { art.style.overflow = ''; art.classList.remove('keep'); }; a.onfinish = fin; a.oncancel = fin;
+  }
+  function apply(animate, byTime) {
+    const t = todayISO(); let nowN = 0;
+    days().forEach(d => {
+      const h = hostOf(d.n), art = artOf(h); if (!h || !art || !prep(d)) return;
+      const iso = dayISO(d.n), diff = Math.round((sDate(iso) - sDate(t)) / 864e5), past = diff < 0, now = diff === 0; if (now) nowN = d.n;
+      const label = past ? 'DONE' : now ? 'TODAY' : diff === 1 ? 'TOMORROW' : 'IN ' + diff + ' DAYS', kind = past ? ' done' : now ? ' now' : diff === 1 ? ' nxt' : ' later';
+      art.classList.toggle('done', past); art.classList.toggle('now', now); art.classList.toggle('fut', !past && !now);
+      const tag = art.querySelector('.dtag'), dtn = art.querySelector('.dtn');
+      tag.className = 'dtag' + kind; tag.textContent = label; tag.hidden = false; if (dtn) { dtn.className = 'dtn' + kind; dtn.textContent = label; }
+      if (animate && byTime && past && !art.classList.contains('fd')) tag.classList.add('stampin');
+      setFold(h, art, manual[d.n] ? manual[d.n] === 'cl' : past, animate);
+    });
+    return nowN;
+  }
+  /* once the intro is gone, bring today's card into view (only while the trip is on, and only if you haven't scrolled yet) */
+  function jump(n) {
+    const h = hostOf(n); if (!h) return; let tries = 0;
+    const go = () => { if (document.getElementById('intro') && ++tries < 40) return setTimeout(go, 400); if (scrollY < 400 || tries) h.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); };
+    setTimeout(go, 900);
+  }
+  function start() {
+    if (!days().length) return; lastToday = todayISO(); const n = apply(false); if (n && scrollY < 400) jump(n);
+    setInterval(() => { const t = todayISO(); if (t === lastToday) return; lastToday = t; const nn = apply(true, true); if (nn) setTimeout(() => hostOf(nn).scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }), 650); }, 30000);
+  }
+  return { start, apply, todayISO };
+})();
+
+/* ---------- Skip intro: a tick (on by default, saved on this phone) in the mood menu and at the end of the page ---------- */
+const IntroPref = (() => {
+  const KEY = 'trip-skip-intro', on = () => { try { return localStorage.getItem(KEY) !== '0'; } catch { return true; } };
+  const row = () => `<label class="skr"><input type="checkbox" class="skip-cb"${on() ? ' checked' : ''}><span>Skip the intro<small>Open straight on the page</small></span><a class="skr-re" role="button" tabindex="0">Replay intro</a></label>`;
+  function mount() {
+    const pop = document.getElementById('mpop'); if (pop && !pop.querySelector('.skr')) pop.insertAdjacentHTML('beforeend', row());
+    const ft = document.querySelector('footer'); if (ft && !document.querySelector('.skf')) { const d = document.createElement('div'); d.className = 'skf'; d.innerHTML = row(); ft.before(d); }
+    document.addEventListener('change', e => { const c = e.target.closest('.skip-cb'); if (!c) return; try { localStorage.setItem(KEY, c.checked ? '1' : '0'); } catch {} document.querySelectorAll('.skip-cb').forEach(x => x.checked = c.checked); });
+    const replay = e => { const a = e.target.closest('.skr-re'); if (!a) return; if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); e.stopPropagation(); try { sessionStorage.setItem('trip-replay', '1'); } catch {} location.reload(); };
+    document.addEventListener('click', replay, true); document.addEventListener('keydown', replay, true);
+  }
+  return { mount };
+})();
+setTimeout(IntroPref.mount, 0);
 
 /* ---------- Trip tools: one compact card with two tiles; each opens its list as a sheet over the page ---------- */
 const Tools = (() => {
@@ -1238,10 +1580,11 @@ const MEET = TRIP.meet.name, enc = encodeURIComponent;
 const mkLeg = t => ({ t, from: '', to: t === 'road' ? MEET : '', no: '', tn: '', date: '', dep: '', adate: '', arr: '', pnr: '', seat: '', cls: '', plat: '', mode: t === 'road' ? 'Metro' : '', bk: t === 'road' ? '' : 'Booked' });
 /* stored edits are tied to this data version, so new tickets replace older placeholders */
 const hashS = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
-const TKEY = 'trav-' + hashS(JSON.stringify(TRIP.travelers));
+const TKEY = 'trav-' + hashS(JSON.stringify(TRIP.travelers.map(({ ret, ...t }) => t)));   /* the way home is shared data, not part of a phone's own edits */
 const clone = o => JSON.parse(JSON.stringify(o));
 let TS = store(TKEY); if (!Array.isArray(TS) || TS.length !== TRIP.travelers.length) TS = clone(TRIP.travelers);
-let SEL = 0, MOUNT = null, EDIT = false; const SUBS = [];
+TS.forEach((t, i) => { t.ret = clone(TRIP.travelers[i].ret || []); });
+let SEL = 0, MOUNT = null, EDIT = false, BACK = false;   /* BACK: showing the way home instead of the way to the meeting point */ const SUBS = [];
 const onChange = f => SUBS.push(f), emit = k => SUBS.forEach(f => f(k));
 const save = k => { store(TKEY, TS); emit(k || 'data'); };
 const tProg = t => t.legs.length ? t.legs.reduce((a, l) => a + legProg(legState(l)), 0) / t.legs.length : 0;
@@ -1264,14 +1607,16 @@ function linksFor(l) {
   return [['Directions', 'to ' + (l.to || MEET), '🧭', l.from ? 'https://www.google.com/maps/dir/?api=1&origin=' + enc(l.from) + '&destination=' + enc(l.to || TRIP.meet.q) + '&travelmode=transit' : '']];
 }
 const span = ms => { const a = Math.abs(ms), d = Math.floor(a / 864e5), h = Math.floor(a % 864e5 / 36e5), m = Math.floor(a % 36e5 / 6e4); return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${Math.max(1, m)}m`; };
-function eta(l) {
+function eta(l, back) {
   if (!l) return ''; const st = legState(l), now = Date.now();
   if (isNaN(st.dep)) return 'add date & time';
   if (st.k < 2) return 'departs in ' + span(st.dep - now);
   if (st.k === 2) return isNaN(st.arr) ? 'on the way' : 'arrives in ' + span(st.arr - now) + ' (est.)';
-  return 'next: meet at ' + MEET;
+  return back ? 'home sweet home' : 'next: meet at ' + MEET;
 }
 const curLeg = t => t.legs.findIndex(l => legState(l).k !== 3);
+const curLegL = L => L.findIndex(l => legState(l).k !== 3), tProgL = L => L.length ? L.reduce((a, l) => a + legProg(legState(l)), 0) / L.length : 0;
+const retOf = t => t.ret || [];
 const tLabel = t => { const k = curLeg(t); return k < 0 ? legState(t.legs[t.legs.length - 1]).label : legState(t.legs[k]).label; };
 const legIcon = l => l.t === 'road' ? ({ Metro: '🚇', Bus: '🚌', Cab: '🚕' }[l.mode] || '🚕') : '🚆';
 const lastTo = t => (t.legs[t.legs.length - 1] || {}).to || '';
@@ -1286,6 +1631,17 @@ function journeySVG(t) {
   const k = curLeg(t), x = X(0) + (X(n) - X(0)) * tProg(t), ic = k < 0 ? '📍' : legIcon(t.legs[k]);
   return s + `<g class="jv-m" style="transform:translate(${x}px,34px)"><circle r="15"/><text y="5">${ic}</text></g></svg>`;
 }
+/* the way home: station -> station along the return trains */
+function journeyBackSVG(t) {
+  const L = retOf(t), n = L.length, W = matchMedia('(min-width:740px)').matches ? 600 : 320, X = i => 18 + i * (W - 36) / Math.max(1, n);
+  const names = [code(L[0]?.from) || 'Delhi', ...L.map(l => code(l.to) || '?')], pr = tProgL(L);
+  let s = `<svg class="jv" viewBox="0 0 ${W} 74" aria-hidden="true"><path class="jv-b" d="M${X(0)} 34 H${X(n)}"/><path class="jv-p" d="M${X(0)} 34 H${X(n)}" pathLength="1" style="stroke-dashoffset:${1 - pr}"/>`;
+  L.forEach((l, j) => { s += `<text class="jv-i" x="${(X(j) + X(j + 1)) / 2}" y="22">TRAIN ${esc(l.no)}</text>`; });
+  names.forEach((nm, i) => { const last = i === n; s += `<circle class="jv-s${last ? ' last' : ''}" cx="${X(i)}" cy="34" r="${last ? 7 : 5}"/><text class="jv-t" x="${X(i)}" y="60" text-anchor="${i === 0 ? 'start' : last ? 'end' : 'middle'}">${esc(nm.length > 14 ? nm.slice(0, 13) + '…' : nm)}</text>`; });
+  const k = curLegL(L), x = X(0) + (X(n) - X(0)) * pr;
+  return s + `<g class="jv-m" style="transform:translate(${x}px,34px)"><circle r="15"/><text y="5">${k < 0 ? '🏠' : legIcon(L[k])}</text></g></svg>`;
+}
+const viewSVG = t => BACK ? journeyBackSVG(t) : journeySVG(t);
 function legSummary(l, j) {
   const road = l.t === 'road', st = legState(l), title = road ? `${esc(l.mode)} to ${esc(l.to || MEET)}` : `${esc(l.tn || 'Train')}${l.no ? ' · ' + esc(l.no) : ''}`;
   const when = road ? '' : `<div class="lg-w"><div><b>${esc(l.dep || '–')}</b><small>${esc(code(l.from))} · ${dfmt(l.date)}</small></div><i></i><div><b>${esc(l.arr || '–')}</b><small>${esc(code(l.to))} · ${dfmt(l.adate)}</small></div></div>`;
@@ -1305,20 +1661,23 @@ function legForm(l, j, n) {
 function render() {
   if (!MOUNT) return; const t = TS[SEL], last = lastTo(t);
   MOUNT.style.setProperty('--acc', TCOL[SEL]);
+  if (BACK && !retOf(t).length) BACK = false;
+  const L = BACK ? retOf(t) : t.legs, lastL = L[L.length - 1] || {};
   MOUNT.innerHTML = `<div class="tv">
-  <div class="tv-h"><span class="av" style="--c:${TCOL[SEL]}">${initials(t)}</span><div><h3>${esc(short(t))}'s journey</h3><small class="tv-st"></small></div><span class="tv-pc"></span></div>
+  ${retOf(t).length ? `<div class="rtg" role="tablist"><button type="button" data-m="go" role="tab" aria-selected="${!BACK}"${BACK ? '' : ' class="on"'}>🚆 Going</button><button type="button" data-m="back" role="tab" aria-selected="${BACK}"${BACK ? ' class="on"' : ''}>🏠 Coming back</button></div>` : ''}
+  <div class="tv-h"><span class="av" style="--c:${TCOL[SEL]}">${initials(t)}</span><div><h3>${esc(short(t))}'s ${BACK ? 'way home' : 'journey'}</h3><small class="tv-st"></small></div><span class="tv-pc"></span></div>
   ${t.with ? `<div class="tv-with">👫 Same train and PNR as ${esc(t.with)}</div>` : ''}
-  <div class="jvw">${journeySVG(t)}</div>
-  <div class="lgs">${t.legs.map(legSummary).join('')}</div>
-  <div class="tv-meet"><span>📍</span><div><b>Meet at ${esc(MEET)}</b><small>${esc(TRIP.meet.city)} · ${esc(TRIP.meet.note)}</small></div>
-    <div class="tv-ma">${last && last !== MEET ? `<a href="https://www.google.com/maps/dir/?api=1&origin=${enc(last.replace(/\s*\(.*\)/, '') + ' railway station')}&destination=${enc(TRIP.meet.q)}&travelmode=transit" target="_blank" rel="noopener">Route</a>` : ''}<a href="https://www.google.com/maps/search/?api=1&query=${enc(TRIP.meet.q)}" target="_blank" rel="noopener">Map</a></div></div>
-  <div class="tv-act"><button data-edit>${EDIT ? '✓ Done editing' : '✎ Edit details'}</button><button data-share>📤 Share status</button></div>
-  <div class="eds"${EDIT ? '' : ' hidden'}><label class="f w"><span>Name</span><input data-name value="${escA(t.name)}"></label>${t.legs.map((l, j) => legForm(l, j, t.legs.length)).join('')}<div class="add"><button data-add="train">+ Train leg</button><button data-add="road">+ Metro / cab leg</button></div><button class="tv-sb" data-reset>Reset to the shared ticket details</button></div></div>`;
+  <div class="jvw">${viewSVG(t)}</div>
+  <div class="lgs">${L.map(legSummary).join('')}</div>
+  ${BACK ? `<div class="tv-meet"><span>🏠</span><div><b>Home in ${esc(t.home || homeOf(SEL) || 'your city')}</b><small>${lastL.adate ? dfmt(lastL.adate) + ' · ' + esc(lastL.arr || '') + ' · ' : ''}the trip ends here</small></div></div>` : `<div class="tv-meet"><span>📍</span><div><b>Meet at ${esc(MEET)}</b><small>${esc(TRIP.meet.city)} · ${esc(TRIP.meet.note)}</small></div>
+    <div class="tv-ma">${last && last !== MEET ? `<a href="https://www.google.com/maps/dir/?api=1&origin=${enc(last.replace(/\s*\(.*\)/, '') + ' railway station')}&destination=${enc(TRIP.meet.q)}&travelmode=transit" target="_blank" rel="noopener">Route</a>` : ''}<a href="https://www.google.com/maps/search/?api=1&query=${enc(TRIP.meet.q)}" target="_blank" rel="noopener">Map</a></div></div>`}
+  <div class="tv-act">${BACK ? '' : `<button data-edit>${EDIT ? '✓ Done editing' : '✎ Edit details'}</button>`}<button data-share>📤 Share status</button></div>
+  <div class="eds"${EDIT && !BACK ? '' : ' hidden'}><label class="f w"><span>Name</span><input data-name value="${escA(t.name)}"></label>${t.legs.map((l, j) => legForm(l, j, t.legs.length)).join('')}<div class="add"><button data-add="train">+ Train leg</button><button data-add="road">+ Metro / cab leg</button></div><button class="tv-sb" data-reset>Reset to the shared ticket details</button></div></div>`;
   refresh();
 }
 function refresh() {
-  if (!MOUNT || !$('.tv', MOUNT)) return; const t = TS[SEL], k = curLeg(t), p = Math.round(tProg(t) * 100);
-  $('.tv-st', MOUNT).textContent = tDone(t) ? `${tLabel(t)} · next: meet at ${MEET}` : k >= 0 ? `${legState(t.legs[k]).label} · ${eta(t.legs[k])}` : '';
+  if (!MOUNT || !$('.tv', MOUNT)) return; const t = TS[SEL], L = BACK ? retOf(t) : t.legs, k = curLegL(L), p = Math.round(tProgL(L) * 100);
+  $('.tv-st', MOUNT).textContent = L.length && k < 0 ? `${legState(L[L.length - 1]).label} · ${BACK ? 'home sweet home' : 'next: meet at ' + MEET}` : k >= 0 ? `${legState(L[k]).label} · ${eta(L[k], BACK)}` : '';
   $('.tv-pc', MOUNT).textContent = p + '%';
 }
 function mount(el) {
@@ -1327,17 +1686,19 @@ function mount(el) {
   el.addEventListener('change', e => { if (e.target.tagName === 'SELECT') render(); });
   el.addEventListener('click', e => {
     const b = e.target.closest('button,a'); if (!b) return; const t = TS[SEL];
+    if (b.dataset.m) { BACK = b.dataset.m === 'back'; EDIT = false; render(); return; }
     if (b.dataset.add) { t.legs.push(mkLeg(b.dataset.add)); save('struct'); render(); }
     else if (b.dataset.rm) { t.legs.splice(+b.dataset.rm, 1); save('struct'); render(); }
     else if (b.dataset.edit !== undefined) { EDIT = !EDIT; render(); if (EDIT) $('.eds', el).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     else if (b.dataset.reset !== undefined) { TS[SEL] = clone(TRIP.travelers[SEL]); save('struct'); render(); }
-    else if (b.dataset.share !== undefined) { const l = t.legs[0] || {}; const txt = `${short(t)}: ${l.tn || 'Train'} ${l.no || ''}, ${code(l.from)} ${l.dep || ''} → ${code(l.to)} ${l.arr || ''} (${dfmt(l.adate)}). ${legState(l).label}. PNR ${l.pnr || '-'}. Meeting at ${MEET}.`; if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else if (navigator.clipboard) { navigator.clipboard.writeText(txt); b.textContent = '✓ Copied'; } }
+    else if (b.dataset.share !== undefined) { const l = (BACK ? retOf(t) : t.legs)[0] || {}; const txt = `${short(t)}: ${l.tn || 'Train'} ${l.no || ''}, ${code(l.from)} ${l.dep || ''} → ${code(l.to)} ${l.arr || ''} (${dfmt(l.adate)}). ${legState(l).label}. PNR ${l.pnr || '-'}. ${BACK ? 'Heading home.' : 'Meeting at ' + MEET + '.'}`; if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else if (navigator.clipboard) { navigator.clipboard.writeText(txt); b.textContent = '✓ Copied'; } }
   });
   render();
 }
 function select(i) { SEL = i; render(); emit('select'); }
+function showBack(i) { SEL = i; BACK = true; EDIT = false; render(); emit('select'); }
 let LASTK = '';
-setInterval(() => { const sig = TS.map(t => t.legs.map(l => legState(l).k).join()).join('|'); if (MOUNT && $('.tv', MOUNT) && !EDIT) { $('.jvw', MOUNT).innerHTML = journeySVG(TS[SEL]); if (sig !== LASTK) $('.lgs', MOUNT).innerHTML = TS[SEL].legs.map(legSummary).join(''); } refresh(); LASTK = sig; emit('tick'); }, 30000);
+setInterval(() => { const sig = TS.map(t => t.legs.concat(retOf(t)).map(l => legState(l).k).join()).join('|'); if (MOUNT && $('.tv', MOUNT) && !EDIT) { $('.jvw', MOUNT).innerHTML = viewSVG(TS[SEL]); if (sig !== LASTK) $('.lgs', MOUNT).innerHTML = (BACK ? retOf(TS[SEL]) : TS[SEL].legs).map(legSummary).join(''); } refresh(); LASTK = sig; emit('tick'); }, 30000);
 
 /* pinned mini figures: keep the four friends on screen while reading a journey */
 const pinH = () => 22 + ($('#gpin')?.offsetHeight || 0);
@@ -1375,7 +1736,9 @@ window.HAS_INTRO = true;
   ov.addEventListener('click', finish);
   /* arriving by a page switch (or reduced motion): skip the intro, but only start the page once its start function exists
      (this script runs before the page defines window.heroStart; calling too early left the page frozen) */
-  if (RM || window.SW_ARRIVE) { if (window.SW_ARRIVE) { ov.style.transition = 'none'; ov.style.opacity = 0; } let n = 0; const go = () => { if (window.heroStart || ++n > 180) finish(); else requestAnimationFrame(go); }; go(); return; }
+  /* "Skip the intro" is ticked unless the person turned it off (saved on this phone); "Replay intro" plays it once */
+  const SKIPI = (() => { try { const rp = sessionStorage.getItem('trip-replay') === '1'; sessionStorage.removeItem('trip-replay'); return !rp && localStorage.getItem('trip-skip-intro') !== '0'; } catch (e) { return false; } })();
+  if (RM || window.SW_ARRIVE || SKIPI) { if (window.SW_ARRIVE || SKIPI) { ov.style.transition = 'none'; ov.style.opacity = 0; } let n = 0; const go = () => { if (window.heroStart || ++n > 180) finish(); else requestAnimationFrame(go); }; go(); return; }
   (function f(now) {
     if (done) return; const t = now - t0, dt = Math.min(50, now - last); last = now; const p = Math.min(1, t / T);
     const sp = p < .55 ? 1 : Math.max(0, 1 - sm(.62, .9, p)), gy = H * Math.min(.8, .64 + 120 / H);
@@ -1411,7 +1774,7 @@ window.HAS_INTRO = true;
   })(t0);
 })();
 
-TCOL = ['#3aa676', '#3b8fd1', '#e8743b', '#e6b43a']; const SKIN = ['#d9a27c', '#f1c7a5', '#c48661', '#f3cfb2']; /* Adi green, Isha blue, Diya orange, Sandy yellow */
+TCOL = ['#3aa676', '#3b8fd1', '#e8743b', '#e6b43a']; const SKIN = ['#d9a27c', '#f1c7a5', '#f3cfb2', '#f3cfb2']; /* Adi green, Isha blue, Diya orange, Sandy yellow */
 let C = TH.c, rnd;
 const shade = (h, k) => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, m = v => Math.round(v * (1 - k) + 34 * k); return `rgb(${m(r)},${m(g)},${m(b)})`; };
 const heroW = () => { const a = innerWidth / innerHeight; return a > .5 ? Math.round(800 * a / 20) * 20 : 400; };
@@ -1480,8 +1843,8 @@ $('#days').innerHTML = TRIP.days.slice(1).map(d => `<section class="day" id="day
   <div class="alt"><span>⛰</span><div class="b"><i data-w="${Math.round(d.alt / rel * 100)}"></i></div><b>${fmt(d.alt)} m</b></div>
   <div class="cabfin" data-d="${d.n === 1 ? 'pick' : d.n === TRIP.days[TRIP.days.length - 1].n ? 'drop' : 'day'}" hidden></div>
   <ul class="stops">${d.stops.map((s, i) => `<li data-k="${d.n}-${i}"><span class="e">${esc(s[0])}</span><span><b>${esc(s[1])}</b>${s[2] ? `<small>${esc(s[2])}</small>` : ''}</span><span class="by" hidden></span><span class="ck">✓</span></li>`).join('')}</ul>${tickBar(d.n)}
-  ${stayLineHTML(d.n) || '<div class="ov"><span>🚌</span> Homeward, full of mountains</div>'}</article></div></section>`).join('');
-Ticks.on(paintTicks); Ticks.start();
+  ${d.n === lastN() ? homeBlockHTML() : ''}${stayLineHTML(d.n) || (d.n === lastN() ? homewardOv() : '')}</article></div></section>`).join('');
+Ticks.on(paintTicks); Ticks.start(); BusBack.mount(); Stays.mount(); DayFold.start();
 const bio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) $$('.alt i', x.target).forEach(i => i.style.width = i.dataset.w + '%'); }), { threshold: .2 }); $$('.card').forEach(c => bio.observe(c)); setTimeout(() => $$('.alt i').forEach(i => i.style.width = i.dataset.w + '%'), 6000);
 /* tap fx on illustration pieces */
 document.addEventListener('click', e => { const t = e.target.closest('.tap'); if (!t) return; const fx = 'fx-' + t.dataset.fx; t.classList.remove(fx); void t.getBBox(); t.classList.add(fx); setTimeout(() => t.classList.remove(fx), 1600); });
