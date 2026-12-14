@@ -1,10 +1,12 @@
-// Public Worker (anyone with the link): Moods, Map Quest, trip data, shared ticks, the cab list, the packing list, the bus details and the stays. No admin routes here.
+// Public Worker (anyone with the link): Moods, Map Quest, trip data, shared ticks, the cab list, the packing list, the bus details, the stays, the split-expenses link and the archive switch. No admin routes here.
 import { publicTrip } from './lib/api.js';
 import { handleTicks } from './lib/ticks.js';
 import { handleCabs } from './lib/cabs.js';
 import { handlePacking } from './lib/packing.js';
 import { handleBus } from './lib/bus.js';
 import { handleStays } from './lib/stays.js';
+import { handleSplit } from './lib/split.js';
+import { handleArchive } from './lib/archive.js';
 import { json } from './lib/trip.js';
 
 export default {
@@ -16,6 +18,8 @@ export default {
     if (pathname === '/api/packing') return handlePacking(request, env);
     if (pathname === '/api/bus') return handleBus(request, env);
     if (pathname === '/api/stays') return handleStays(request, env);
+    if (pathname === '/api/split') return handleSplit(request, env);
+    if (pathname === '/api/archive') return handleArchive(request, env);
     if (pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404);
     return env.ASSETS.fetch(request);
   },

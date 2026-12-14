@@ -243,7 +243,7 @@ html.swin::after{content:"";position:fixed;inset:0;z-index:100003}html.sw-map::a
 .cab-empty{margin:0;font-size:13.5px;color:var(--mut,#6b7785)}.cab-msg{margin:8px 0 0;font-size:12px;color:var(--mut,#6b7785)}.cab-msg.bad{color:#b0413e;font-weight:600}
 @media (min-width:740px){.cab-list{grid-template-columns:1fr 1fr}.cab-list .cab-form{grid-column:1/-1}}
 /* finalised cab shown inside the itinerary */
-.cabfin{display:grid;gap:6px;margin-top:10px}.cabfin[hidden]{display:none}
+.cabfin,.busfin{display:grid;gap:6px;margin-top:10px}.cabfin[hidden],.busfin[hidden]{display:none}
 .cf-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 12px;border-radius:14px;background:color-mix(in srgb,var(--acc,#e8743b) 10%,#fff);border:1px solid color-mix(in srgb,var(--acc,#e8743b) 28%,#fff)}
 .cf-ic{font-size:18px}.cf-t{font-weight:700;font-size:13.5px;color:var(--ink,#1f2a37)}
 .cf-num,.cf-wa{font:700 12px var(--ui,system-ui);padding:5px 11px;border-radius:99px;text-decoration:none;color:#fff!important;background:var(--acc,#e8743b)}.cf-wa{background:#25a65a}
@@ -278,11 +278,11 @@ html.swin::after{content:"";position:fixed;inset:0;z-index:100003}html.sw-map::a
 /* ===== Trip tools (tiles + sheets) ===== */
 .tools-card .ey{display:flex;justify-content:space-between;align-items:center}.tools-card .ey i{font-style:normal;letter-spacing:0;text-transform:none;color:var(--mut,#6b7785);font-weight:600;font-size:11px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;align-items:stretch}
-.tile{all:unset;cursor:pointer;box-sizing:border-box;display:block;background:#fff;border:1px solid var(--line,#ebe3d5);border-radius:18px;padding:10px 11px 11px;transition:transform .2s,box-shadow .2s;align-self:stretch}
-.tile:active{transform:scale(.985)}@media (hover:hover){.tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(30,40,60,.08)}}
-.tile .tt{display:flex;gap:8px;align-items:center;margin-bottom:6px}.tile .ic{width:28px;height:28px;border-radius:9px;background:#f6efe3;display:grid;place-items:center;flex:none}.tile .ic svg{width:17px;height:17px}
-.tile b{font-size:14px;color:var(--ink,#1f2a37)}.tile span.lv{display:block;font-size:12px;color:var(--mut,#6b7785);min-height:32px;line-height:1.35}.tile span.lv b{font-size:12px}
-.tile .mini{height:6px;border-radius:6px;background:#ebe6f1;margin-top:6px;overflow:hidden}.tile .mini i{display:block;height:100%;background:var(--acc,#c25b8a);border-radius:6px;transition:width .3s}
+.tools-card .tile{all:unset;cursor:pointer;box-sizing:border-box;display:block;background:#fff;border:1px solid var(--line,#ebe3d5);border-radius:18px;padding:10px 11px 11px;transition:transform .2s,box-shadow .2s;align-self:stretch}
+.tools-card .tile:active{transform:scale(.985)}@media (hover:hover){.tools-card .tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(30,40,60,.08)}}
+.tools-card .tile .tt{display:flex;gap:8px;align-items:center;margin-bottom:6px}.tools-card .tile .ic{width:28px;height:28px;border-radius:9px;background:#f6efe3;display:grid;place-items:center;flex:none}.tools-card .tile .ic svg{width:17px;height:17px}
+.tools-card .tile b{font-size:14px;color:var(--ink,#1f2a37)}.tools-card .tile span.lv{display:block;font-size:12px;color:var(--mut,#6b7785);min-height:32px;line-height:1.35}.tools-card .tile span.lv b{font-size:12px}
+.tools-card .tile .mini{height:6px;border-radius:6px;background:#ebe6f1;margin-top:6px;overflow:hidden}.tools-card .tile .mini i{display:block;height:100%;background:var(--acc,#c25b8a);border-radius:6px;transition:width .3s}
 #toolov,#busov{position:fixed;inset:0;z-index:100000;background:rgba(30,20,50,.45);display:none;align-items:flex-end;justify-content:center}#toolov.on,#busov.on{display:flex}
 .toolbox{width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;background:var(--paper,#fffbfe);animation:tup .3s cubic-bezier(.2,.8,.2,1);font-family:var(--ui,system-ui)}@keyframes tup{from{transform:translateY(70px);opacity:.3}}
 .tsh-h{display:flex;align-items:center;gap:10px;padding:14px 16px 8px;position:sticky;top:0;background:var(--paper,#fffbfe);z-index:2}.tsh-h h3{font:400 1.3rem var(--disp,Georgia,serif);flex:1;color:var(--ink,#1f2a37)}
@@ -319,19 +319,19 @@ html.swin::after{content:"";position:fixed;inset:0;z-index:100003}html.sw-map::a
 /* ---- Getting home: the bus + one ticket per person ---- */
 .hm{display:grid;gap:10px;margin-top:14px}.hm h4{margin:2px 0 0;font:700 11px var(--ui,system-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--acc,#c25b8a)}
 .homeblk .dl{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:#fff;border:1px solid var(--line,#ebe3d5)}.homeblk .dl span{font-size:22px}.homeblk .dl small{display:block;color:var(--mut,#6b7785);font-size:12.5px}.homeblk .dl>div{min-width:0}
-.homeblk .tip{font-size:11.5px;color:var(--mut,#6b7785);margin:0}.homeblk .cabfin{margin-top:0}.homeblk .bus-upd{margin:-4px 4px 0}
+.homeblk .tip{font-size:11.5px;color:var(--mut,#6b7785);margin:0}.homeblk .busfin{margin-top:0}.homeblk .bus-upd{margin:-4px 4px 0}
 .tks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tk{all:unset;cursor:pointer;box-sizing:border-box;position:relative;display:flex;min-width:0;border-radius:16px;background:#fff;border:1px solid var(--line,#ebe3d5);overflow:hidden;box-shadow:0 5px 14px rgba(40,30,60,.07);transition:transform .2s}
-@media (hover:hover){.tk:hover{transform:translateY(-1px)}}
-.tk .stub{flex:none;width:46px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 0;position:relative}
-.tk .stub .a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center;font:800 13px system-ui}.tk .stub b{font:800 10.5px system-ui;letter-spacing:.02em;color:#fff}
-.tk .stub::after{content:"";position:absolute;right:-1px;top:6px;bottom:6px;border-right:2px dashed rgba(255,255,255,.65)}
-.tk::before,.tk::after{content:"";position:absolute;left:40px;width:12px;height:12px;border-radius:50%;background:var(--paper,#fff);border:1px solid var(--line,#ebe3d5);z-index:2}.tk::before{top:-7px}.tk::after{bottom:-7px}
-.tk .bd{flex:1;min-width:0;overflow:hidden;padding:9px 9px 9px 12px;display:grid;gap:3px}
-.tk .rt{display:flex;align-items:center;gap:5px;font:800 13px var(--ui,system-ui);letter-spacing:0;color:var(--ink,#1f2a37)}
-.tk .rt i{flex:1;position:relative;height:14px;min-width:8px}.tk .rt i::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dotted var(--c)}.tk .rt i::after{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;border-top:2px solid var(--c);border-right:2px solid var(--c);transform:translateY(-50%) rotate(45deg)}
-.tk .tm{font:700 12.5px var(--ui,system-ui);color:var(--ink,#1f2a37)}.tk .tm span{color:var(--mut,#6b7785);font-weight:600}
-.tk .mt{font-size:11px;color:var(--mut,#6b7785);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tk .mt em{font-style:normal;font-weight:800;color:var(--c)}
+.tkt{all:unset;cursor:pointer;box-sizing:border-box;position:relative;display:flex;min-width:0;border-radius:16px;background:#fff;border:1px solid var(--line,#ebe3d5);overflow:hidden;box-shadow:0 5px 14px rgba(40,30,60,.07);transition:transform .2s}
+@media (hover:hover){.tkt:hover{transform:translateY(-1px)}}
+.tkt .stub{flex:none;width:46px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 0;position:relative}
+.tkt .stub .a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center;font:800 13px system-ui}.tkt .stub b{font:800 10.5px system-ui;letter-spacing:.02em;color:#fff}
+.tkt .stub::after{content:"";position:absolute;right:-1px;top:6px;bottom:6px;border-right:2px dashed rgba(255,255,255,.65)}
+.tkt::before,.tkt::after{content:"";position:absolute;left:40px;width:12px;height:12px;border-radius:50%;background:var(--paper,#fff);border:1px solid var(--line,#ebe3d5);z-index:2}.tkt::before{top:-7px}.tkt::after{bottom:-7px}
+.tkt .bd{flex:1;min-width:0;overflow:hidden;padding:9px 9px 9px 12px;display:grid;gap:3px}
+.tkt .rt{display:flex;align-items:center;gap:5px;font:800 13px var(--ui,system-ui);letter-spacing:0;color:var(--ink,#1f2a37)}
+.tkt .rt i{flex:1;position:relative;height:14px;min-width:8px}.tkt .rt i::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dotted var(--c)}.tkt .rt i::after{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;border-top:2px solid var(--c);border-right:2px solid var(--c);transform:translateY(-50%) rotate(45deg)}
+.tkt .tm{font:700 12.5px var(--ui,system-ui);color:var(--ink,#1f2a37)}.tkt .tm span{color:var(--mut,#6b7785);font-weight:600}
+.tkt .mt{font-size:11px;color:var(--mut,#6b7785);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tkt .mt em{font-style:normal;font-weight:800;color:var(--c)}
 /* ---- hotels editor ---- */
 .upd2{margin:8px 2px 0;font-size:11.8px;color:var(--mut,#6b7785)}.upd2[hidden]{display:none}
 .stays-card{position:relative}.stays-card>.st-edit{position:absolute;right:16px;top:16px;z-index:3}
@@ -340,7 +340,7 @@ html.swin::after{content:"";position:fixed;inset:0;z-index:100003}html.sw-map::a
 .sbox .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sbox label{display:flex;flex-direction:column;gap:3px;font:600 11.5px var(--ui,system-ui);color:var(--mut,#6b7785)}
 .sbox input{font:inherit;font-size:15px;color:var(--ink,#1f2a37);background:#fff;border:1px solid var(--line,#ebe3d5);border-radius:10px;padding:8px 10px;width:100%;box-sizing:border-box}
 .hb{display:grid;gap:6px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--acc,#c25b8a) 6%,#fff);border:1px solid var(--line,#ebe3d5)}.hrow{display:flex;gap:6px;align-items:center}.hrow input{flex:1}
-.hb .lk2 input{font-size:13.5px;margin-top:3px}.hb .hint{font-size:11px;color:var(--mut,#6b7785);margin:0}.hb .hint.ok{color:#2a8f5b}
+.hb .lk2 input{font-size:13.5px;margin-top:3px}.hb .hnt{font-size:11px;color:var(--mut,#6b7785);margin:0}.hb .hnt.ok{color:#2a8f5b}
 .sbox button.sm{all:unset;cursor:pointer;font:700 12px var(--ui,system-ui);padding:6px 12px;border-radius:99px;border:1px solid var(--line,#ebe3d5);background:#fff;color:var(--ink,#1f2a37)}.sbox button.dl2{color:#b3402e}
 .sbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.sbar .pri{all:unset;cursor:pointer;font:700 13px var(--ui,system-ui);padding:9px 18px;border-radius:99px;background:var(--acc,#c25b8a);color:#fff}.sbar .pri[disabled]{opacity:.4;cursor:default}.sbar .sec{all:unset;cursor:pointer;font:700 13px var(--ui,system-ui);padding:9px 16px;border-radius:99px;border:1px solid var(--line,#ebe3d5);background:#fff;color:var(--ink,#1f2a37)}
 .st-msgs .cab-msg{margin:4px 2px}.cab-msg.warn{color:#9a6a00}
@@ -381,6 +381,23 @@ article.dfx.fd .dtag.now,article.dfx.fd .dtag.nxt,article.dfx.fd .dtag.later{dis
 .skr .skr-re{margin-left:auto;font:700 12px var(--ui,system-ui);color:var(--acc,#c25b8a);white-space:nowrap;cursor:pointer}
 .mpop .skr{grid-column:1/-1}.skf{max-width:620px;margin:18px auto 0;padding:0 14px}
 .skin{margin-top:10px}
+/* ---- sheets: a grab handle and swipe-down to close ---- */
+.toolbox{overscroll-behavior:contain}.tsh-h{touch-action:none;position:sticky}.tsh-h::before{content:"";position:absolute;top:6px;left:50%;width:38px;height:4px;border-radius:4px;background:rgba(0,0,0,.18);transform:translateX(-50%)}
+@media (min-width:740px){.tsh-h::before{display:none}}
+.splfab{position:fixed;left:12px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:59;display:flex;align-items:center;gap:6px;padding:9px 13px 9px 10px;border-radius:99px;background:#fff;color:var(--ink,#1f2a37);border:1px solid color-mix(in srgb,var(--acc,#c25b8a) 35%,#fff);box-shadow:0 6px 16px rgba(0,0,0,.18);font:800 12px var(--ui,system-ui);text-decoration:none}.splfab svg{width:18px;height:18px;color:var(--acc,#c25b8a)}
+.tools-card .tile.wide{grid-column:1/-1}.tools-card .tile.wide.split{position:relative;display:block;padding:0;cursor:pointer}.tools-card .tile.split .sp-main{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-width:0;padding:12px 58px 12px 11px;text-decoration:none;color:inherit;border-radius:inherit}
+.tools-card .tile.split .ic{margin:0}.tools-card .tile.split .tx2{flex:1;min-width:0}.tools-card .tile.split b{display:block;font-size:14px;color:var(--ink,#1f2a37)}.tools-card .tile.split small{display:block;font-size:12px;color:var(--mut,#6b7785)}.tools-card .tile.split .spgo{font:800 16px system-ui;color:var(--acc,#e8743b)}.tools-card .tile.split .sp-edit{position:absolute;right:8px;top:calc(50% - 20px);margin:0;z-index:2}
+#splitov{position:fixed;inset:0;z-index:100000;background:rgba(30,20,50,.45);display:none;align-items:flex-end;justify-content:center}#splitov.on{display:flex}@media (min-width:740px){#splitov{align-items:center}#splitov .toolbox{border-radius:26px;max-height:86vh}}
+/* ---- archive mode ---- */
+.arc{margin:14px 0!important;padding:16px!important;background:linear-gradient(135deg,color-mix(in srgb,var(--acc,#c25b8a) 10%,var(--paper,#fff)),var(--paper,#fff))!important}.arc .ey{display:flex;justify-content:space-between;align-items:center}.arc h3{font:400 1.35rem var(--disp,Georgia,serif);margin:6px 0 4px;color:var(--ink,#1f2a37)}.arc p{font-size:13px;color:var(--mut,#6b7785);margin:0}.arc .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.arc .pills span{font:700 11px var(--ui,system-ui);padding:4px 10px;border-radius:99px;background:#fff;border:1px solid var(--line,#ebe3d5);color:var(--mut,#6b7785)}.arc .arc-back{display:inline-block;margin-top:10px;font:700 12.5px var(--ui,system-ui);color:var(--acc,#c25b8a);cursor:pointer}
+.arow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px dashed var(--line,#ebe3d5);color:var(--mut,#6b7785);font:600 12.5px var(--ui,system-ui)}.arow b{color:var(--ink,#1f2a37)}.arow .argo{margin-left:auto;font-weight:800;color:var(--acc,#c25b8a)}.arow.end{margin:18px auto 0;max-width:620px;width:calc(100% - 28px)}
+#arcov{position:fixed;inset:0;z-index:100000;background:rgba(30,20,50,.45);display:none;align-items:flex-end;justify-content:center}#arcov.on{display:flex}@media (min-width:740px){#arcov{align-items:center}#arcov .toolbox{border-radius:26px;max-height:86vh}}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line,#ebe3d5);border-radius:14px;margin-top:8px;cursor:pointer;font:600 14px var(--ui,system-ui);color:var(--ink,#1f2a37);background:#fff}.opt input[type=radio],.opt input[type=checkbox]{margin-top:3px;accent-color:var(--acc,#c25b8a);flex:none}.opt small{display:block;font:500 12.5px var(--ui,system-ui);color:var(--mut,#6b7785);margin-top:2px}.opt.on{border-color:var(--acc,#c25b8a);background:color-mix(in srgb,var(--acc,#c25b8a) 6%,#fff)}.opt .arc-date{font:inherit;margin-left:4px;padding:2px 6px;border:1px solid var(--line,#ebe3d5);border-radius:8px}
+/* archived: nothing can be edited, no PNRs or phone numbers; the mood menu, Dynamic and Skip intro still work (they live on the phone) */
+html.archived :is(.bus-edit,.st-edit,.sp-edit,.tbar,.tv-act [data-edit],.cab-add,.cab-edit,.cab-del,.cab-form,.cabs-card .cab-bar,#toolov [data-a=add],#toolov [data-a=edit],#toolov [data-a=del],#toolov [data-a=sug],#toolov [data-a=who],#toolov [data-a=me],#toolov [data-a=all],#toolov [data-a=tick]){display:none!important}
+html.archived .stops li{pointer-events:none}
+html.archived :is(.cf-num,.cf-wa,.cab-ph,.cab-act){display:none!important}
+html.arch-nosplit :is(.splfab,.tile.split){display:none!important}
 
 .moods{margin-top:16px}.mlab{font:600 11px var(--ui);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 .mrow,.mpop{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mrow .msw b,.mpop .msw b{font-size:10.5px;padding:5px 2px 6px}.mpop{padding:8px}
@@ -629,6 +646,9 @@ function uxFx() {
   setTimeout(() => items.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) io.observe(el); }), 400);
 }
 
+/* archive mode (see Archive below): when true, nothing asks the server for updates any more */
+let ARCHIVED = false;
+
 /* ---------- itinerary ticks: shared through /api/ticks when the server has it, else kept on this phone ----------
    The site has no sign-in, so each person picks who they are once ("Who's ticking?"); it is remembered here. */
 const Ticks = (() => {
@@ -653,7 +673,7 @@ const Ticks = (() => {
     map = srv; keep(); emit();
   };
   let local = false;  // set when the server refused a change: this phone keeps its own ticks from then on
-  const poll = async () => { if (document.hidden || busy || local) return; const s = await api('GET'); if (s) { online = true; take(s); } };
+  const poll = async () => { if (ARCHIVED || document.hidden || busy || local) return; const s = await api('GET'); if (s) { online = true; take(s); } };
   const who = () => { const w = store(WK); return Number.isInteger(w) && TRIP.travelers[w] ? w : null; };
   function askWho(then) {
     const ov = document.createElement('div'); ov.className = 'whov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', "Who's ticking?");
@@ -937,8 +957,8 @@ const CabBook = (() => {
     else list = list.filter(c => c.id !== id);
     keep(); editing = null; err = ''; render(true);
   }
-  async function poll() { if (document.hidden || editing) return; last = Date.now(); const r = await api('GET'); if (r && r.cabs) { online = true; list = r.cabs; keep(); render(); } else if (!online) render(); }
-  function start() { poll(); setInterval(() => { if (document.hidden || editing) return; if (Date.now() - last >= (root ? 10000 : 30000)) poll(); }, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); }
+  async function poll() { if (ARCHIVED || document.hidden || editing) return; last = Date.now(); const r = await api('GET'); if (r && r.cabs) { online = true; list = r.cabs; keep(); render(); } else if (!online) render(); }
+  function start() { poll(); setInterval(() => { if (ARCHIVED || document.hidden || editing) return; if (Date.now() - last >= (root ? 10000 : 60000)) poll(); }, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); }
   /* the list lives inside the Trip tools sheet: attach() draws it into the sheet, detach() lets go when the sheet closes */
   function attach(host) {
     root = host; sig = '';
@@ -1068,8 +1088,8 @@ const Pack = (() => {
     else items = items.filter(x => x.id !== id);
     keep(); editing = null; err = ''; render(true);
   }
-  async function poll() { if (document.hidden || editing) return; last = Date.now(); const r = await api('GET'); if (r && r.items) { online = true; take(r.items); } else if (!online) render(); }
-  function start() { Ticks.on(() => render()); poll(); setInterval(() => { if (document.hidden || editing) return; if (Date.now() - last >= (root ? 10000 : 30000)) poll(); }, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); }
+  async function poll() { if (ARCHIVED || document.hidden || editing) return; last = Date.now(); const r = await api('GET'); if (r && r.items) { online = true; take(r.items); } else if (!online) render(); }
+  function start() { Ticks.on(() => render()); poll(); setInterval(() => { if (ARCHIVED || document.hidden || editing) return; if (Date.now() - last >= (root ? 10000 : 60000)) poll(); }, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); }
   function attach(host) {
     root = host; sig = '';
     host.innerHTML = '<p class="lead">Add what we need to take. Each item can be for one person or for all four, and everyone ticks their own circle. Anyone can tick anyone\'s circle.</p><div class="pk-as"></div><div class="pk-tabs ttabs"></div><div class="pk-list tlist"></div><div class="pk-addwrap"></div><p class="cab-msg pk-msg"></p><p class="thint">Tap an item\'s name to edit it.</p>';
@@ -1191,18 +1211,19 @@ const mkBus = cfg => {
     if (!st.prev) return;
     st = { bus: { ...st.prev, by: 'this phone', at: Date.now() }, canUndo: false, prev: null }; store(LK, st); Object.assign(cfg.obj(), st.bus); closeS(); paint(true);
   }
-  async function poll() { if (document.hidden) return; const r = await api('GET'); if (r && 'bus' in r) { online = true; if (!open) take(r); else if (JSON.stringify(r.bus) !== JSON.stringify(st.bus)) { take(r); sheet(); } } }
+  let lastP = 0;
+  async function poll() { if (ARCHIVED || document.hidden || Date.now() - lastP < 15000) return; lastP = Date.now(); const r = await api('GET'); if (r && 'bus' in r) { online = true; if (!open) take(r); else if (JSON.stringify(r.bus) !== JSON.stringify(st.bus)) { take(r); sheet(); } } }
   function mount() {
     const dl = document.querySelector(cfg.dl); if (!dl) return;
     pen = el('button', 'bus-edit'); pen.type = 'button'; pen.setAttribute('aria-label', 'Edit bus details');
     pen.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
     dl.appendChild(pen); pen.addEventListener('click', openS);
-    cap = el('div', 'bus-upd'); cap.hidden = true; fin = el('div', 'cabfin busfin'); fin.hidden = true;
+    cap = el('div', 'bus-upd'); cap.hidden = true; fin = el('div', 'busfin'); fin.hidden = true;
     dl.after(cap); cap.after(fin);
     addEventListener('popstate', () => closeS(true)); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeS(); });
     if (st.bus) Object.assign(cfg.obj(), fields(st.bus));
     paint(); poll();
-    setInterval(() => { if (!open) { paint(); if (!document.hidden) poll(); } }, 30000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+    setInterval(() => { if (!open) { paint(); if (!document.hidden) poll(); } }, 120000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });   /* the bus changes rarely: look every 2 minutes, and when you come back to the tab */
   }
   return { mount };
 };
@@ -1294,7 +1315,7 @@ const Stays = (() => {
         <label>Place<input data-k="town" value="${esc(s.town)}" maxlength="40" placeholder="e.g. Manali"></label>
         <div class="r2"><label>Check-in<input data-k="in" type="date" value="${esc(s.in)}"></label><label>Check-out<input data-k="out" type="date" value="${esc(s.out)}"></label></div><label>Hotels</label>
         ${s.hotels.map((hh, j) => `<div class="hb"><div class="hrow"><input data-k="hotel" value="${esc(hh.n)}" maxlength="80" placeholder="Hotel name"><button class="sm dl2" type="button" data-a="delh" data-i="${i}" data-j="${j}" aria-label="Remove hotel">×</button></div>
-          <label class="lk2">Google Maps link (optional)<input data-k="link" type="url" value="${esc(hh.l)}" maxlength="400" placeholder="Paste a Google Maps link"></label><p class="hint${hh.l && googleOk(hh.l) ? ' ok' : ''}">${hint(hh.l)}</p></div>`).join('')}
+          <label class="lk2">Google Maps link (optional)<input data-k="link" type="url" value="${esc(hh.l)}" maxlength="400" placeholder="Paste a Google Maps link"></label><p class="hnt${hh.l && googleOk(hh.l) ? ' ok' : ''}">${hint(hh.l)}</p></div>`).join('')}
         <div><button class="sm" type="button" data-a="addh" data-i="${i}">+ Add a hotel</button></div>`; wrap.appendChild(bx);
     });
     body.appendChild(wrap);
@@ -1316,7 +1337,7 @@ const Stays = (() => {
         else if (k === 'dels') { if (confirm('Remove this stay?')) { draft.splice(i, 1); sheet(); } }
         else if (k === 'save') save(); else if (k === 'undo') undo();
       });
-      ov.addEventListener('input', e => { if (e.target.dataset.k === 'link') { const h = e.target.closest('.hb').querySelector('.hint'), v = e.target.value.trim(); h.className = 'hint' + (v && googleOk(v) ? ' ok' : ''); h.textContent = hint(v); } readDraft(); msgs(); });
+      ov.addEventListener('input', e => { if (e.target.dataset.k === 'link') { const h = e.target.closest('.hb').querySelector('.hnt'), v = e.target.value.trim(); h.className = 'hnt' + (v && googleOk(v) ? ' ok' : ''); h.textContent = hint(v); } readDraft(); msgs(); });
     }
     open = true; err = ''; draft = draftFromTrip(); sheet(); ov.classList.add('on'); document.documentElement.style.overflow = 'hidden';
     try { history.pushState({ stays: 1 }, ''); } catch {}
@@ -1351,13 +1372,14 @@ const Stays = (() => {
     if (!st.prev) return;
     take({ stays: st.prev, canUndo: false, prev: null, by: 'this phone', at: Date.now() }, true); closeS();
   }
-  async function poll() { if (document.hidden) return; const r = await api('GET'); if (r && 'stays' in r) { online = true; if (JSON.stringify(r.stays) !== JSON.stringify(st.stays) || (r.at || 0) !== (st.at || 0)) { const was = open; take(r); if (was && ov) { draft = draftFromTrip(); sheet(); } } } }
+  let lastP = 0;
+  async function poll() { if (ARCHIVED || document.hidden || Date.now() - lastP < 15000) return; lastP = Date.now(); const r = await api('GET'); if (r && 'stays' in r) { online = true; if (JSON.stringify(r.stays) !== JSON.stringify(st.stays) || (r.at || 0) !== (st.at || 0)) { const was = open; take(r); if (was && ov) { draft = draftFromTrip(); sheet(); } } } }
   function mount() {
     const host = document.getElementById('stays'); if (!host) return;
     host.addEventListener('click', e => { if (e.target.closest('.st-edit')) openS(); });
     addEventListener('popstate', () => closeS(true)); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeS(); });
     if (st.stays) take({ ...st, stays: st.stays }); else redraw(); poll();
-    setInterval(() => { if (!open) { caption(); if (!document.hidden) poll(); } }, 30000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+    setInterval(() => { if (!open) { caption(); if (!document.hidden) poll(); } }, 120000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
   }
   return { mount };
 })();
@@ -1366,7 +1388,7 @@ const Stays = (() => {
 function ticketHTML(i) {
   const t = TRIP.travelers[i], l = ((typeof TS !== 'undefined' && TS[i] ? TS[i].ret : t.ret) || [])[0]; if (!l) return '';
   const w = t.with && TRIP.travelers.some(x => x.name === t.with) ? 'with ' + esc(t.with) + ' → ' : '→ ';
-  return `<button type="button" class="tk" data-back="${i}" style="--c:${TCOL[i]}" aria-label="${esc(t.name)}'s way home"><span class="stub"><span class="a">${esc(t.name.trim().slice(0, 1).toUpperCase())}</span><b>${esc(t.name)}</b></span>
+  return `<button type="button" class="tkt" data-back="${i}" style="--c:${TCOL[i]}" aria-label="${esc(t.name)}'s way home"><span class="stub"><span class="a">${esc(t.name.trim().slice(0, 1).toUpperCase())}</span><b>${esc(t.name)}</b></span>
     <span class="bd"><span class="rt">${esc(code(l.from))}<i></i>${esc(code(l.to))}</span><span class="tm">${esc(l.dep || '–')} <span>· ${esc(dfmt(l.date).replace(/^\w+,? /, ''))}</span></span>
     <span class="mt"><em>${esc(l.no)}</em> · ${esc(String(l.seat || '').split(' & ')[0])}</span><span class="mt">${w}${esc(t.home || '')}</span></span></button>`;
 }
@@ -1379,7 +1401,7 @@ function homeBlockHTML() {
 function refreshTickets() { const g = document.querySelector('.homeblk .tks'); if (g) g.innerHTML = TRIP.travelers.map((t, i) => ticketHTML(i)).join(''); }
 /* a tap on a ticket opens that person's panel on "Coming back" */
 document.addEventListener('click', e => {
-  const b = e.target.closest('.tk[data-back]'); if (!b || typeof showBack !== 'function') return;
+  const b = e.target.closest('.tkt[data-back]'); if (!b || typeof showBack !== 'function') return;
   showBack(+b.dataset.back); const m = document.getElementById('mount'); if (m) scrollTo({ top: m.getBoundingClientRect().top + scrollY - (typeof pinH === 'function' ? pinH() : 60), behavior: RM ? 'auto' : 'smooth' });
 });
 
@@ -1406,7 +1428,7 @@ const DayFold = (() => {
   /* a slice of the day's own picture sits behind the folded card; built the first time a day folds */
   function peek(h, art) {
     const sc = h.querySelector('.scv'); if (!sc || art.querySelector('.peek')) return;
-    const pk = document.createElement('div'); pk.className = 'peek'; const c = sc.cloneNode(true); c.className = 'pk'; c.removeAttribute('data-n'); c.setAttribute('aria-hidden', 'true'); pk.appendChild(c); art.insertBefore(pk, art.firstChild);
+    const pk = document.createElement('div'); pk.className = 'peek'; const c = sc.cloneNode(true); c.className = 'pk'; c.setAttribute('aria-hidden', 'true');   /* keeps data-n so a mood change can redraw it */ pk.appendChild(c); art.insertBefore(pk, art.firstChild);
   }
   function setFold(h, art, fold, animate) {
     if (art.classList.contains('fd') === fold) return;
@@ -1462,6 +1484,214 @@ const IntroPref = (() => {
 })();
 setTimeout(IntroPref.mount, 0);
 
+/* ---------- Sheets (Trip tools, bus, hotels): swipe down from the top to close, like a phone's own bottom sheets ---------- */
+(() => {
+  let g = null;
+  const reset = box => { box.style.transition = ''; box.style.transform = ''; };
+  document.addEventListener('touchstart', e => {
+    const box = e.target.closest('.toolbox'); if (!box || e.touches.length !== 1) return;
+    const head = !!e.target.closest('.tsh-h'); if (!head && box.scrollTop > 0) return;       /* from the header, or from the body when it is scrolled to the top */
+    g = { box, y: e.touches[0].clientY, dy: 0, head, on: false, t: Date.now() };
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!g) return; const dy = e.touches[0].clientY - g.y;
+    if (!g.on) { if (dy > 8 && (g.head || g.box.scrollTop <= 0)) g.on = true; else if (dy < -8) { g = null; return; } else return; }
+    e.preventDefault(); g.dy = Math.max(0, dy); g.box.style.transition = 'none'; g.box.style.transform = `translateY(${g.dy}px)`;
+  }, { passive: false });
+  const end = () => {
+    if (!g) return; const { box, dy, on, t } = g; g = null; if (!on) return;
+    if (dy > 110 || (dy > 60 && dy / (Date.now() - t) > .8)) { box.style.transition = 'transform .2s ease-in'; box.style.transform = 'translateY(110%)'; setTimeout(() => { const x = box.querySelector('.tx'); if (x) x.click(); reset(box); }, 190); }
+    else { box.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)'; box.style.transform = ''; setTimeout(() => reset(box), 260); }
+  };
+  document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
+})();
+
+/* ---------- Split expenses: the SplitKaro link, edited with the pencil on its Trip tools tile; the floating button follows it.
+   Shared through /api/split (anyone with the link, one step of Undo); otherwise kept on this phone only. ---------- */
+const Split = (() => {
+  const LK = 'trip-split-v1', ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/><path d="M9 7v4M7.5 8.5h3"/><path d="M13.5 15h3"/></svg>';
+  let st = store(LK) || { url: '', canUndo: false, by: '', at: 0, prev: null }, online = false, open = false, err = '', ov = null;
+  const okUrl = u => /^https:\/\/[^\s"'<>]{4,290}$/.test(u), url = () => okUrl(st.url) ? st.url : '';
+  const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  async function api(method, body) {
+    if (location.protocol === 'file:') return null;
+    const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 6000);
+    try {
+      const r = await fetch('api/split', { method, cache: 'no-store', signal: c && c.signal, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+      const j = await r.json().catch(() => null);
+      if (r.ok && j && typeof j.url === 'string') return { url: j.url, canUndo: !!j.canUndo, by: j.by || '', at: j.at || 0 };
+      return { error: (j && j.error) || '', status: r.status };
+    } catch { return null; } finally { clearTimeout(t); }
+  }
+  const tileInner = () => { const u = url(); return (u ? `<a class="sp-main" href="${esc(u)}" target="_blank" rel="noopener noreferrer">` : '<button type="button" class="sp-main" data-sp="edit">') +
+    `<div class="ic">${ICO.replace('currentColor', '#6b5a3a')}</div><span class="tx2"><b>Split expenses</b><small>${u ? 'Settle up on SplitKaro' : 'Tap to add the SplitKaro link'}</small></span><span class="spgo" aria-hidden="true">${u ? '↗' : '+'}</span>` + (u ? '</a>' : '</button>') +
+    `<button type="button" class="bus-edit sp-edit" data-sp="edit" aria-label="Edit the SplitKaro link">${PEN_SVG}</button>`; };
+  const tileHTML = () => `<div class="tile wide split">${tileInner()}</div>`;
+  function paint() {
+    document.querySelectorAll('.tile.split').forEach(t => { t.innerHTML = tileInner(); });
+    let f = document.querySelector('.splfab'); const u = url();
+    if (!u) { if (f) f.remove(); return; }
+    if (!f) { f = document.createElement('a'); f.className = 'splfab'; f.target = '_blank'; f.rel = 'noopener noreferrer'; f.setAttribute('aria-label', 'Split expenses'); f.innerHTML = ICO + 'Split'; document.body.appendChild(f); }
+    f.href = u; place();
+  }
+  /* Map Quest has a bottom sheet: ride just above it instead of covering it */
+  function place() {
+    const f = document.querySelector('.splfab'), sh = document.getElementById('sheet'); if (!f || !sh) return;
+    const r = sh.getBoundingClientRect(); f.style.bottom = r.height > 0 ? Math.max(12, Math.round(innerHeight - r.top + 10)) + 'px' : '';
+  }
+  function take(s) { st = { url: s.url, canUndo: !!s.canUndo, by: s.by || '', at: s.at || 0, prev: s.prev === undefined ? null : s.prev }; store(LK, st); paint(); }
+  function sheet() {
+    const box = ov.firstChild; box.replaceChildren();
+    box.innerHTML = `<div class="tsh-h"><h3>SplitKaro link</h3><button class="tx" type="button" aria-label="Close">×</button></div><div class="tsh-body"><p class="lead">Paste the group link from SplitKaro. The tile and the floating Split button both use it, for everyone. Anyone who has this page can open that link.</p>
+      <div class="bus-meta"><span>${st.at ? 'Last update: ' + esc(st.by || 'someone') + ' · ' + ago(st.at) : 'Not changed yet'}</span>${st.canUndo ? '<button type="button" data-a="undo">Undo last change</button>' : ''}</div>
+      <div class="cab-form pf"><label>SplitKaro group link<input data-k="url" type="url" inputmode="url" maxlength="300" value="${esc(url())}" placeholder="https://www.splitkaro.com/…"></label>
+      <p class="cab-msg${err ? ' bad' : ''}">${esc(err || (online ? 'Leave it empty to remove the link and the Split button.' : "Saved on this phone only. The shared copy isn't available right now."))}</p>
+      <div class="cab-bar"><button class="cab-pri" type="button" data-a="save">Save</button><button type="button" data-a="cancel">Cancel</button></div></div></div>`;
+  }
+  function openS() {
+    if (!ov) {
+      ov = document.createElement('div'); ov.id = 'splitov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.appendChild(document.createElement('div')).className = 'toolbox'; document.body.appendChild(ov);
+      ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.tx')) return closeS(); const a = e.target.closest('[data-a]'); if (!a) return; if (a.dataset.a === 'cancel') closeS(); else if (a.dataset.a === 'save') save(); else if (a.dataset.a === 'undo') undo(); });
+    }
+    open = true; err = ''; sheet(); ov.classList.add('on'); document.documentElement.style.overflow = 'hidden'; try { history.pushState({ split: 1 }, ''); } catch {}
+    const i = ov.querySelector('input'); if (i) i.focus();
+  }
+  function closeS(fromPop) { if (!open) return; open = false; ov.classList.remove('on'); document.documentElement.style.overflow = ''; if (!fromPop) { try { if (history.state && history.state.split) history.back(); } catch {} } }
+  const who = () => { const w = Ticks.who(); return { who: w, whoname: w === null ? '' : TRIP.travelers[w].name }; };
+  async function save() {
+    const v = ov.querySelector('[data-k=url]').value.trim().replace(/\s/g, ''); err = '';
+    if (v && !okUrl(v)) { err = 'Paste a full https:// link'; return sheet(); }
+    if (online && Ticks.who() === null) return Ticks.askWho(() => save());
+    const w = who();
+    if (online) {
+      const r = await api('POST', { op: 'save', url: v, ...w });
+      if (r && !r.error) { take(r); return closeS(); }
+      if (r && r.error) { err = r.error; return sheet(); }
+      online = false;
+    }
+    take({ url: v, canUndo: true, by: w.whoname || 'this phone', at: Date.now(), prev: st.url }); closeS();
+  }
+  async function undo() {
+    err = '';
+    if (online) {
+      if (Ticks.who() === null) return Ticks.askWho(() => undo());
+      const r = await api('POST', { op: 'undo', ...who() });
+      if (r && !r.error) { take(r); return closeS(); }
+      err = (r && r.error) || 'Could not undo'; return sheet();
+    }
+    if (st.prev === null || st.prev === undefined) return;
+    take({ url: st.prev, canUndo: false, by: 'this phone', at: Date.now(), prev: null }); closeS();
+  }
+  let lastP = 0;
+  async function poll() { if (ARCHIVED || document.hidden || open || Date.now() - lastP < 15000) return; lastP = Date.now(); const r = await api('GET'); if (r && !r.error) { online = true; if (r.url !== st.url || r.at !== st.at) take(r); } }
+  function mount() {
+    document.addEventListener('click', e => { const b = e.target.closest('[data-sp=edit]'); if (b) { e.preventDefault(); openS(); } });
+    addEventListener('popstate', () => closeS(true)); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeS(); });
+    paint(); poll(); setInterval(poll, 120000); const sh = document.getElementById('sheet'); if (sh) { if (window.ResizeObserver) new ResizeObserver(place).observe(sh); sh.addEventListener('transitionend', place); addEventListener('resize', place); setInterval(place, 2000); } document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+  }
+  return { mount, tileHTML };
+})();
+
+/* ---------- Archive: for after the trip. The switch is at the end of the page (anyone can use it; nothing is deleted and it can be
+   switched back). Archived = no requests to the server, every editing control hidden, a banner, PNRs and phone numbers hidden. ---------- */
+const Archive = (() => {
+  const LK = 'trip-archive-v1', arr = () => (typeof TS !== 'undefined' && Array.isArray(TS) ? TS : []);
+  let st = store(LK) || { mode: 'live', date: '', keepSplit: true, by: '', at: 0 }, online = false, open = false, err = '', ov = null, lastP = 0;
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  const isOn = x => x.mode === 'now' || (x.mode === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && DayFold.todayISO() >= x.date);
+  async function api(method, body) {
+    if (location.protocol === 'file:') return null;
+    const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 6000);
+    try {
+      const r = await fetch('api/archive', { method, cache: 'no-store', signal: c && c.signal, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+      const j = await r.json().catch(() => null);
+      if (r.ok && j && typeof j.mode === 'string') return { mode: j.mode, date: j.date || '', keepSplit: j.keepSplit !== false, by: j.by || '', at: j.at || 0 };
+      return { error: (j && j.error) || '', status: r.status };
+    } catch { return null; } finally { clearTimeout(t); }
+  }
+  /* PNRs are not needed after the trip: hide them (the originals are kept to bring back on "Live") */
+  function maskPnrs(on) {
+    const legs = []; TRIP.travelers.forEach(t => legs.push(...(t.legs || []), ...(t.ret || []))); arr().forEach(t => legs.push(...(t.legs || []), ...(t.ret || [])));
+    legs.forEach(l => { if (on) { if (l.pnr && l.pnrFull === undefined) { l.pnrFull = l.pnr; const p = String(l.pnr); l.pnr = p.length > 5 ? p.slice(0, 3) + '•'.repeat(p.length - 5) + p.slice(-2) : '•••••'; } } else if (l.pnrFull !== undefined) { l.pnr = l.pnrFull; delete l.pnrFull; } });
+    try { if (typeof MOUNT !== 'undefined' && MOUNT && typeof render === 'function' && !(typeof EDIT !== 'undefined' && EDIT)) render(); } catch {}
+    if (typeof refreshTickets === 'function') refreshTickets();
+  }
+  function banner(on) {
+    let b = document.getElementById('arcbanner');
+    if (!on) { if (b) b.remove(); return; }
+    if (b) return; const first = document.querySelector('section.card'); if (!first) return;
+    b = document.createElement('section'); b.id = 'arcbanner'; b.className = 'card arc';
+    b.innerHTML = '<div class="ey">Archive</div><h3>That was the trip</h3><p>' + esc(TRIP.title) + ' · ' + esc(TRIP.period) + '. Live updates are off, so this page is now a keepsake of how it ended.</p><div class="pills"><span>Read-only</span><span>No live updates</span></div><a class="arc-back" role="button" tabindex="0">Archive settings</a>';
+    first.after(b);
+  }
+  function entry(on) {
+    let b = document.getElementById('arcentry'); const ft = document.querySelector('footer'); if (!ft) return;
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'arcentry'; b.className = 'arow end'; ft.before(b); }
+    b.innerHTML = on ? '<span>Archived · <b>Archive settings</b></span><span class="argo">›</span>' : '<span>Trip over? <b>Archive this page</b></span><span class="argo">›</span>';
+  }
+  function apply() {
+    const was = ARCHIVED; ARCHIVED = isOn(st);
+    const h = document.documentElement; h.classList.toggle('archived', ARCHIVED); h.classList.toggle('arch-nosplit', ARCHIVED && !st.keepSplit);
+    banner(ARCHIVED); entry(ARCHIVED); if (was !== ARCHIVED) maskPnrs(ARCHIVED);
+  }
+  function take(x) { st = { mode: x.mode, date: x.date || '', keepSplit: x.keepSplit !== false, by: x.by || '', at: x.at || 0 }; store(LK, st); apply(); }
+  function sheet() {
+    const box = ov.firstChild; box.replaceChildren();
+    const m = st.mode, d = st.date || (() => { const x = sDate(dayISO(lastN())); x.setDate(x.getDate() + 7); return x.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); })();
+    box.innerHTML = `<div class="tsh-h"><h3>Archive this trip</h3><button class="tx" type="button" aria-label="Close">×</button></div><div class="tsh-body"><p class="lead">For after the trip. The page stops asking the server for updates and becomes read-only for everyone, with PNRs and phone numbers hidden. Nothing is deleted, and you can switch back here any time.</p>
+      <div class="bus-meta"><span>${st.at ? 'Last change: ' + esc(st.by || 'someone') + ' · ' + ago(st.at) : 'Not changed yet'}</span></div>
+      <label class="opt${m === 'live' ? ' on' : ''}"><input type="radio" name="am" value="live"${m === 'live' ? ' checked' : ''}><span>Live<small>The site as it is now.</small></span></label>
+      <label class="opt${m === 'now' ? ' on' : ''}"><input type="radio" name="am" value="now"${m === 'now' ? ' checked' : ''}><span>Archive now<small>Everyone's page changes within a couple of minutes.</small></span></label>
+      <label class="opt${m === 'date' ? ' on' : ''}"><input type="radio" name="am" value="date"${m === 'date' ? ' checked' : ''}><span>Archive on a date<small>Start on <input type="date" class="arc-date" value="${esc(d)}"> (a week after the last day).</small></span></label>
+      <label class="opt"><input type="checkbox" class="arc-split"${st.keepSplit ? ' checked' : ''}><span>Keep the Split expenses tile and button<small>So people can still settle up.</small></span></label>
+      <label class="opt"><input type="checkbox" class="arc-ok"><span>I understand it becomes read-only for everyone<small>Needed for “Archive now” and “Archive on a date”.</small></span></label>
+      <p class="cab-msg${err ? ' bad' : ''}">${esc(err)}</p>
+      <div class="cab-bar"><button class="cab-pri" type="button" data-a="save">Save</button><button type="button" data-a="copy">Download a copy</button><button type="button" data-a="cancel">Cancel</button></div></div>`;
+  }
+  function openS() {
+    if (!ov) {
+      ov = el('div'); ov.id = 'arcov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.appendChild(el('div', 'toolbox')); document.body.appendChild(ov);
+      ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.tx')) return closeS(); const a = e.target.closest('[data-a]'); if (!a) return; const k = a.dataset.a; if (k === 'cancel') closeS(); else if (k === 'save') save(); else if (k === 'copy') copy(); });
+      ov.addEventListener('change', e => { if (e.target.name === 'am') ov.querySelectorAll('.opt').forEach(o => o.classList.toggle('on', !!o.querySelector('input[name=am]:checked'))); });
+    }
+    open = true; err = ''; sheet(); ov.classList.add('on'); document.documentElement.style.overflow = 'hidden'; try { history.pushState({ arc: 1 }, ''); } catch {}
+  }
+  function closeS(fromPop) { if (!open) return; open = false; ov.classList.remove('on'); document.documentElement.style.overflow = ''; if (!fromPop) { try { if (history.state && history.state.arc) history.back(); } catch {} } }
+  const who = () => { const w = Ticks.who(); return { who: w, whoname: w === null ? '' : TRIP.travelers[w].name }; };
+  async function save() {
+    const mode = (ov.querySelector('input[name=am]:checked') || {}).value || 'live', date = ov.querySelector('.arc-date').value, keepSplit = ov.querySelector('.arc-split').checked; err = '';
+    if (mode !== 'live' && !ov.querySelector('.arc-ok').checked) { err = 'Tick “I understand” first'; return sheet(), keepState(mode, date, keepSplit); }
+    if (mode === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(date)) { err = 'Pick a date'; return sheet(), keepState(mode, date, keepSplit); }
+    if (online && Ticks.who() === null) return Ticks.askWho(() => save());
+    const w = who();
+    if (online) {
+      const r = await api('POST', { mode, date, keepSplit, ...w });
+      if (r && !r.error) { take(r); return closeS(); }
+      if (r && r.error) { err = r.error; return sheet(), keepState(mode, date, keepSplit); }
+      online = false;
+    }
+    take({ mode, date, keepSplit, by: w.whoname || 'this phone', at: Date.now() }); closeS();
+  }
+  function keepState(mode, date, keepSplit) { ov.querySelectorAll('input[name=am]').forEach(i => i.checked = i.value === mode); ov.querySelectorAll('.opt').forEach(o => o.classList.toggle('on', !!o.querySelector('input[name=am]:checked'))); ov.querySelector('.arc-date').value = date; ov.querySelector('.arc-split').checked = keepSplit; }
+  /* a plain file with everything the shared lists hold, for keeping */
+  async function copy() {
+    const get = async u => { try { const r = await fetch(u, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch { return null; } };
+    const [ticks, cabs, packing, bus, busBack, stays, split] = await Promise.all(['api/ticks', 'api/cabs', 'api/packing', 'api/bus', 'api/bus?k=back', 'api/stays', 'api/split'].map(get));
+    const out = { savedAt: new Date().toISOString(), trip: TRIP, ticks, cabs, packing, bus, busBack, stays, split };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })); a.download = 'trip-copy-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  async function poll() { if (ARCHIVED || document.hidden || open || Date.now() - lastP < 15000) return; lastP = Date.now(); const r = await api('GET'); if (r && !r.error) { online = true; if (JSON.stringify([r.mode, r.date, r.keepSplit, r.at]) !== JSON.stringify([st.mode, st.date, st.keepSplit, st.at])) take(r); } }
+  function mount() {
+    apply();
+    document.addEventListener('click', e => { if (e.target.closest('#arcentry') || e.target.closest('.arc-back')) openS(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeS(); else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('arc-back')) { e.preventDefault(); openS(); } });
+    addEventListener('popstate', () => closeS(true)); poll(); setInterval(() => { poll(); if (isOn(st) !== ARCHIVED) apply(); }, 120000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { poll(); if (isOn(st) !== ARCHIVED) apply(); } });
+  }
+  return { mount };
+})();
+
 /* ---------- Trip tools: one compact card with two tiles; each opens its list as a sheet over the page ---------- */
 const Tools = (() => {
   let ov = null, box = null, openK = null;
@@ -1474,7 +1704,7 @@ const Tools = (() => {
     const card = el('section', 'card tools-card');
     card.innerHTML = '<div class="ey">Trip tools <i>shared with all four</i></div><div class="tiles">'
       + '<button type="button" class="tile" data-tool="pack"><div class="tt"><div class="ic">' + ICON.pack + '</div><b>Packing list</b></div><span class="lv" id="tPack"></span><div class="mini"><i id="tBar"></i></div></button>'
-      + '<button type="button" class="tile" data-tool="cab"><div class="tt"><div class="ic">' + ICON.cab + '</div><b>Cab drivers</b></div><span class="lv" id="tCab"></span></button></div>';
+      + '<button type="button" class="tile" data-tool="cab"><div class="tt"><div class="ic">' + ICON.cab + '</div><b>Cab drivers</b></div><span class="lv" id="tCab"></span></button>' + Split.tileHTML() + '</div>';
     host.appendChild(card);
     card.addEventListener('click', e => { const t = e.target.closest('[data-tool]'); if (t) open(t.dataset.tool); });
     const paint = () => {
@@ -1852,7 +2082,7 @@ $('#days').innerHTML = TRIP.days.slice(1).map(d => `<section class="day" id="day
   <div class="cabfin" data-d="${d.n === 1 ? 'pick' : d.n === TRIP.days[TRIP.days.length - 1].n ? 'drop' : 'day'}" hidden></div>
   <ul class="stops">${d.stops.map((s, i) => `<li data-k="${d.n}-${i}"><span class="e">${esc(s[0])}</span><span><b>${esc(s[1])}</b>${s[2] ? `<small>${esc(s[2])}</small>` : ''}</span><span class="by" hidden></span><span class="ck">✓</span></li>`).join('')}</ul>${tickBar(d.n)}
   ${d.n === lastN() ? homeBlockHTML() : ''}${stayLineHTML(d.n) || (d.n === lastN() ? homewardOv() : '')}</article></div></section>`).join('');
-Ticks.on(paintTicks); Ticks.start(); BusBack.mount(); Stays.mount(); DayFold.start();
+Ticks.on(paintTicks); Ticks.start(); BusBack.mount(); Stays.mount(); DayFold.start(); Split.mount(); Archive.mount();
 const bio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) $$('.alt i', x.target).forEach(i => i.style.width = i.dataset.w + '%'); }), { threshold: .2 }); $$('.card').forEach(c => bio.observe(c)); setTimeout(() => $$('.alt i').forEach(i => i.style.width = i.dataset.w + '%'), 6000);
 /* tap fx on illustration pieces */
 document.addEventListener('click', e => { const t = e.target.closest('.tap'); if (!t) return; const fx = 'fx-' + t.dataset.fx; t.classList.remove(fx); void t.getBBox(); t.classList.add(fx); setTimeout(() => t.classList.remove(fx), 1600); });
@@ -1889,7 +2119,7 @@ document.addEventListener('change', e => { const c = e.target.closest('.dyn-cb')
 const dynTick = () => { if (dynOn() && !document.hidden && dynPick() !== TK) setTheme(dynPick()); paintDyn(); }; setInterval(dynTick, 300000); document.addEventListener('visibilitychange', dynTick);
 function applyVars() { document.documentElement.style.removeProperty('--footInk'); THEMES[TK].vars.split(';').filter(Boolean).forEach(v => { const i = v.indexOf(':'); document.documentElement.style.setProperty(v.slice(0, i).trim(), v.slice(i + 1).trim()); }); document.querySelector('meta[name=theme-color]').content = THEMES[TK].themecol; $$('.msw').forEach(b => b.classList.toggle('on', b.dataset.k === TK)); }
 function setTheme(k) { if (k === TK || !THEMES[k]) return; TK = k; store('jy-theme', k); document.body.classList.add('swap'); applyVars();
-  setTimeout(() => { TH = THEMES[k].js; C = TH.c; buildHero(); $('#gbg').innerHTML = gangBg(); $$('.scv').forEach(s => s.innerHTML = scene(TRIP.days[+s.dataset.n])); buildRoad(); measure(); requestAnimationFrame(() => document.body.classList.remove('swap')); }, 330); }
+  setTimeout(() => { TH = THEMES[k].js; C = TH.c; buildHero(); $('#gbg').innerHTML = gangBg(); $$('.scv, .peek .pk').forEach(s => s.innerHTML = scene(TRIP.days[+s.dataset.n])); buildRoad(); measure(); requestAnimationFrame(() => document.body.classList.remove('swap')); }, 330); }
 document.addEventListener('click', e => { const b = e.target.closest('.msw'); if (b) { store('jy-dynamic', '0'); paintDyn(); setTheme(b.dataset.k); $('#mpop').classList.remove('open'); } else if (e.target.closest('#mfab')) $('#mpop').classList.toggle('open'); else if (!e.target.closest('#mpop')) $('#mpop').classList.remove('open'); });
 applyVars();
 reveal('.rv'); (function(){const h=PAGE==="mapquest",a=document.createElement("a");a.href=h?"./":"mapquest.html";a.dataset.sw=h?"mtn":"map";a.textContent=h?"Moods":"Map Quest";a.style.cssText="position:fixed;bottom:14px;right:12px;z-index:99999;font:600 12px system-ui;padding:10px 14px;border-radius:99px;background:rgba(20,26,40,.62);color:#fff;text-decoration:none";document.body.appendChild(a)})();
