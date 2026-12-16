@@ -425,6 +425,14 @@ html.archived :is(.fx-edit,.fm,.fx .tr,#toolov .id-add){display:none!important}h
 .toolbox .fx,.toolbox .pit,.toolbox .cab{transition:background-color .2s,border-color .2s,box-shadow .2s}
 @media (prefers-reduced-motion:reduce){.toolbox .cab-form,.toolbox .fm{animation:none}}
 
+
+.fx .lkb{margin-top:8px}.fx .lkb .sub{font:800 10.5px var(--ui,system-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--mut,#8a929c);margin:0 0 4px}
+.fx .lk{display:flex;flex-wrap:wrap;gap:6px}.fx .lkc{all:unset;cursor:pointer;font:700 12.5px var(--ui,system-ui);padding:5px 10px;border-radius:99px;max-width:100%;box-sizing:border-box}
+.fx .lkc.cafe{background:#fdf0dc;color:#8a5212}.fx .lkc.food{background:#e9f3ec;color:#256a41}.fx .lkc.tr{opacity:.75}.fx .lkc.add{background:#fff;border:1px dashed #c9bfae;color:var(--mut,#6b7785)}
+.fx .lkpick{margin-top:8px;padding:8px;border-radius:12px;background:#faf5ea}.fx .lknew{display:flex;gap:6px;margin-top:8px}.fx .lknew input{flex:1;min-width:0;font:inherit;font-size:14px;border:1px solid var(--line,#e6dccb);border-radius:10px;padding:7px 9px;background:#fff;color:var(--ink,#1f2a37)}
+.fx .lkgo{all:unset;cursor:pointer;font:800 12.5px var(--ui,system-ui);padding:7px 14px;border-radius:99px;background:var(--acc,#e8643c);color:#fff}
+.fm .lkp{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.fm .lkp em{font-size:12.5px;color:var(--mut,#8a929c)}.fm .lkopt{all:unset;cursor:pointer;font:700 12.5px var(--ui,system-ui);padding:6px 11px;border-radius:99px;border:1px solid var(--line,#e6dccb);background:#fff;color:var(--ink,#1f2a37)}.fm .lkopt.on{background:var(--acc,#e8643c);border-color:var(--acc,#e8643c);color:#fff}
+
 .moods{margin-top:16px}.mlab{font:600 11px var(--ui);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 .mrow,.mpop{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mrow .msw b,.mpop .msw b{font-size:10.5px;padding:5px 2px 6px}.mpop{padding:8px}
 .dyn{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:16px;background:#fff;border:1px solid var(--line,#ebe3d5);font:600 13px var(--ui);color:#1f2a37;cursor:pointer;user-select:none}.dyn input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}.dyn small{display:block;font:500 11.5px var(--ui);color:#6b7785}.dyn .dnow{margin-left:auto;font:800 10px var(--ui);letter-spacing:.06em;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--acc) 14%,#fff);color:var(--acc);white-space:nowrap}.mpop .dyn{grid-column:1/-1}
@@ -1735,7 +1743,7 @@ const Archive = (() => {
    an optional day, and can be edited. A day card shows the entries for its stops (or pinned to it) under its stops. ---------- */
 const Ideas = (() => {
   const LK = 'trip-ideas-v1', PK = 'trip-idea-place', STATUS = ['Idea', 'Shot', 'Posted'];
-  let items = store(LK) || [], online = false, root = null, tab = 'food', place = 'All', editing = null, err = '', sig = '', last = 0, subs = [], busy = false;
+  let items = store(LK) || [], online = false, root = null, tab = 'food', place = 'All', linking = null, editing = null, err = '', sig = '', last = 0, subs = [], busy = false;
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const me = () => Ticks.who(), nm = i => (TRIP.travelers[i] || {}).name || '?';
   const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
@@ -1754,7 +1762,7 @@ const Ideas = (() => {
   }
   const keep = () => store(LK, items), kindItems = k => items.filter(i => i.kind === k);
   function take(list) { items = list; keep(); paintInline(); subs.forEach(f => f()); render(); }
-  const summary = () => { const f = kindItems('food'), r = kindItems('reel'); return { foods: f.length, tried: f.filter(x => x.tried).length, reels: r.length, shot: r.filter(x => x.status !== 'Idea').length }; };
+  const summary = () => { const f = kindItems('food'), c = kindItems('cafe'), r = kindItems('reel'); return { foods: f.length, cafes: c.length, tried: f.filter(x => x.tried).length, reels: r.length, shot: r.filter(x => x.status !== 'Idea').length }; };
 
   /* ---- the inline block on a day card ---- */
   function forDay(d) { const ps = dayPlaces(d); return items.filter(i => i.day === d.n || (i.day < 0 && ps.has(i.place))); }
@@ -1764,27 +1772,45 @@ const Ideas = (() => {
       const old = art.querySelector('.idl'), list = forDay(d);
       if (!list.length) { if (old) old.remove(); return; }
       const b = el('div', 'idl'); b.setAttribute('role', 'button'); b.tabIndex = 0;
-      b.innerHTML = '<h5>Foods and reels for this day</h5>' + list.slice(0, 5).map(i => `<div class="ln"><span>${i.kind === 'food' ? '🍜' : '🎬'} ${esc(i.title)}</span><span class="s">${i.kind === 'food' ? i.want.map(p => `<i style="--c:${TCOL[p]}"></i>`).join('') : (i.owner >= 0 ? esc(nm(i.owner)) : esc(i.status))}</span></div>`).join('') + (list.length > 5 ? `<div class="ln mu">+ ${list.length - 5} more</div>` : '');
+      b.innerHTML = '<h5>Foods, cafés and reels for this day</h5>' + list.slice(0, 5).map(i => `<div class="ln"><span>${i.kind === 'food' ? '🍜' : i.kind === 'cafe' ? '☕' : '🎬'} ${esc(i.title)}</span><span class="s">${i.kind !== 'reel' ? i.want.map(p => `<i style="--c:${TCOL[p]}"></i>`).join('') : (i.owner >= 0 ? esc(nm(i.owner)) : esc(i.status))}</span></div>`).join('') + (list.length > 5 ? `<div class="ln mu">+ ${list.length - 5} more</div>` : '');
       const sg = b.innerHTML; if (old && old.dataset.s === sg) return; b.dataset.s = sg; if (old) old.replaceWith(b); else { const at = art.querySelector('.stops'); if (at) at.after(b); }
     });
   }
   document.addEventListener('click', e => { const b = e.target.closest('.idl'); if (b) Tools.openIdeas(); });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('idl')) { e.preventDefault(); Tools.openIdeas(); } });
 
+  /* ---- the links between foods and cafés ---- */
+  const byId = id => items.find(x => x.id === id), opp = k => (k === 'food' ? 'cafe' : 'food'), ico = k => (k === 'cafe' ? '☕' : '🍜');
+  const sortNear = (list, pl) => list.slice().sort((a, b) => (a.place === pl ? 0 : 1) - (b.place === pl ? 0 : 1) || a.title.localeCompare(b.title));
+  function linksBlock(i) {
+    const w = el('div', 'lkb'), o = opp(i.kind), have = (i.links || []).map(byId).filter(Boolean);
+    w.appendChild(el('div', 'sub', i.kind === 'food' ? 'Try it at' : 'Order here'));
+    const c = el('div', 'lk'); have.forEach(x => { const b = el('button', 'lkc ' + o + (x.tried ? ' tr' : ''), ico(o) + ' ' + x.title + (x.tried ? ' ✓' : '')); b.type = 'button'; b.dataset.a = 'jump'; b.dataset.id = x.id; c.appendChild(b); });
+    const ad = el('button', 'lkc add', '+ Add ' + (o === 'cafe' ? 'café' : 'food')); ad.type = 'button'; ad.dataset.a = linking === i.id ? 'closel' : 'addl'; ad.dataset.id = i.id; c.appendChild(ad); w.appendChild(c);
+    if (linking === i.id) {
+      const p = el('div', 'lkpick'), free = sortNear(items.filter(x => x.kind === o && !(i.links || []).includes(x.id)), i.place);
+      if (free.length) { p.appendChild(el('div', 'sub', 'Pick one we already have')); const l = el('div', 'lk'); free.forEach(x => { const b = el('button', 'lkc ' + o, ico(o) + ' ' + x.title + ' · ' + x.place); b.type = 'button'; b.dataset.a = 'dolink'; b.dataset.id = i.id; b.dataset.o = x.id; l.appendChild(b); }); p.appendChild(l); }
+      const nr = el('div', 'lknew'), inp = el('input'); inp.dataset.k = 'lname'; inp.maxLength = 80; inp.placeholder = o === 'cafe' ? 'Or a new café name' : 'Or a new food name'; nr.appendChild(inp);
+      const go = el('button', 'lkgo', 'Add'); go.type = 'button'; go.dataset.a = 'dolinknew'; go.dataset.id = i.id; nr.appendChild(go); p.appendChild(nr); w.appendChild(p);
+    }
+    return w;
+  }
+
   /* ---- rows ---- */
   const mapsHref = i => /^https:\/\//.test(i.link) ? i.link : '';
   function row(i) {
-    const r = el('div', 'fx' + (i.kind === 'food' && i.tried ? ' done' : '') + (i.kind === 'reel' ? ' rx' : '')); r.dataset.id = i.id;
+    const r = el('div', 'fx' + (i.kind !== 'reel' && i.tried ? ' done' : '') + (i.kind === 'reel' ? ' rx' : '')); r.dataset.id = i.id;
     const t = el('div', 't'); t.appendChild(el('b', '', i.title)); t.appendChild(el('span', 'pl', i.place));
     const ed = el('button', 'fx-edit'); ed.type = 'button'; ed.dataset.a = 'edit'; ed.dataset.id = i.id; ed.setAttribute('aria-label', 'Edit'); ed.innerHTML = PEN_SVG; t.appendChild(ed); r.appendChild(t);
     const off = !known().includes(i.place), sub = [];
     if (off) sub.push('<span class="off">Not on the itinerary</span>'); if (i.day > 0) sub.push('pinned to ' + esc(dayLabel(i.day)));
     if (sub.length) { const n = el('div', 'nt'); n.innerHTML = sub.join(' · '); r.appendChild(n); }
     if (i.note) r.appendChild(el('div', 'nt', i.note));
+    if (i.kind !== 'reel') r.appendChild(linksBlock(i));
     const b = el('div', 'b');
-    if (i.kind === 'food') {
+    if (i.kind !== 'reel') {
       const cs = el('div', 'cs'); TRIP.travelers.forEach((t2, k) => { const c = el('i', i.want.includes(k) ? 'on' : '', t2.name.trim().slice(0, 1).toUpperCase()); c.style.setProperty('--c', TCOL[k]); c.dataset.a = 'want'; c.dataset.id = i.id; c.dataset.p = k; c.setAttribute('role', 'button'); c.setAttribute('aria-label', t2.name + (i.want.includes(k) ? ' wants it' : ' does not want it yet')); cs.appendChild(c); }); b.appendChild(cs);
-      const tr = el('button', 'tr' + (i.tried ? ' on' : ''), i.tried ? '✓ Tried' : 'Mark tried'); tr.type = 'button'; tr.dataset.a = 'tried'; tr.dataset.id = i.id; b.appendChild(tr);
+      const tr = el('button', 'tr' + (i.tried ? ' on' : ''), i.kind === 'cafe' ? (i.tried ? '✓ Visited' : 'Mark visited') : (i.tried ? '✓ Tried' : 'Mark tried')); tr.type = 'button'; tr.dataset.a = 'tried'; tr.dataset.id = i.id; b.appendChild(tr);
       const m = mapsHref(i); if (m) { const a = el('a', 'mp', 'Map ↗'); a.href = m; a.target = '_blank'; a.rel = 'noopener noreferrer'; b.appendChild(a); }
     } else {
       const w = el('span', 'who'); if (i.owner >= 0) { const av = el('span', 'av', nm(i.owner).trim().slice(0, 1).toUpperCase()); av.style.setProperty('--c', TCOL[i.owner]); w.append(av, nm(i.owner) + ' will shoot it'); } else w.append('Anyone can shoot it'); b.appendChild(w);
@@ -1801,17 +1827,24 @@ const Ideas = (() => {
       <label class="pl-other"${other ? '' : ' hidden'}>Place name<input data-k="other" maxlength="40" value="${esc(other)}" placeholder="Town, valley or café area"></label>`;
   }
   const daySelect = sel => `<label>Day (optional)<select data-k="day"><option value="-1">Any day</option>${TRIP.days.filter(d => d.n >= 1).map(d => `<option value="${d.n}"${d.n === sel ? ' selected' : ''}>${esc(dayLabel(d.n))}</option>`).join('')}</select></label>`;
+  function linkPicker(kind, it) {
+    const o = opp(kind), opts = sortNear(items.filter(x => x.kind === o), it.place || '');
+    return `<label>${kind === 'food' ? 'Cafés that serve it (tick the ones we already added)' : 'Foods to order here (tick the ones we already added)'}<span class="lkp">${opts.map(x => `<button type="button" data-lk="${esc(x.id)}" class="lkopt${(it.links || []).includes(x.id) ? ' on' : ''}">${ico(o)} ${esc(x.title)} · ${esc(x.place)}</button>`).join('') || '<em>None added yet</em>'}</span></label>
+      <label>${o === 'cafe' ? 'A new café' : 'A new food'} (optional, separate several with commas)<input data-k="newlinks" maxlength="200" placeholder="${o === 'cafe' ? 'e.g. Moon Dance' : 'e.g. Apple pie, Shakshuka'}"></label>`;
+  }
   function form(kind, it) {
-    const isNew = !it; it = it || { kind, title: '', place: (() => { try { return localStorage.getItem(PK) || ''; } catch { return ''; } })(), day: -1, note: '', link: '', want: me() === null ? [] : [me()], tried: false, owner: me() === null ? -1 : me(), status: 'Idea' };
+    const isNew = !it; it = it || { kind, links: [], title: '', place: (() => { try { return localStorage.getItem(PK) || ''; } catch { return ''; } })(), day: -1, note: '', link: '', want: me() === null ? [] : [me()], tried: false, owner: me() === null ? -1 : me(), status: 'Idea' };
     const f = el('div', 'fm'); f.dataset.kind = kind; f.dataset.id = it.id || '';
     const circles = (sel, multi) => TRIP.travelers.map((t, k) => `<i style="--c:${TCOL[k]}" class="${sel.includes(k) ? 'on' : ''}" data-k="${k}" role="button" aria-label="${esc(t.name)}">${esc(t.name.trim().slice(0, 1).toUpperCase())}</i>`).join('');
-    f.innerHTML = `<h4>${isNew ? (kind === 'food' ? 'Add a food or café' : 'Add a reel idea') : (kind === 'food' ? 'Edit this food or café' : 'Edit this reel idea')}</h4>
-      <label>${kind === 'food' ? 'What do we want to try?' : 'The idea'}<input data-k="title" maxlength="80" value="${esc(it.title)}" placeholder="${kind === 'food' ? 'Siddu, shakshuka, a café name…' : 'What is the shot or story?'}"></label>
+    const eat = kind !== 'reel';
+    f.innerHTML = `<h4>${isNew ? (kind === 'food' ? 'Add a food' : kind === 'cafe' ? 'Add a café' : 'Add a reel idea') : (kind === 'food' ? 'Edit this food' : kind === 'cafe' ? 'Edit this café' : 'Edit this reel idea')}</h4>
+      <label>${kind === 'food' ? 'What do we want to try?' : kind === 'cafe' ? 'Café name' : 'The idea'}<input data-k="title" maxlength="80" value="${esc(it.title)}" placeholder="${kind === 'food' ? 'Siddu, shakshuka, trout…' : kind === 'cafe' ? 'A café name' : 'What is the shot or story?'}"></label>
       ${placePicker(it.place)}${daySelect(it.day)}
-      ${kind === 'food' ? `<label>Google Maps link (optional)<input data-k="link" type="url" maxlength="400" value="${esc(it.link)}" placeholder="Paste a Google Maps link"></label>` : ''}
+      ${eat ? linkPicker(kind, it) : ''}
+      ${eat ? `<label>Google Maps link (optional)<input data-k="link" type="url" maxlength="400" value="${esc(it.link)}" placeholder="Paste a Google Maps link"></label>` : ''}
       ${kind === 'reel' ? `<label>Who will shoot it?<span class="who" data-owner="${it.owner}">${circles(it.owner >= 0 ? [it.owner] : [])}<button type="button" data-anyone>Anyone</button></span></label><label>Reference link (optional)<input data-k="link" type="url" maxlength="400" value="${esc(it.link)}" placeholder="Paste an Instagram or YouTube link"></label>` : ''}
-      <label>${kind === 'food' ? 'Note (optional)' : 'Shot idea or notes (optional)'}<textarea data-k="note" maxlength="300">${esc(it.note)}</textarea></label>
-      ${kind === 'food' ? `<label>Who wants it?<span class="who" data-want>${circles(it.want)}<button type="button" data-all>All 4</button><button type="button" data-me>Just me</button></span></label>` : `<label>Status<span class="seg" data-status="${esc(it.status)}">${STATUS.map(s => `<button type="button" data-s="${s}" class="${s === it.status ? 'on' : ''}">${s}</button>`).join('')}</span></label>`}
+      <label>${eat ? 'Note (optional)' : 'Shot idea or notes (optional)'}<textarea data-k="note" maxlength="300">${esc(it.note)}</textarea></label>
+      ${eat ? `<label>Who wants it?<span class="who" data-want>${circles(it.want)}<button type="button" data-all>All 4</button><button type="button" data-me>Just me</button></span></label>` : `<label>Status<span class="seg" data-status="${esc(it.status)}">${STATUS.map(s => `<button type="button" data-s="${s}" class="${s === it.status ? 'on' : ''}">${s}</button>`).join('')}</span></label>`}
       <p class="cab-msg${err ? ' bad' : ''}">${esc(err)}</p>
       <div class="bar"><button class="pri" type="button" data-a="save">${isNew ? 'Add it' : 'Save'}</button><button class="sec" type="button" data-a="cancel">Cancel</button>${isNew ? '' : '<button class="del" type="button" data-a="del">Delete</button>'}</div>`;
     return f;
@@ -1819,23 +1852,23 @@ const Ideas = (() => {
   function readForm(f) {
     const kind = f.dataset.kind, on = f.querySelector('.pc .on'); let pl = on ? on.dataset.pl : ''; if (pl === '*') pl = f.querySelector('[data-k=other]').value.trim();
     const o = { kind, title: f.querySelector('[data-k=title]').value.trim(), place: pl, day: +f.querySelector('[data-k=day]').value, note: f.querySelector('[data-k=note]').value.trim(), link: (f.querySelector('[data-k=link]') || { value: '' }).value.trim() };
-    if (kind === 'food') o.want = [...f.querySelectorAll('[data-want] i.on')].map(i => +i.dataset.k);
+    if (kind !== 'reel') { o.want = [...f.querySelectorAll('[data-want] i.on')].map(i => +i.dataset.k); o.links = [...f.querySelectorAll('.lkopt.on')].map(b => b.dataset.lk); o.newLinks = [...new Set(f.querySelector('[data-k=newlinks]').value.split(',').map(x => x.trim()).filter(Boolean))].slice(0, 5); }
     else { const w = f.querySelector('[data-owner]'); o.owner = w && w.dataset.owner !== undefined ? +w.dataset.owner : -1; const s = f.querySelector('.seg .on'); o.status = s ? s.dataset.s : 'Idea'; }
     return o;
   }
   /* ---- render ---- */
   function render(force) {
-    if (!root) return; const s = JSON.stringify([items, tab, place, editing, err, online, me()]); if (!force && s === sig) return; sig = s;
+    if (!root) return; const s = JSON.stringify([items, tab, place, linking, editing, err, online, me()]); if (!force && s === sig) return; sig = s;
     const list = root.querySelector('.id-list'); list.replaceChildren();
-    const fc = kindItems('food').length, rc = kindItems('reel').length, tabs = root.querySelector('.pk-tabs'); tabs.replaceChildren();
-    [['food', '🍜 Foods', fc], ['reel', '🎬 Reels', rc]].forEach(([k, t, n]) => { const b = el('button', tab === k ? 'on' : '', t + ' '); b.appendChild(el('small', '', String(n))); b.type = 'button'; b.dataset.a = 'tab'; b.dataset.t = k; tabs.appendChild(b); });
-    root.querySelector('.lead').textContent = tab === 'food' ? 'Dishes and cafés we want to try. Tap your circle if you want it; mark it tried once we have.' : 'Reel ideas for the trip. Say who will shoot it and move it along: Idea, Shot, Posted.';
+    const fc = kindItems('food').length, cc = kindItems('cafe').length, rc = kindItems('reel').length, tabs = root.querySelector('.pk-tabs'); tabs.replaceChildren();
+    [['food', '🍜 Foods', fc], ['cafe', '☕ Cafés', cc], ['reel', '🎬 Reels', rc]].forEach(([k, t, n]) => { const b = el('button', tab === k ? 'on' : '', t + ' '); b.appendChild(el('small', '', String(n))); b.type = 'button'; b.dataset.a = 'tab'; b.dataset.t = k; tabs.appendChild(b); });
+    root.querySelector('.lead').textContent = tab === 'food' ? 'Dishes we want to try, and the cafés that serve them. Tap your circle if you want it; mark it tried once we have.' : tab === 'cafe' ? 'Cafés we want to visit, and what to order there. Tap your circle if you want to go; mark it visited once we have.' : 'Reel ideas for the trip. Say who will shoot it and move it along: Idea, Shot, Posted.';
     const cur = kindItems(tab), pool = [...new Set(cur.map(i => i.place))], kn = known(); pool.sort((a, b) => { const x = kn.indexOf(a), y = kn.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || a.localeCompare(b); });
     if (place !== 'All' && !pool.includes(place)) place = 'All';
     const fl = root.querySelector('.fl'); fl.replaceChildren(); if (pool.length > 1) ['All', ...pool].forEach(p => { const b = el('button', p === place ? 'on' : '', p); b.type = 'button'; b.dataset.a = 'place'; b.dataset.p = p; fl.appendChild(b); });
     const add = root.querySelector('.id-add'); add.replaceChildren(); if (editing === 'new') add.appendChild(form(tab, null));
     const shown = cur.filter(i => place === 'All' || i.place === place);
-    if (!shown.length && editing !== 'new') list.appendChild(el('div', 'pempty', cur.length ? 'Nothing for this place yet.' : (tab === 'food' ? 'No foods yet. Tap Add at the top to add the first one.' : 'No reel ideas yet. Tap Add at the top to add the first one.')));
+    if (!shown.length && editing !== 'new') list.appendChild(el('div', 'pempty', cur.length ? 'Nothing for this place yet.' : (tab === 'food' ? 'No foods yet. Tap Add at the top to add the first one.' : tab === 'cafe' ? 'No cafés yet. Tap Add at the top to add the first one.' : 'No reel ideas yet. Tap Add at the top to add the first one.')));
     shown.forEach(i => list.appendChild(editing === i.id ? form(i.kind, i) : row(i)));
     root.querySelector('.pk-msg').textContent = online ? '' : 'Saved on this phone only. The shared list isn\'t available right now.';
   }
@@ -1854,6 +1887,14 @@ const Ideas = (() => {
     const r = await send({ op: 'set', id, field, value }); if (r) return take(r); if (r === null) return render(true);
     localSet(id, x => { x.by = me() === null ? 'this phone' : nm(me()); x.at = Date.now(); if (field === 'want') x.want = x.want.includes(value) ? x.want.filter(p => p !== value) : [...x.want, value].sort(); else if (field === 'tried') x.tried = !x.tried; else x.status = value; return x; });
   }
+  const who = () => (me() === null ? 'this phone' : nm(me()));
+  /* offline copy of the server's link rules: replace one item's links, making any new names on the other side */
+  function localLinks(list, id, kind, place, ids, names) {
+    const ok = opp(kind); let L = list.map(x => ({ ...x, links: (x.links || []).filter(l => l !== id) }));
+    const set = new Set((ids || []).filter(o => L.some(x => x.id === o && x.kind === ok)));
+    (names || []).slice(0, 5).forEach(n => { n = String(n).trim().slice(0, 80); if (!n) return; let f = L.find(x => x.kind === ok && x.title.toLowerCase() === n.toLowerCase()); if (!f) { f = { id: 'l' + Date.now() + Math.random().toString(36).slice(2, 6), kind: ok, title: n, place: place || 'Anywhere', day: -1, note: '', link: '', want: [], tried: false, owner: -1, status: 'Idea', by: who(), at: Date.now(), links: [] }; L.push(f); } set.add(f.id); });
+    return L.map(x => x.id === id ? { ...x, links: [...set] } : set.has(x.id) ? { ...x, links: [...(x.links || []), id] } : x);
+  }
   async function save(f) {
     if (locked) return; locked = true;
     const bt = f.querySelector('[data-a=save]'); if (bt) bt.disabled = true;
@@ -1861,7 +1902,7 @@ const Ideas = (() => {
   }
   async function save2(f) {
     const v = readForm(f), id = f.dataset.id || null; err = '';
-    if (!v.title) { err = v.kind === 'food' ? 'Say what we want to try' : 'Say what the idea is'; return render(true); }
+    if (!v.title) { err = v.kind === 'food' ? 'Say what we want to try' : v.kind === 'cafe' ? 'Say which café' : 'Say what the idea is'; return render(true); }
     if (!v.place) { err = 'Pick a place, or type one under “Somewhere else…”'; return render(true); }
     if (v.link && !/^https:\/\/[^\s]+$/.test(v.link)) { err = 'The link must start with https://'; return render(true); }
     if (online && me() === null) return Ticks.askWho(() => save(f));
@@ -1870,15 +1911,39 @@ const Ideas = (() => {
     if (r === null) return render(true);
     try { localStorage.setItem(PK, v.place); } catch {}
     let list = r;
-    if (r === undefined) { const rec = { ...v, id: id || 'l' + Date.now(), tried: false, owner: v.owner ?? -1, status: v.status || 'Idea', want: v.want || [], by: me() === null ? 'this phone' : nm(me()), at: Date.now() }; if (id) { const o = items.find(x => x.id === id); rec.tried = o ? o.tried : false; } list = id ? items.map(x => x.id === id ? { ...x, ...rec } : x) : [...items, rec]; }
+    if (r === undefined) {
+      const rec = { ...v, id: id || 'l' + Date.now(), tried: false, owner: v.owner ?? -1, status: v.status || 'Idea', want: v.want || [], by: who(), at: Date.now() }; delete rec.newLinks;
+      if (id) { const o = items.find(x => x.id === id); rec.tried = o ? o.tried : false; rec.links = o ? o.links || [] : []; } else rec.links = [];
+      list = id ? items.map(x => x.id === id ? { ...x, ...rec } : x) : [...items, rec];
+      if (v.kind !== 'reel') list = localLinks(list, rec.id, v.kind, v.place, v.links, v.newLinks);
+    }
     editing = null; if (!id) { place = 'All'; tab = v.kind; } take(list);
     if (!id) setTimeout(() => { const n = items.find(x => !before.has(x.id) && x.title === v.title) || items.find(x => !before.has(x.id)); if (n && root) spotlight(root.querySelector('.fx[data-id="' + n.id + '"]')); }, 80);
   }
   async function del(id) {
-    const it = items.find(x => x.id === id); if (!it || locked || !confirm('Delete "' + it.title + '" for everyone?')) return;
-    const r = await send({ op: 'delete', id }); if (r) take(r); else if (r === null) return render(true); else take(items.filter(x => x.id !== id));
-    editing = null; err = ''; render(true);
+    const it = items.find(x => x.id === id); if (!it || locked) return;
+    locked = true;      // the confirm and the request both happen under the lock, so a double tap deletes once
+    try {
+      if (!confirm('Delete "' + it.title + '" for everyone?' + (it.kind !== 'reel' && (it.links || []).length ? '\n\nIt will also be removed from the ' + (it.kind === 'food' ? 'cafés' : 'foods') + ' it is linked to (those stay).' : ''))) return;
+      const r = await send({ op: 'delete', id }); if (r) take(r); else if (r === null) return render(true); else take(items.filter(x => x.id !== id).map(x => ({ ...x, links: (x.links || []).filter(l => l !== id) })));
+      editing = null; err = ''; render(true);
+    } finally { locked = false; }
   }
+  /* "+ Add café" / "+ Add food" on a card: link an existing item, or make a new one and link it */
+  async function doLink(id, otherId, name) {
+    const it = byId(id); if (!it || locked) return; if (!otherId && !String(name || '').trim()) return;
+    if (online && me() === null) return Ticks.askWho(() => doLink(id, otherId, name));
+    locked = true;
+    try {
+      const r = await send({ op: 'link', id, ...(otherId ? { other: otherId } : { name: String(name).trim() }) });
+      if (r === null) return render(true);
+      linking = null;
+      if (r) return take(r);
+      take(localLinks(items, id, it.kind, it.place, [...new Set([...(it.links || []), ...(otherId ? [otherId] : [])])], otherId ? [] : [name]));
+    } finally { locked = false; }
+  }
+  /* tap a linked chip: go to that item in the other tab */
+  function jump(id) { const t = byId(id); if (!t) return; tab = t.kind; place = 'All'; editing = null; linking = null; err = ''; render(true); setTimeout(() => { const rw = root && root.querySelector('.fx[data-id="' + id + '"]'); spotlight(rw); }, 60); }
   async function poll() { if (ARCHIVED || document.hidden || editing || busy) return; last = Date.now(); const r = await api('GET'); if (r && r.items) { online = true; if (JSON.stringify(r.items) !== JSON.stringify(items)) take(r.items); } }
   function start() { poll(); setInterval(() => { if (ARCHIVED || document.hidden || editing) return; if (Date.now() - last >= (root ? 12000 : 120000)) poll(); }, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); paintInline(); }
   function attach(host, which) {
@@ -1893,13 +1958,19 @@ const Ideas = (() => {
         if (e.target.closest('[data-me]')) { f.querySelectorAll('[data-want] i').forEach(i => i.classList.toggle('on', me() !== null && +i.dataset.k === me())); return; }
         const o = e.target.closest('[data-owner] i'); if (o) { const w2 = o.closest('[data-owner]'); w2.dataset.owner = o.dataset.k; w2.querySelectorAll('i').forEach(i => i.classList.toggle('on', i === o)); return; }
         if (e.target.closest('[data-anyone]')) { const w2 = f.querySelector('[data-owner]'); w2.dataset.owner = '-1'; w2.querySelectorAll('i').forEach(i => i.classList.remove('on')); return; }
+        const lo = e.target.closest('.lkopt'); if (lo) { lo.classList.toggle('on'); return; }
         const s = e.target.closest('.seg [data-s]'); if (s) { f.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b === s)); return; }
       }
-      if (!a) { const rw = e.target.closest('.fx[data-id]'); if (rw && !e.target.closest('a')) { editing = rw.dataset.id; err = ''; render(true); } return; }
+      if (!a) { const rw = e.target.closest('.fx[data-id]'); if (rw && !e.target.closest('a, .lkpick')) { editing = rw.dataset.id; err = ''; render(true); } return; }
       const k = a.dataset.a;
-      if (k === 'tab') { tab = a.dataset.t; place = 'All'; editing = null; err = ''; render(true); }
+      if (k === 'tab') { tab = a.dataset.t; place = 'All'; editing = null; linking = null; err = ''; render(true); }
+      else if (k === 'addl') { linking = a.dataset.id; render(true); const inp = root.querySelector('.lkpick input'); if (inp) inp.focus({ preventScroll: true }); }
+      else if (k === 'closel') { linking = null; render(true); }
+      else if (k === 'dolink') doLink(a.dataset.id, a.dataset.o, '');
+      else if (k === 'dolinknew') { const inp = a.closest('.lkpick').querySelector('input'); doLink(a.dataset.id, '', inp.value); }
+      else if (k === 'jump') jump(a.dataset.id);
       else if (k === 'place') { place = a.dataset.p; render(true); }
-      else if (k === 'edit') { editing = a.dataset.id; err = ''; render(true); }
+      else if (k === 'edit') { editing = a.dataset.id; linking = null; err = ''; render(true); }
       else if (k === 'cancel') { editing = null; err = ''; render(true); }
       else if (k === 'save') save(f);
       else if (k === 'del') del(f.dataset.id);
@@ -1940,7 +2011,7 @@ const Tools = (() => {
       if (c.fin.length) { tc.appendChild(el('b', '', c.fin.join(', '))); tc.append(document.createElement('br'), 'finalised'); }
       else tc.append(c.n ? c.n + (c.n === 1 ? ' driver' : ' drivers') : 'No drivers yet', document.createElement('br'), c.n ? 'none finalised yet' : 'tap to add');
     };
-    const paintI = () => { const m = Ideas.summary(), t = card.querySelector('#tIdeas'); if (!t) return; t.replaceChildren(); if (!m.foods && !m.reels) { t.append('No ideas yet, tap to add'); return; } t.appendChild(el('b', '', String(m.foods))); t.append(m.foods === 1 ? ' food' : ' foods'); if (m.foods) t.append(' (' + m.tried + ' tried)'); t.append(' · '); t.appendChild(el('b', '', String(m.reels))); t.append(m.reels === 1 ? ' reel idea' : ' reel ideas'); if (m.reels) t.append(' (' + m.shot + ' shot)'); };
+    const paintI = () => { const m = Ideas.summary(), t = card.querySelector('#tIdeas'); if (!t) return; t.replaceChildren(); if (!m.foods && !m.cafes && !m.reels) { t.append('No ideas yet, tap to add'); return; } t.appendChild(el('b', '', String(m.foods))); t.append(m.foods === 1 ? ' food' : ' foods'); if (m.foods) t.append(' (' + m.tried + ' tried)'); t.append(' · '); t.appendChild(el('b', '', String(m.cafes))); t.append(m.cafes === 1 ? ' café' : ' cafés'); t.append(' · '); t.appendChild(el('b', '', String(m.reels))); t.append(m.reels === 1 ? ' reel idea' : ' reel ideas'); if (m.reels) t.append(' (' + m.shot + ' shot)'); };
     CabBook.on(paint); Pack.on(paint); Ticks.on(paint); Ideas.on(paintI);
     CabBook.start(); Pack.start(); Ideas.start(); paint(); paintI(); CabBook.paintFin();
     addEventListener('popstate', () => close(true));
