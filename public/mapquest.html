@@ -464,6 +464,8 @@ html.archived :is(.fx-edit,.fm,.fx .tr,#toolov .id-add){display:none!important}h
 
 #syncNote{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 
+#toolov .fx.saving .by2{color:var(--acc,#c25b8a);font-weight:700}
+
 body.lock{overflow:hidden;height:100vh}#intro{position:fixed;inset:0;z-index:9000;background:#070b22;transition:opacity 1.1s,visibility 1.1s;cursor:pointer}#intro.out{opacity:0;visibility:hidden}#ic{position:absolute;inset:0;width:100%;height:100%}#itx{position:absolute;left:0;right:0;top:16%;text-align:center;color:#fff;pointer-events:none;padding:0 20px}#itx>*{animation:ti 1s both}@keyframes ti{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}#itx small{display:block;letter-spacing:.32em;text-transform:uppercase;font:600 14px var(--ui);color:#dfe6ff}#itx b{display:block;font:400 clamp(3rem,15vw,4.6rem)/1 var(--disp);letter-spacing:.04em;text-shadow:0 0 30px #fff6;margin-bottom:6px}#skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;color:#fff9;font:600 11px var(--ui);letter-spacing:.24em;text-transform:uppercase}
 .off *{animation-play-state:paused!important}
 </style></head>
@@ -1940,7 +1942,7 @@ const Ideas = (() => {
     } catch { return null; } finally { clearTimeout(t); }
   }
   const keep = () => store(LK, items), kindItems = k => items.filter(i => i.kind === k);
-  function take(list) { items = list; keep(); paintInline(); subs.forEach(f => f()); render(); }
+  function take(list) { items = applyOps(list); keep(); paintInline(); subs.forEach(f => f()); render(); }
   const summary = () => { const f = kindItems('food'), c = kindItems('cafe'), r = kindItems('reel'); return { foods: f.length, cafes: c.length, tried: f.filter(x => x.tried).length, reels: r.length, shot: r.filter(x => x.status !== 'Idea').length }; };
 
   /* ---- the inline block on a day card: a folding band. Folded it shows one moving "Try: ..." line and a count; open it shows each café
@@ -2046,7 +2048,7 @@ const Ideas = (() => {
       if (/^https:\/\//.test(i.link)) { const a = el('a', 'lk', 'Reference ↗'); a.href = i.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; b.appendChild(a); }
     }
     r.appendChild(b);
-    r.appendChild(el('div', 'by2', (i.by ? 'Updated by ' + i.by + ' · ' : '') + ago(i.at))); return r;
+    r.appendChild(el('div', 'by2', isSaving(i.id) ? 'Saving…' : (i.by ? 'Updated by ' + i.by + ' · ' : '') + ago(i.at))); if (isSaving(i.id)) r.classList.add('saving'); return r;
   }
   /* ---- the add / edit form ---- */
   function placePicker(sel) {
@@ -2058,10 +2060,10 @@ const Ideas = (() => {
   function linkPicker(kind, it) {
     const o = opp(kind), opts = sortNear(items.filter(x => x.kind === o), it.place || '');
     return `<label>${kind === 'food' ? 'Cafés that serve it (tick the ones we already added)' : 'Foods to order here (tick the ones we already added)'}<span class="lkp">${opts.map(x => `<button type="button" data-lk="${esc(x.id)}" class="lkopt${(it.links || []).includes(x.id) ? ' on' : ''}">${ico(o)} ${esc(x.title)} · ${esc(x.place)}</button>`).join('') || '<em>None added yet</em>'}</span></label>
-      <label>${o === 'cafe' ? 'A new café' : 'A new food'} (optional, separate several with commas)<input data-k="newlinks" maxlength="200" placeholder="${o === 'cafe' ? 'e.g. Moon Dance' : 'e.g. Apple pie, Shakshuka'}"></label>`;
+      <label>${o === 'cafe' ? 'A new café' : 'A new food'} (optional, separate several with commas)<input data-k="newlinks" maxlength="200" value="${esc((it.newLinks || []).join(', '))}" placeholder="${o === 'cafe' ? 'e.g. Moon Dance' : 'e.g. Apple pie, Shakshuka'}"></label>`;
   }
-  function form(kind, it) {
-    const isNew = !it; it = it || { kind, links: [], title: '', place: (() => { try { return localStorage.getItem(PK) || ''; } catch { return ''; } })(), day: -1, note: '', link: '', want: me() === null ? [] : [me()], tried: false, owner: me() === null ? -1 : me(), status: 'Idea' };
+  function form(kind, it, typed) {
+    const isNew = !it; it = it || typed || { kind, links: [], title: '', place: (() => { try { return localStorage.getItem(PK) || ''; } catch { return ''; } })(), day: -1, note: '', link: '', want: me() === null ? [] : [me()], tried: false, owner: me() === null ? -1 : me(), status: 'Idea' };
     const f = el('div', 'fm'); f.dataset.kind = kind; f.dataset.id = it.id || '';
     const circles = (sel, multi) => TRIP.travelers.map((t, k) => `<i style="--c:${TCOL[k]}" class="${sel.includes(k) ? 'on' : ''}" data-k="${k}" role="button" aria-label="${esc(t.name)}">${esc(t.name.trim().slice(0, 1).toUpperCase())}</i>`).join('');
     const eat = kind !== 'reel';
@@ -2094,10 +2096,10 @@ const Ideas = (() => {
     const cur = kindItems(tab), pool = [...new Set(cur.map(i => i.place))], kn = known(); pool.sort((a, b) => { const x = kn.indexOf(a), y = kn.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || a.localeCompare(b); });
     if (place !== 'All' && !pool.includes(place)) place = 'All';
     const fl = root.querySelector('.fl'); fl.replaceChildren(); if (pool.length > 1) ['All', ...pool].forEach(p => { const b = el('button', p === place ? 'on' : '', p); b.type = 'button'; b.dataset.a = 'place'; b.dataset.p = p; fl.appendChild(b); });
-    const add = root.querySelector('.id-add'); add.replaceChildren(); if (editing === 'new') add.appendChild(form(tab, null));
+    const add = root.querySelector('.id-add'); add.replaceChildren(); if (editing === 'new') add.appendChild(form(tab, null, draft && draft.id === 'new' ? draft.v : null));
     const shown = cur.filter(i => place === 'All' || i.place === place);
     if (!shown.length && editing !== 'new') list.appendChild(el('div', 'pempty', cur.length ? 'Nothing for this place yet.' : (tab === 'food' ? 'No foods yet. Tap Add at the top to add the first one.' : tab === 'cafe' ? 'No cafés yet. Tap Add at the top to add the first one.' : 'No reel ideas yet. Tap Add at the top to add the first one.')));
-    shown.forEach(i => list.appendChild(editing === i.id ? form(i.kind, i) : row(i)));
+    shown.forEach(i => list.appendChild(editing === i.id ? form(i.kind, draft && draft.id === i.id ? { ...i, ...draft.v } : i) : row(i)));
     root.querySelector('.pk-msg').textContent = online && !Outbox.count() && !Outbox.down() ? '' : Outbox.armed() ? 'Saved on this phone. It is sent when you have signal.' : 'Saved on this phone only. The shared list isn\'t available right now.';
   }
   const live = () => online || Outbox.armed();
@@ -2110,19 +2112,6 @@ const Ideas = (() => {
   /* the same id the server gives a food/café made from a typed name, so offline changes can refer to it before it syncs */
   const hid = (k, t) => { let h = 2166136261; const s = k + '|' + String(t).trim().toLowerCase(); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'n' + (h >>> 0).toString(16).padStart(8, '0'); };
   const localSet = (id, fn) => { items = items.map(i => i.id === id ? fn({ ...i }) : i); keep(); paintInline(); subs.forEach(f => f()); render(true); };
-  let locked = false;   // one change in flight at a time, so a double tap cannot add twice or toggle back
-  async function setField(id, field, value) {
-    const it = items.find(i => i.id === id); if (!it || locked) return;
-    locked = true; try { return await setField2(id, field, value); } finally { locked = false; }
-  }
-  async function setField2(id, field, value) {
-    const it = items.find(i => i.id === id); if (!it) return;
-    if (live() && me() === null) return Ticks.askWho(() => setField(id, field, value));
-    const on = field === 'want' ? !it.want.includes(value) : field === 'tried' ? !it.tried : undefined;      // the state we want, not a flip, so a replay can never undo itself
-    const lbl = kl(it.kind) + ': ' + it.title + ' ' + (field === 'want' ? (on ? 'wanted by ' : 'not wanted by ') + nm(value) : field === 'tried' ? (on ? 'marked done' : 'marked not done') : '→ ' + value);
-    const r = await send({ op: 'set', id, field, value, ...(typeof on === 'boolean' ? { on } : {}) }, lbl); if (r) return take(r); if (r === null) return render(true);
-    localSet(id, x => { x.by = me() === null ? 'this phone' : nm(me()); x.at = Date.now(); if (field === 'want') x.want = x.want.includes(value) ? x.want.filter(p => p !== value) : [...x.want, value].sort(); else if (field === 'tried') x.tried = !x.tried; else x.status = value; return x; });
-  }
   const who = () => (me() === null ? 'this phone' : nm(me()));
   /* offline copy of the server's link rules: replace one item's links, making any new names on the other side */
   function localLinks(list, id, kind, place, ids, names) {
@@ -2131,57 +2120,86 @@ const Ideas = (() => {
     (names || []).slice(0, 5).forEach(n => { n = String(n).trim().slice(0, 80); if (!n) return; let f = L.find(x => x.kind === ok && x.title.toLowerCase() === n.toLowerCase()); if (!f) { f = { id: hid(ok, n), kind: ok, title: n, place: place || 'Anywhere', day: -1, note: '', link: '', want: [], tried: false, owner: -1, status: 'Idea', by: who(), at: Date.now(), links: [] }; L.push(f); } set.add(f.id); });
     return L.map(x => x.id === id ? { ...x, links: [...set] } : set.has(x.id) ? { ...x, links: [...(x.links || []), id] } : x);
   }
-  async function save(f) {
-    if (locked) return; locked = true;
-    const bt = f.querySelector('[data-a=save]'); if (bt) bt.disabled = true;
-    try { await save2(f); } finally { locked = false; if (bt) bt.disabled = false; }
+  /* ---- every change shows at once, then goes to the server (like the packing list) ----
+     Each change in flight is kept as a small "op" that is re-applied on top of any list the server sends, so a reply to one
+     change never makes another one flicker back. An op is dropped when its own reply arrives (or after 20 s). */
+  let ops = [], draft = null, opN = 0;
+  const tapAt = {};
+  const applyOps = list => { const now = Date.now(); ops = ops.filter(o => o.until > now); return ops.reduce((l, o) => o.apply(l), list); };
+  const commit = () => { keep(); paintInline(); subs.forEach(f => f()); render(true); };
+  const stamp = x => ({ ...x, by: who(), at: Date.now() });
+  function run(apply, body, label, row, onRefuse) {
+    const op = { n: ++opN, apply, until: Date.now() + 20000, row };
+    ops.push(op); items = apply(items); commit();
+    send(body, label).then(r => {
+      ops = ops.filter(o => o !== op);
+      if (r) take(r);                                   // the server agreed: its list (plus any other changes still in flight)
+      else if (r === null) { if (onRefuse) onRefuse(); items = applyOps(items); commit(); }   // refused (err is set): undo this one, keep the others
+      else commit();                                    // no signal: queued by the Outbox, already shown here
+    });
   }
-  async function save2(f) {
+  const isSaving = id => ops.some(o => o.row === id);
+  /* a circle, "tried"/"visited" or a reel's status */
+  function setField(id, field, value) {
+    const it = items.find(i => i.id === id); if (!it) return;
+    if (live() && me() === null) return Ticks.askWho(() => setField(id, field, value));
+    const key = id + ':' + field + ':' + (field === 'want' ? value : ''), now = Date.now();
+    if (tapAt[key] && now - tapAt[key] < 400) return; tapAt[key] = now;        // a double tap counts once
+    const on = field === 'want' ? !it.want.includes(value) : field === 'tried' ? !it.tried : undefined;      // the state we want, not a flip, so a replay can never undo itself
+    const lbl = kl(it.kind) + ': ' + it.title + ' ' + (field === 'want' ? (on ? 'wanted by ' : 'not wanted by ') + nm(value) : field === 'tried' ? (on ? 'marked done' : 'marked not done') : '→ ' + value);
+    const set = x => field === 'want' ? { ...x, want: on ? [...new Set([...x.want, value])].sort() : x.want.filter(p => p !== value) } : field === 'tried' ? { ...x, tried: on } : { ...x, status: value };
+    const prev = it;
+    run(l => l.map(x => x.id === id ? stamp(set(x)) : x), { op: 'set', id, field, value, ...(typeof on === 'boolean' ? { on } : {}) }, lbl, null,
+      () => { items = items.map(x => x.id === id ? prev : x); });
+  }
+  /* add or edit: the form closes and the entry shows straight away, marked "Saving…" until the server has it */
+  function save(f) {
+    if (f.dataset.busy) return; f.dataset.busy = '1';
     const v = readForm(f), id = f.dataset.id || null; err = '';
-    if (!v.title) { err = v.kind === 'food' ? 'Say what we want to try' : v.kind === 'cafe' ? 'Say which café' : 'Say what the idea is'; return render(true); }
-    if (!v.place) { err = 'Pick a place, or type one under “Somewhere else…”'; return render(true); }
-    if (v.link && !/^https:\/\/[^\s]+$/.test(v.link)) { err = 'The link must start with https://'; return render(true); }
-    if (live() && me() === null) return Ticks.askWho(() => save(f));
-    const before = new Set(items.map(x => x.id));
-    const nid = id || Outbox.uid();     // a new entry gets its id here, so later changes can refer to it before it reaches the server
-    const r = await send({ op: id ? 'update' : 'add', id: nid, ...v }, kl(v.kind) + ': ' + (id ? 'updated ' : 'added ') + v.title);
-    if (r === null) return render(true);
+    const back = () => { delete f.dataset.busy; draft = { id: id || 'new', v }; render(true); };      // an error keeps what was typed
+    if (!v.title) { err = v.kind === 'food' ? 'Say what we want to try' : v.kind === 'cafe' ? 'Say which café' : 'Say what the idea is'; return back(); }
+    if (!v.place) { err = 'Pick a place, or type one under “Somewhere else…”'; return back(); }
+    if (v.link && !/^https:\/\/[^\s]+$/.test(v.link)) { err = 'The link must start with https://'; return back(); }
+    const same = items.find(x => x.id !== id && x.kind === v.kind && x.title.trim().toLowerCase() === v.title.toLowerCase() && x.place.trim().toLowerCase() === v.place.toLowerCase());
+    if (same) { err = 'Already on the list: ' + same.title + ' (' + same.place + ')'; return back(); }      // caught here, so it never shows twice
+    if (live() && me() === null) { delete f.dataset.busy; return Ticks.askWho(() => save(f)); }
     try { localStorage.setItem(PK, v.place); } catch {}
-    let list = r;
-    if (r === undefined) {
-      const rec = { ...v, id: nid, tried: false, owner: v.owner ?? -1, status: v.status || 'Idea', want: v.want || [], by: who(), at: Date.now() }; delete rec.newLinks;
-      if (id) { const o = items.find(x => x.id === id); rec.tried = o ? o.tried : false; rec.links = o ? o.links || [] : []; } else rec.links = [];
-      list = id ? items.map(x => x.id === id ? { ...x, ...rec } : x) : [...items, rec];
-      if (v.kind !== 'reel') list = localLinks(list, rec.id, v.kind, v.place, v.links, v.newLinks);
-    }
-    editing = null; if (!id) { place = 'All'; tab = v.kind; } take(list);
-    if (!id) setTimeout(() => { const n = items.find(x => !before.has(x.id) && x.title === v.title) || items.find(x => !before.has(x.id)); if (n && root) spotlight(root.querySelector('.fx[data-id="' + n.id + '"]')); }, 80);
+    const nid = id || Outbox.uid();     // a new entry gets its id here, so later changes can refer to it before it reaches the server
+    const apply = l => {
+      const o = l.find(x => x.id === nid);
+      const rec = { ...(o || { tried: false, owner: -1, status: 'Idea', want: [], links: [] }), ...v, id: nid, by: who(), at: Date.now() }; delete rec.newLinks;
+      if (!o) rec.links = []; else rec.links = o.links || [];
+      let L = o ? l.map(x => x.id === nid ? rec : x) : [...l, rec];
+      if (v.kind !== 'reel') L = localLinks(L, nid, v.kind, v.place, v.links, v.newLinks);
+      return L;
+    };
+    const snapshot = items;
+    draft = null; editing = null; if (!id) { place = 'All'; tab = v.kind; }
+    run(apply, { op: id ? 'update' : 'add', id: nid, ...v }, kl(v.kind) + ': ' + (id ? 'updated ' : 'added ') + v.title, nid,
+      () => { items = snapshot; draft = { id: id || 'new', v }; editing = id || 'new'; tab = v.kind; });      // refused: put the form back with what was typed
+    if (!id) setTimeout(() => { if (root) spotlight(root.querySelector('.fx[data-id="' + nid + '"]')); }, 60);
   }
-  async function del(id) {
-    const it = items.find(x => x.id === id); if (!it || locked) return;
-    locked = true;      // the confirm and the request both happen under the lock, so a double tap deletes once
-    try {
-      if (!confirm('Delete "' + it.title + '" for everyone?' + (it.kind !== 'reel' && (it.links || []).length ? '\n\nIt will also be removed from the ' + (it.kind === 'food' ? 'cafés' : 'foods') + ' it is linked to (those stay).' : ''))) return;
-      const r = await send({ op: 'delete', id }, kl(it.kind) + ': deleted ' + it.title); if (r) take(r); else if (r === null) return render(true); else take(items.filter(x => x.id !== id).map(x => ({ ...x, links: (x.links || []).filter(l => l !== id) })));
-      editing = null; err = ''; render(true);
-    } finally { locked = false; }
+  function del(id) {
+    const it = items.find(x => x.id === id); if (!it || isSaving(id + ':del')) return;
+    if (!confirm('Delete "' + it.title + '" for everyone?' + (it.kind !== 'reel' && (it.links || []).length ? '\n\nIt will also be removed from the ' + (it.kind === 'food' ? 'cafés' : 'foods') + ' it is linked to (those stay).' : ''))) return;
+    const snapshot = items; editing = null; err = ''; draft = null;
+    run(l => l.filter(x => x.id !== id).map(x => ({ ...x, links: (x.links || []).filter(k => k !== id) })), { op: 'delete', id }, kl(it.kind) + ': deleted ' + it.title, id + ':del',
+      () => { items = snapshot; });
   }
   /* "+ Add café" / "+ Add food" on a card: link an existing item, or make a new one and link it */
-  async function doLink(id, otherId, name) {
-    const it = byId(id); if (!it || locked) return; if (!otherId && !String(name || '').trim()) return;
+  function doLink(id, otherId, name) {
+    const it = byId(id); if (!it) return; name = String(name || '').trim(); if (!otherId && !name) return;
     if (live() && me() === null) return Ticks.askWho(() => doLink(id, otherId, name));
-    locked = true;
-    try {
-      const r = await send({ op: 'link', id, ...(otherId ? { other: otherId } : { name: String(name).trim() }) }, kl(it.kind) + ': ' + it.title + ' linked to ' + (otherId ? ((byId(otherId) || {}).title || 'an item') : String(name).trim()));
-      if (r === null) return render(true);
-      linking = null;
-      if (r) return take(r);
-      take(localLinks(items, id, it.kind, it.place, [...new Set([...(it.links || []), ...(otherId ? [otherId] : [])])], otherId ? [] : [name]));
-    } finally { locked = false; }
+    const key = 'link:' + id + ':' + (otherId || name.toLowerCase()), now = Date.now();
+    if (tapAt[key] && now - tapAt[key] < 1500) return; tapAt[key] = now;       // a double tap links once
+    const snapshot = items; linking = null;
+    run(l => { const x = l.find(y => y.id === id); if (!x) return l; return localLinks(l, id, x.kind, x.place, [...new Set([...(x.links || []), ...(otherId ? [otherId] : [])])], otherId ? [] : [name]).map(y => y.id === id ? stamp(y) : y); },
+      { op: 'link', id, ...(otherId ? { other: otherId } : { name }) }, kl(it.kind) + ': ' + it.title + ' linked to ' + (otherId ? ((byId(otherId) || {}).title || 'an item') : name), null,
+      () => { items = snapshot; });
   }
   /* tap a linked chip: go to that item in the other tab */
   function jump(id) { const t = byId(id); if (!t) return; tab = t.kind; place = 'All'; editing = null; linking = null; err = ''; render(true); setTimeout(() => { const rw = root && root.querySelector('.fx[data-id="' + id + '"]'); spotlight(rw); }, 60); }
-  async function poll() { if (ARCHIVED || document.hidden || editing || busy || Outbox.pending('api/ideas')) return; last = Date.now(); const r = await api('GET'); if (r && r.items) { online = true; if (JSON.stringify(r.items) !== JSON.stringify(items)) take(r.items); } }
+  async function poll() { if (ARCHIVED || document.hidden || editing || ops.length || Outbox.pending('api/ideas')) return; last = Date.now(); const r = await api('GET'); if (r && r.items) { online = true; if (JSON.stringify(r.items) !== JSON.stringify(items)) take(r.items); } }
   /* the day cards are built after the Trip tools mount, so paint again once the page is ready, and keep checking: a refresh with unchanged data would otherwise leave the day cards empty */
   function start() { Outbox.on(() => render()); Outbox.onSync(poll); poll(); setTimeout(paintInline, 0); addEventListener('load', paintInline); setInterval(() => { paintInline(); if (ARCHIVED || document.hidden || editing) return; if (Date.now() - last >= (root ? 12000 : 120000)) poll(); }, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); paintInline(); }
   function attach(host, which) {
@@ -2201,7 +2219,7 @@ const Ideas = (() => {
       }
       if (!a) { const rw = e.target.closest('.fx[data-id]'); if (rw && !e.target.closest('a, .lkpick')) { editing = rw.dataset.id; err = ''; render(true); } return; }
       const k = a.dataset.a;
-      if (k === 'tab') { tab = a.dataset.t; place = 'All'; editing = null; linking = null; err = ''; render(true); }
+      if (k === 'tab') { tab = a.dataset.t; place = 'All'; editing = null; linking = null; err = ''; draft = null; render(true); }
       else if (k === 'addl') { linking = a.dataset.id; render(true); const inp = root.querySelector('.lkpick input'); if (inp) inp.focus({ preventScroll: true }); }
       else if (k === 'closel') { linking = null; render(true); }
       else if (k === 'dolink') doLink(a.dataset.id, a.dataset.o, '');
@@ -2209,7 +2227,7 @@ const Ideas = (() => {
       else if (k === 'jump') jump(a.dataset.id);
       else if (k === 'place') { place = a.dataset.p; render(true); }
       else if (k === 'edit') { editing = a.dataset.id; linking = null; err = ''; render(true); }
-      else if (k === 'cancel') { editing = null; err = ''; render(true); }
+      else if (k === 'cancel') { editing = null; err = ''; draft = null; render(true); }
       else if (k === 'save') save(f);
       else if (k === 'del') del(f.dataset.id);
       else if (k === 'want') setField(a.dataset.id, 'want', +a.dataset.p);
